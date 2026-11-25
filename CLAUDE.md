@@ -28,7 +28,8 @@ Collector는 마감 때문에 Claude Code가 직접 짰다. Picker부터는 아�
    **사용자의 확인을 받기 전에는 구현을 맡기지 않는다.**
 2. **구현 위임**: 확인되면 터미널에서 Antigravity를 부른다.
    - 먼저 `agy --help`로 파일 수정 허용 모드 플래그를 다시 확인한다(2026-11-26 기준 `--mode accept-edits`).
-   - 예: `agy -p --mode accept-edits "Implement the task in docs/tasks/picker.md. Follow CLAUDE.md."`
+   - 예: `agy --mode accept-edits -p "Implement the task in docs/tasks/picker.md. Follow CLAUDE.md."`
+     (`-p`는 바로 뒤 인자를 프롬프트로 먹는다. `agy -p --mode ...`로 쓰면 `--mode`가 프롬프트가 되어 실행이 거부된다. 2026-11-26 실제로 겪음.)
    - `--dangerously-skip-permissions`는 쓰지 않는다.
 3. **리뷰**: agy는 TTY가 아닐 때 출력이 비어 있을 수 있다(버그). 출력에 기대지 말고
    `git status` / `git diff`로 실제 바뀐 내용을 보고, 태스크의 완료 기준대로 리뷰하고 검증 명령을 직접 돌린다.

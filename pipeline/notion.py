@@ -77,6 +77,11 @@ class Notion:
             "properties": properties,
         })
 
+    def update(self, page_id: str, properties: dict) -> dict:
+        return self._call("PATCH", f"/pages/{page_id}", json={
+            "properties": properties,
+        })
+
 
 # Property builders
 def title(text: str) -> dict:
@@ -93,3 +98,6 @@ def number(n) -> dict:
 
 def select(name: str) -> dict:
     return {"select": {"name": name}}
+
+def date(start: str) -> dict:
+    return {"date": {"start": start}}

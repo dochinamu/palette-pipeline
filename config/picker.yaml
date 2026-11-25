@@ -1,0 +1,14 @@
+# Picker settings. Edit here, not in code.
+model: claude-opus-5-5
+effort: medium
+max_tokens: 16000
+candidate_max_age_days: 7
+min_score_to_pick: 60
+past_titles_limit: 30
+description_max_chars: 800
+
+weights:
+  target_fit: 40
+  simplicity: 25
+  card_fit: 20
+  novelty: 15
