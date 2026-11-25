@@ -1,0 +1,46 @@
+# Collector -> Picker -> Creator. Runs daily at 13:00 KST so there is time to
+# review and approve in Notion before the evening post.
+name: produce
+
+on:
+  schedule:
+    - cron: "0 4 * * *"      # 04:00 UTC = 13:00 KST
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Which stage to run"
+        type: choice
+        options: [all, collector, picker, creator]
+        default: all
+
+concurrency:
+  group: produce
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STAGE: ${{ inputs.stage || 'all' }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_DB_ID: ${{ secrets.NOTION_DB_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Collector
+        if: env.STAGE == 'all' || env.STAGE == 'collector'
+        run: python -m pipeline.collector
+      - name: Picker
+        if: env.STAGE == 'all' || env.STAGE == 'picker'
+        run: python -m pipeline.picker
+      - name: Creator
+        if: env.STAGE == 'all' || env.STAGE == 'creator'
+        run: python -m pipeline.creator

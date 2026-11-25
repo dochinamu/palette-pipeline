@@ -1,0 +1,13 @@
+# Collector settings. Edit here, not in code.
+queries:
+  - 자취 요리
+  - 1인분 집밥
+  - 혼밥 레시피
+  - 하이디라오 소스 조합   # 팔레트키친 실제 사용 사례, 시리즈용
+
+daily_limit: 15          # max new rows per day (KST), shared across runs and queries
+results_per_query: 25    # YouTube search results fetched per query (max 50)
+max_duration_sec: 180    # Shorts can be up to 3 minutes
+published_within_days: 30
+region_code: KR
+relevance_language: ko
