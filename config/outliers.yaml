@@ -1,0 +1,14 @@
+# YouTube outlier finder settings (tools/youtube_outliers.py). Edit here, not in code.
+# Ad-hoc research tool, not a pipeline stage: it does not touch Notion.
+query: 자취 요리
+published_within_days: 7
+max_duration_sec: 180        # Shorts can be up to 3 minutes
+max_subscribers: 100000      # keep channels at or below this; hidden counts are dropped
+min_subscribers: 1000        # tiny channels have tiny medians, so their scores jump
+min_views: 10000             # drop candidates below this before spending quota on their channel
+search_pages: 1              # 50 results per page; each page costs 100 quota units
+channel_recent_videos: 20    # recent uploads per channel used for the median (max 50)
+min_median_samples: 3        # skip channels with fewer other recent uploads than this
+top_n: 10
+region_code: KR
+relevance_language: ko
