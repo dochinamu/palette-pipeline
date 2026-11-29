@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: var(--w);
+  height: var(--h);
+}
+
+body {
+  font-family: var(--font-body), "Apple SD Gothic Neo", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  padding: 96px 88px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.logo {
+  font-family: var(--font-logo), sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+
+.pager {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* 표지 */
+.cover { background: var(--point); color: var(--bg); }
+.cover .kicker {
+  margin-top: auto;
+  font-size: 44px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.cover .title {
+  margin-top: 28px;
+  font-size: 128px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+}
+.cover .title mark {
+  background: none;
+  color: var(--point-light);
+}
+.cover .sub {
+  margin-top: 48px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.cover .bottom { margin-top: 120px; }
+.cover .pager { color: var(--bg); opacity: 0.7; }
+
+/* 단계 */
+.step .num {
+  margin-top: 150px;
+  font-family: var(--font-logo), sans-serif;
+  font-weight: 600;
+  font-size: 220px;
+  line-height: 0.9;
+  color: var(--point);
+  letter-spacing: -0.02em;
+}
+.step .main {
+  margin-top: 64px;
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+}
+.step .main mark {
+  background: linear-gradient(transparent 58%, var(--point-light) 58%);
+  color: inherit;
+}
+.step .sub {
+  margin-top: auto;
+  padding-top: 40px;
+  border-top: 3px solid var(--line);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+/* 마지막 */
+.end { background: var(--point-light); }
+.end .main {
+  margin-top: auto;
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+}
+.end .main mark {
+  background: none;
+  color: var(--point);
+}
+.end .handle {
+  margin-top: 56px;
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--point);
+}
+.end .bottom { margin-top: 120px; }

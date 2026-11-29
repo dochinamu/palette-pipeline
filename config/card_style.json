@@ -1,0 +1,19 @@
+{
+  "_source": "palette-kitchen-app.vercel.app CSS 변수 (2026-11-29)",
+  "size": { "width": 1080, "height": 1350 },
+  "color": {
+    "background": "#f9f5ec",
+    "foreground": "#1f1a17",
+    "muted": "#8a8078",
+    "line": "#e6dece",
+    "point": "#4e8ddf",
+    "point_light": "#f9efb6",
+    "surface": "#f0e9da"
+  },
+  "font": {
+    "body": "Pretendard Variable",
+    "logo": "Fredoka"
+  },
+  "brand_name": "Palette Kitchen",
+  "handle": "@palettekitch.en"
+}
