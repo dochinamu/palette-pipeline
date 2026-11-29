@@ -1,0 +1,46 @@
+# Settings for tools/publish.py, tools/review.py, tools/ig_token.py. Edit here, not in code.
+# Secrets stay in .env: IG_TOKEN (long-lived, about 60 days), IG_USER_ID, IG_APP_SECRET. Never commit them.
+# Token comes from the "posts" app, Instagram API use case, "API setup with Unified login" (EAA token, graph.facebook.com).
+
+api_version: v27.0          # latest per Meta docs read 2026-11-30
+app_id: "1009959591539689"   # Meta app "posts" (not secret). The app secret goes in .env as IG_APP_SECRET.
+
+token:
+  # tools/ig_token.py (also run automatically at the start of publish.py and review.py)
+  refresh_days_before: 14   # refresh when fewer days than this remain
+  required_scopes: [instagram_basic, instagram_content_publish, instagram_manage_insights]
+
+# Host is chosen from the token: Instagram Login tokens -> graph.instagram.com, Facebook Login tokens (EAA...) -> graph.facebook.com
+hosts:
+  instagram_login: https://graph.instagram.com
+  facebook_login: https://graph.facebook.com
+
+publish:
+  # Default caption: first key found. Override with --caption-file.
+  caption_sources:
+    - [cards.json, post_caption]
+    - [clone_brief.json, post_caption_ko]
+  default_reel: render/reel_short_audio.mp4
+  default_cards_dir: cards
+  # AI self-disclosure (is_ai_generated). Reels here are made from generated footage; cards are template renders.
+  ai_generated:
+    reel: true
+    carousel: false
+  reel_share_to_feed: true
+  reel_duration_sec: [3, 900]
+  carousel_items: [2, 20]
+  caption_max_chars: 2200
+  caption_max_hashtags: 30
+  status_poll_seconds: 15
+  status_timeout_seconds: 600
+  # Carousel images must be reachable at a public URL (Meta fetches them). No host is set up yet:
+  # the owner chooses one first. Until then pass --image-base-url where card_XX.png are already served.
+  image_host: null
+
+review:
+  # Checkpoints after the publish time. `python -m tools.review <run> --due` runs only those that are due and not yet recorded.
+  checkpoints_hours: {24h: 24, 7d: 168}
+  metrics:
+    REELS: [views, reach, saved, shares]            # profile_visits is not offered for reels
+    FEED: [views, reach, saved, shares, profile_visits]
+    CAROUSEL_ALBUM: [views, reach, saved, shares, profile_visits]
