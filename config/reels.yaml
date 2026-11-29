@@ -1,0 +1,29 @@
+# Settings for the reels stages (pipeline.format_picker, pipeline.script_writer). Edit here, not in code.
+model: claude-opus-5-5
+effort: medium
+max_tokens: 16000
+description_max_chars: 1500
+target_duration_sec: 35      # finished reel length to aim for
+meals_per_course: 3          # first meal + picked follow-ups (the app suggests 3 options per step; we pick 2)
+
+# Code-side lint for script captions (pipeline.script_writer). Claude also self-checks, but this list is
+# checked mechanically so the report can count what the model missed.
+banned_chars: ["!", "·", "—"]
+banned_phrases: ["어쩔 수 없이", "돈이 없어서"]   # v3 (2026-11-29 16:20): only phrases that are never fine; money/waste framing is judged in context by Claude's self-check
+blur_thumbnails: false   # v2: show app screens as they are (owner, 2026-11-29)
+use_app_in_reels: false  # reels are for channel awareness; the app lives in the profile link and pinned posts (owner, 2026-11-29)
+
+# Swaps applied to every cloned reel (owner can edit). Everything not listed stays as in the reference.
+default_swaps:
+  - element: 원본 크리에이터 표시 (채널 이름, 워터마크, 로고, 얼굴)
+    to: 넣지 않거나 우리 채널 @palettekitch.en 표시로
+  - element: 원본 소리
+    to: 생성한 자연음 (음악은 인스타에서 추가)
+  - element: 원본 자막 문장
+    to: 같은 정보를 우리 말투로 다시 쓴 자막 (순서, 위치, 길이, 리듬은 그대로, 이모지도 우리 것으로)
+
+# Where generated footage comes from (owner, 2026-11-29 17:59): higgsfield_mcp | hiapi
+# higgsfield_mcp: Claude Code calls the Higgsfield MCP (https://mcp.higgsfield.ai/mcp, OAuth, uses the paid plan's credits)
+# and hands the clips to Hypit, which only composes. hiapi: Hypit calls models through HiAPI with HIAPI_API_KEY.
+generator: higgsfield_mcp
+video_model: seedance        # ask for the cheapest Seedance tier first; step up only if the result is unusable
