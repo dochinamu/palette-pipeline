@@ -1,0 +1,190 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+  <import as="visual" from="@hypit/visual-track@1"/>
+  <import as="audio" from="@hypit/audio-track@1"/>
+  <import as="text" from="@hypit/text@1"/>
+  <import as="gpt" from="@hypit/gpt-image@1"/>
+  <import as="ugc" source="@hypit/gpt-image-kits/phone-ugc-v1"/>
+  <import as="seedance" from="@hypit/seedance@1"/>
+  <import as="mediaop" from="@hypit/media-operations@1"/>
+  <import as="media" from="@hypit/media@1"/>
+  <import as="time" from="@hypit/timeline-author@1"/>
+  <import as="space" from="@hypit/spatial@1"/>
+  <import as="fonts" from="@hypit/fontsource@1"/>
+  <import as="typo" from="@hypit/text-fine@1"/>
+  <import as="film" from="@hypit/film@1"/>
+  <import as="html" from="@hypit/html-video@1"/>
+  <import as="look" source="./look.svs"/>
+
+  <space:Canvas id="canvas" width="1080" height="1920"/>
+  <time:Clock id="clock" frame-rate="30"/>
+  <space:Frame id="full" within={canvas.bounds} left="0%" top="0%" right="100%" bottom="100%"/>
+  <space:Frame id="watermark-band" within={canvas.bounds} left="10%" top="1.5%" right="90%" bottom="4.5%"/>
+  <space:Frame id="title-band" within={canvas.bounds} left="4%" top="42%" right="96%" bottom="54%"/>
+  <space:Frame id="time-band" within={canvas.bounds} left="6%" top="49.3%" right="94%" bottom="51.5%"/>
+  <space:Frame id="caption-band" within={canvas.bounds} left="4%" top="51.5%" right="96%" bottom="54.5%"/>
+
+  <!-- One set still (GPT Image 2) keeps the kitchen, props and light consistent across the four video requests. -->
+  <text:Value id="set-person">Only a young woman's two hands and forearms are visible, entering the frame from the bottom and right edges. Natural light skin, short unpainted nails, no rings, no jewelry. No face or body is in frame.</text:Value>
+  <text:Value id="set-shot">A phone held directly overhead looking straight down at a kitchen counter, vertical frame. A large round light grey plastic cutting board fills the lower middle of the frame with one whole fresh green cabbage on it and a chef's knife beside it. Upper left: a small cream-colored ceramic rabbit figurine with a round body and short rounded ears, a plain handmade-looking ornament. Upper right: an empty light wooden bowl. Along the top edge: a dish rack and a patterned black and white tile backsplash.</text:Value>
+  <text:Value id="set-setting">A small Korean studio-apartment kitchen in the evening under warm indoor ceiling light. Speckled grey granite-look countertop, pale greens of the cabbage against warm wood and grey. Lived-in and tidy. No text, no labels, no logos anywhere.</text:Value>
+  <text:Render id="set-prompt" template={ugc.phone-ugc-v1}>
+    <text:Set name="person" text={set-person}/>
+    <text:Set name="shot" text={set-shot}/>
+    <text:Set name="setting" text={set-setting}/>
+  </text:Render>
+  <gpt:Image id="set-still" prompt={set-prompt} aspect-ratio="9:16" resolution="2K"/>
+
+  <text:Value id="seg-a-prompt">Real phone footage filmed from a fixed overhead camera looking straight down at the kitchen counter in @image1, matching its framing, props, countertop, cutting board, bowl, rabbit figurine and warm evening light. Only hands and forearms appear; no face. Practical real-world home cooking with believable physical causality. EDIT LANGUAGE: crisp jump cuts between the stages below, camera position locked and identical in every shot. SOUND: natural sounds only: knife on the cutting board, cabbage leaves rustling, plastic wrap and bag crinkling. No music, no speech, no voice. SCREEN AND TEXT HYGIENE: no subtitles, captions, timestamps, floating words, labels, watermarks or logos. Shot 1 (0-1 s): both hands turn a whole round green cabbage on the cutting board. Shot 2 (1-4 s): a chef's knife slices the four rounded sides off the cabbage, leaving a square block of the core in the middle; the cut-off pieces are set aside in a stack beside the board. Shot 3 (4-5 s): one hand lifts away the large outer leaf pieces and sets them apart for wraps. Shot 4 (5-10 s): the knife cuts the outer slabs into bite-size squares with quick downward chops, stopping just above the core, leaving a pile of cabbage squares.</text:Value>
+  <seedance:ReferenceVideo id="seg-a" model="standard" prompt={seg-a-prompt} duration="10" resolution="1080p" aspect-ratio="9:16" generate-audio="true">
+    <seedance:Reference image={set-still.image} person-reference="false"/>
+  </seedance:ReferenceVideo>
+  <mediaop:Normalize id="seg-a-media" source={seg-a.video} clock={clock} video="primary-moving" audio="default" span-authority="video"/>
+  <text:Value id="seg-b-prompt">Real phone footage filmed from a fixed overhead camera looking straight down at the kitchen counter in @image1, matching its framing, props, countertop, cutting board, bowl, rabbit figurine and warm evening light. Only hands and forearms appear; no face. Practical real-world home cooking with believable physical causality. EDIT LANGUAGE: crisp jump cuts between the stages below, camera position locked and identical in every shot. SOUND: natural sounds only: knife on the cutting board, cabbage leaves rustling, plastic wrap and bag crinkling. No music, no speech, no voice. SCREEN AND TEXT HYGIENE: no subtitles, captions, timestamps, floating words, labels, watermarks or logos. Shot 1 (0-4 s): the knife shaves the leaves around the square core into very thin shreds, the hand guiding the block, shreds piling up on the board. Shot 2 (4-5 s): a hand holds up the bare pale cabbage core toward the camera for a moment. Shot 3 (5-6 s): the hand puts a pile of thin shreds into a plastic zip bag standing in the wooden bowl. Shot 4 (6-9 s): the knife dices the core into small cubes and the fingers drop the cubes into a small clear plastic food container.</text:Value>
+  <seedance:ReferenceVideo id="seg-b" model="standard" prompt={seg-b-prompt} duration="9" resolution="1080p" aspect-ratio="9:16" generate-audio="true">
+    <seedance:Reference image={set-still.image} person-reference="false"/>
+  </seedance:ReferenceVideo>
+  <mediaop:Normalize id="seg-b-media" source={seg-b.video} clock={clock} video="primary-moving" audio="default" span-authority="video"/>
+  <text:Value id="seg-c-prompt">Real phone footage filmed from a fixed overhead camera looking straight down at the kitchen counter in @image1, matching its framing, props, countertop, cutting board, bowl, rabbit figurine and warm evening light. Only hands and forearms appear; no face. Practical real-world home cooking with believable physical causality. EDIT LANGUAGE: crisp jump cuts between the stages below, camera position locked and identical in every shot. SOUND: natural sounds only: knife on the cutting board, cabbage leaves rustling, plastic wrap and bag crinkling. No music, no speech, no voice. SCREEN AND TEXT HYGIENE: no subtitles, captions, timestamps, floating words, labels, watermarks or logos. Shot 1 (0-1.5 s): the knife slices the remaining cabbage wedge into thin shreds. Shot 2 (1.5-3 s): a hand playfully picks up the small rabbit figurine and swings it close past the camera, then puts it back. Shot 3 (3-4 s): a big mound of thin cabbage shreds on a white oval plate; a hand pulls a sheet of plastic food wrap from a box and lays a handful of shreds on it. Shot 4 (4-6 s): both hands press one meal-size handful of shreds into a white bowl lined with wrap. Shot 5 (6-9 s): the hands twist the wrap closed and roll it into a tight round ball, and a few wrapped balls sit on the board.</text:Value>
+  <seedance:ReferenceVideo id="seg-c" model="standard" prompt={seg-c-prompt} duration="9" resolution="1080p" aspect-ratio="9:16" generate-audio="true">
+    <seedance:Reference image={set-still.image} person-reference="false"/>
+  </seedance:ReferenceVideo>
+  <mediaop:Normalize id="seg-c-media" source={seg-c.video} clock={clock} video="primary-moving" audio="default" span-authority="video"/>
+  <text:Value id="seg-d-prompt">Real phone footage filmed from a fixed overhead camera looking straight down at the kitchen counter in @image1, matching its framing, props, countertop, cutting board, bowl, rabbit figurine and warm evening light. Only hands and forearms appear; no face. Practical real-world home cooking with believable physical causality. EDIT LANGUAGE: crisp jump cuts between the stages below, camera position locked and identical in every shot. SOUND: natural sounds only: knife on the cutting board, cabbage leaves rustling, plastic wrap and bag crinkling. No music, no speech, no voice. SCREEN AND TEXT HYGIENE: no subtitles, captions, timestamps, floating words, labels, watermarks or logos. Shot 1 (0-1 s): the rabbit figurine is lifted and wobbled right in front of the camera, close and soft-focus. Shot 2 (1-2 s): about seven wrapped round cabbage balls sit on the grey cutting board. Shot 3 (2-4 s): hands in a pink floral long-sleeve pajama top place a folded paper kitchen towel on both sides of a plastic bag of cabbage. Shot 4 (4-8 s): the hands press the air out of a large clear plastic bag holding the cabbage balls and tie it shut, the bag crinkling.</text:Value>
+  <seedance:ReferenceVideo id="seg-d" model="standard" prompt={seg-d-prompt} duration="8" resolution="1080p" aspect-ratio="9:16" generate-audio="true">
+    <seedance:Reference image={set-still.image} person-reference="false"/>
+  </seedance:ReferenceVideo>
+  <mediaop:Normalize id="seg-d-media" source={seg-d.video} clock={clock} video="primary-moving" audio="default" span-authority="video"/>
+
+  <time:Timeline id="program" clock={clock} end="seg-d.end">
+    <time:Window id="seg-a" from="start" for="300f"/>
+    <time:Window id="seg-b" from="seg-a.end" for="270f"/>
+    <time:Window id="seg-c" from="seg-b.end" for="270f"/>
+    <time:Window id="seg-d" from="seg-c.end" for="240f"/>
+    <time:Window id="title" from="start" for="30f"/>
+    <time:Window id="cap01" from="start+30f" until="start+128f"/>
+    <time:Window id="cap02" from="start+128f" until="start+160f"/>
+    <time:Window id="cap03" from="start+160f" until="start+213f"/>
+    <time:Window id="cap04" from="start+213f" until="start+299f"/>
+    <time:Window id="cap05" from="start+299f" until="start+414f"/>
+    <time:Window id="cap06" from="start+414f" until="start+451f"/>
+    <time:Window id="cap07" from="start+451f" until="start+480f"/>
+    <time:Window id="cap08" from="start+480f" until="start+556f"/>
+    <time:Window id="cap09" from="start+556f" until="start+606f"/>
+    <time:Window id="cap10" from="start+606f" until="start+655f"/>
+    <time:Window id="cap11" from="start+655f" until="start+680f"/>
+    <time:Window id="cap12" from="start+680f" until="start+738f"/>
+    <time:Window id="cap13" from="start+738f" until="start+836f"/>
+    <time:Window id="cap14" from="start+836f" until="start+892f"/>
+    <time:Window id="cap15" from="start+892f" until="start+946f"/>
+    <time:Window id="cap16" from="start+946f" until="start+1080f"/>
+  </time:Timeline>
+
+  <visual:Track id="picture" timeline={program.timeline}>
+    <visual:Clip id="seg-a-pic" media={seg-a-media.media} during={program.seg-a} frame={full} z="10" fit="cover"/>
+    <visual:Clip id="seg-b-pic" media={seg-b-media.media} during={program.seg-b} frame={full} z="10" fit="cover"/>
+    <visual:Clip id="seg-c-pic" media={seg-c-media.media} during={program.seg-c} frame={full} z="10" fit="cover"/>
+    <visual:Clip id="seg-d-pic" media={seg-d-media.media} during={program.seg-d} frame={full} z="10" fit="cover"/>
+  </visual:Track>
+  <audio:Track id="sound" timeline={program.timeline}>
+    <audio:Clip id="seg-a-snd" source={seg-a-media.media} during={program.seg-a}/>
+    <audio:Clip id="seg-b-snd" source={seg-b-media.media} during={program.seg-b}/>
+    <audio:Clip id="seg-c-snd" source={seg-c-media.media} during={program.seg-c}/>
+    <audio:Clip id="seg-d-snd" source={seg-d-media.media} during={program.seg-d}/>
+  </audio:Track>
+
+  <fonts:Face id="hand-ko" package="@fontsource/gaegu" weight="700" style="normal"/>
+  <fonts:Face id="soft-ko" package="@fontsource/gowun-dodum" weight="400" style="normal"/>
+  <fonts:Face id="emoji" package="@fontsource/noto-color-emoji" weight="400" style="normal"/>
+  <media:FontStack id="title-font" primary={hand-ko}><media:Fallback font={emoji}/></media:FontStack>
+  <media:FontStack id="caption-font" primary={soft-ko}><media:Fallback font={emoji}/></media:FontStack>
+  <typo:Style id="title-style" recipe={look.text.title} font={title-font}>
+    <typo:Shadow color="#00000080" x="0" y="2" blur="4"/>
+    <typo:Fill color="#FFFFFF"/>
+  </typo:Style>
+  <typo:Style id="caption-style" recipe={look.text.caption} font={caption-font}>
+    <typo:Shadow color="#00000080" x="0" y="2" blur="4"/>
+    <typo:Fill color="#FFFFFF"/>
+  </typo:Style>
+  <typo:Style id="time-style" recipe={look.text.time} font={caption-font}>
+    <typo:Shadow color="#00000080" x="0" y="2" blur="4"/>
+    <typo:Fill color="#FFFFFF"/>
+  </typo:Style>
+  <typo:Style id="mark-style" recipe={look.text.mark} font={title-font}>
+    <typo:Shadow color="#00000080" x="0" y="2" blur="4"/>
+    <typo:Fill color="#FFFFFF"/>
+  </typo:Style>
+
+  <typo:Flow id="watermark" timeline={program.timeline} within={watermark-band} style={mark-style} z="50" during={program.window} wrap="none">@palettekitch.en</typo:Flow>
+  <typo:Flow id="title" timeline={program.timeline} within={title-band} style={title-style} z="40" during={program.title}><typo:P>자취생의<typo:Break/>양배추 소분하는 날!</typo:P></typo:Flow>
+  <typo:Flow id="time01" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap01} wrap="none">08:50 PM</typo:Flow>
+  <typo:Flow id="cap01" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap01} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">가운데 네모 남기고 자르기🔪</typo:Flow>
+  <typo:Flow id="time02" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap02} wrap="none">08:52 PM</typo:Flow>
+  <typo:Flow id="cap02" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap02} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">쌈용은 따로 빼주고</typo:Flow>
+  <typo:Flow id="time03" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap03} wrap="none">08:53 PM</typo:Flow>
+  <typo:Flow id="cap03" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap03} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">볶음용은 깍둑썰기 !</typo:Flow>
+  <typo:Flow id="time04" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap04} wrap="none">08:53 PM</typo:Flow>
+  <typo:Flow id="cap04" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap04} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">( 심지 부분 위쪽까지만! )</typo:Flow>
+  <typo:Flow id="time05" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap05} wrap="none">08:55 PM</typo:Flow>
+  <typo:Flow id="cap05" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap05} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">심지 주변은 얇게 채썰기 ..</typo:Flow>
+  <typo:Flow id="cap06" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap06} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">✨</typo:Flow>
+  <typo:Flow id="time07" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap07} wrap="none">08:58 PM</typo:Flow>
+  <typo:Flow id="cap07" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap07} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">들어가 ..</typo:Flow>
+  <typo:Flow id="time08" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap08} wrap="none">08:59 PM</typo:Flow>
+  <typo:Flow id="cap08" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap08} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">심지는 작게 잘라주기</typo:Flow>
+  <typo:Flow id="time09" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap09} wrap="none">09:01 PM</typo:Flow>
+  <typo:Flow id="cap09" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap09} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">나머지 양배추는 얇게 썰썰-</typo:Flow>
+  <typo:Flow id="time10" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap10} wrap="none">09:02 PM</typo:Flow>
+  <typo:Flow id="cap10" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap10} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">🐰</typo:Flow>
+  <typo:Flow id="time11" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap11} wrap="none">09:10 PM</typo:Flow>
+  <typo:Flow id="cap11" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap11} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">랩 위에 한 주먹!</typo:Flow>
+  <typo:Flow id="time12" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap12} wrap="none">09:10 PM</typo:Flow>
+  <typo:Flow id="cap12" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap12} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">한 끼 분량으로 꾹꾹</typo:Flow>
+  <typo:Flow id="time13" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap13} wrap="none">09:11 PM</typo:Flow>
+  <typo:Flow id="cap13" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap13} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">돌돌 ..</typo:Flow>
+  <typo:Flow id="time14" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap14} wrap="none">09:10 PM</typo:Flow>
+  <typo:Flow id="cap14" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap14} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">🐰🏭</typo:Flow>
+  <typo:Flow id="time15" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap15} wrap="none">09:21 PM</typo:Flow>
+  <typo:Flow id="cap15" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap15} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">비닐에 담은 건 앞뒤로 키친타올 깔고</typo:Flow>
+  <typo:Flow id="time16" timeline={program.timeline} within={time-band} style={time-style} z="40" during={program.cap16} wrap="none">09:21 PM</typo:Flow>
+  <typo:Flow id="cap16" timeline={program.timeline} within={caption-band} style={caption-style} z="40" during={program.cap16} wrap="none" overflow="shrink" max-lines="1" minimum-scale="0.6">공기 쫙 빼서 밀봉💨</typo:Flow>
+
+  <film:Film id="main" canvas={canvas.canvas} timeline={program.timeline} appearance={look.film.main}>
+    <film:Track source={picture.visual}/>
+    <film:Track source={sound.audio}/>
+    <film:Track source={watermark.visual}/>
+    <film:Track source={title.visual}/>
+    <film:Track source={time01.visual}/>
+    <film:Track source={cap01.visual}/>
+    <film:Track source={time02.visual}/>
+    <film:Track source={cap02.visual}/>
+    <film:Track source={time03.visual}/>
+    <film:Track source={cap03.visual}/>
+    <film:Track source={time04.visual}/>
+    <film:Track source={cap04.visual}/>
+    <film:Track source={time05.visual}/>
+    <film:Track source={cap05.visual}/>
+    <film:Track source={cap06.visual}/>
+    <film:Track source={time07.visual}/>
+    <film:Track source={cap07.visual}/>
+    <film:Track source={time08.visual}/>
+    <film:Track source={cap08.visual}/>
+    <film:Track source={time09.visual}/>
+    <film:Track source={cap09.visual}/>
+    <film:Track source={time10.visual}/>
+    <film:Track source={cap10.visual}/>
+    <film:Track source={time11.visual}/>
+    <film:Track source={cap11.visual}/>
+    <film:Track source={time12.visual}/>
+    <film:Track source={cap12.visual}/>
+    <film:Track source={time13.visual}/>
+    <film:Track source={cap13.visual}/>
+    <film:Track source={time14.visual}/>
+    <film:Track source={cap14.visual}/>
+    <film:Track source={time15.visual}/>
+    <film:Track source={cap15.visual}/>
+    <film:Track source={time16.visual}/>
+    <film:Track source={cap16.visual}/>
+  </film:Film>
+  <html:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

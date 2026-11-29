@@ -114,3 +114,136 @@
   - 재실행: 검색 50 → 3분 이하 49 → 조회수 1만+ 20 → 구독자 1천~10만 11 → 점수 11. 할당량 120 units
   - 1위 13.2x(연예인 언급 영상), 2배 이상은 4개뿐. 6~10위는 채널 중앙값 이하(0.2~0.9x)라 엄밀히는 아웃라이어 아님
   - 1주·검색 50개로는 후보가 적음 → 필요하면 `search_pages: 2`나 기간 확대
+- (추가) 여러 검색어 지원: `queries` 목록, `min_score: 2`, `top_per_query: 3`, 기간 14일. 채널 조회는 검색어끼리 캐시 공유
+  - 검색어: 자취 꿀템 / 자취 필수 앱 / 다이소 꿀템 / 이거 모르면 손해. 할당량 466 units(search 4회 = 400)
+  - "자취 필수 앱"은 검색 단계부터 0건(쇼츠·KR·14일 조건). 앱 소개 쇼츠는 다른 표현으로 찾아야 할 듯
+  - "다이소 꿀템"은 50개 모두 1만 회 이상, 2배 이상이 37개로 가장 강한 주제
+  - 제목 기준 "물건/앱 하나 소개" 구조는 상위 10개 중 2개뿐. 대부분 "N가지" 목록형이나 생활 팁
+
+## 2026-11-28 (토) — 아웃라이어 재조회 (생활 꿀템 검색어 4개)
+**누가**: Claude Code (직접 실행) · **걸린 시간**: 약 5분
+
+- 설정은 전날 것 그대로(검색어 4개, 14일, `min_score: 2`, 검색어별 3개). 할당량 472 units
+- 2배 이상 남은 수: 자취 꿀템 1 / 자취 필수 앱 0(검색 0건) / 다이소 꿀템 36 / 이거 모르면 손해 4
+- 상위 7개를 제목으로 보면 "물건 하나 소개"로 보이는 건 1개("다이소에서 이거 모르면 인생 손해보는 혁명템"), 판단이 애매한 게 1개. 나머지는 "N가지" 목록형이나 팁
+- "이거 모르면 손해"는 오토바이·수능 등 주제가 흩어짐 → 단독보다는 "다이소/자취 + 이거 모르면 손해"처럼 묶어야 쓸 만함
+
+## 2026-11-29 (일) — 릴스 파이프라인 2·4단계 코드
+**누가**: Claude (claude.ai, 기기 연결 셸에서 직접 작성. CLAUDE.md의 Antigravity 위임 절차는 이번 주 사용자 지시로 생략) · **걸린 시간**: 약 1시간
+
+**한 일**
+- `tools/youtube_outliers.py`에 `--json` 추가: 남은 후보를 `runs/<run>/candidates.json`으로 저장
+- `config/reels.yaml`, `config/brand_rules.md`(SWAI 컨셉 노트 기준 브랜드 규칙, 모든 릴스 프롬프트에 들어감)
+- `pipeline/reels_common.py`: run 폴더, run.json 기록, Claude 구조화 호출 공통
+- `pipeline/format_picker.py` + `prompts/format_picker_v1.md`: 후보 중 실존 인물 훅, 광고, 진행자 필요한 형식을 빼고 하나를 골라 장면 구조(beat)로 정리 → format.json, format.md
+- `pipeline/script_writer.py` + `prompts/script_writer_v1.md`: 빌린 구조와 앱 실제 결과로 장면별 대본 → script.json, script.md. Claude 자체 점검 뒤 코드로 다시 점검(금지 문자, 금지 표현, 메뉴 이름 일치, AI 장면 프롬프트 유무)
+- 첫 실행: `runs/20261129-course-01/` 찾기 단계 성공(후보 11개, 할당량 661 units)
+
+**막힌 곳**
+- Claude 작업 공간(기기 셸)에서 api.anthropic.com은 열려 있지만, 우리 키든 가짜 키든 똑같이 평문 "Unauthorized" 401 → 프록시가 막는 것으로 보임(Anthropic 원래 오류는 JSON). Claude를 부르는 단계는 맥에서 실행해야 함
+- 앱 녹화용 브라우저: Playwright 다운로드 주소 차단, npm의 @sparticuz/chromium은 x86용, GitHub의 arm64 실행 파일은 보안 검사로 실행 거부 → 녹화도 맥에서
+
+## 2026-11-29 (일) 06:30 — 3단계 앱 녹화 코드
+**누가**: Claude (claude.ai, 사용자 Chrome에서 앱 흐름을 직접 따라가 본 뒤 작성) · **걸린 시간**: 약 30분
+
+- 앱 흐름 확인: 레시피 가져오기 → 링크 → 레시피 읽기 → 저장 → 레시피 화면 → 이 재료로 다음 끼니 차리기 → 후보 3개(이어 쓰는 재료, 추가 재료, 유튜브 썸네일) → 고르면 읽는 중 → 저장됨 → 코스 탭에 "양배추 덮밥 코스, 재료로 3끼"
+- 시험 데이터(사용자 Chrome의 앱): 양배추 덮밥(https://www.youtube.com/shorts/qqnaOJRzHd0) → 양배추전, 중화 새우볶음밥
+- `pipeline/app_recorder.py`: 새 브라우저(9:16)로 위 흐름을 돌리며 한 번에 녹화(flow.webm), 화면마다 스크린샷과 녹화 속 시각을 app.json에 남김. 후보는 주재료를 이어 쓰는 것 먼저 고름. 맥에서 실행
+- `config/reels.yaml` meals_per_course 4 → 3 (후보 3개 중 2개를 고르는 게 실제 "고르기"에 가까움)
+
+**관찰**
+- 후보 이름과 저장된 이름이 다를 수 있음: 후보 "새우볶음밥" → 저장 "중화 새우볶음밥"(유튜브 레시피 제목 기준). 대본에는 코스 화면에 나온 이름을 씀
+- 앱 버그: "후추 약간"이 재료 두 개(후추, 약간)로 나뉨 (SWAI 쪽에서 고칠 것)
+- 후보와 코스 화면에 다른 사람의 유튜브 썸네일이 크게 보임 → 릴스에 그대로 쓸지 미정
+
+## 2026-11-29 (일) 06:40 — 3·4단계 첫 실행 (runs/20261129-course-01) 과 v2
+**누가**: 사용자가 맥에서 실행, Claude가 결과 검토·수정
+
+**결과**
+- 앱 후보가 Chrome 시험 때와 달랐음(같은 첫 끼인데 양배추 계란볶음 / 양배추 라면 / 새우볶음밥) → 앱 추천은 매번 달라질 수 있음. run.json과 app.json에 그때 나온 결과를 남기는 이유
+- 고른 후보 이름과 저장된 이름이 다름: 양배추 계란볶음 → "양배추 계란전", 양배추 라면 → "윤남노 셰프의 비법라면". 저장 이름은 유튜브 레시피 제목
+- script_writer v1: Claude 자체 점검 2개 어김(실명, 화면과 자막 불일치), 코드 점검 1개. Claude가 실명 메뉴를 지어내지 않고 [앱 결과 3] 자리표시자로 둠 → 점검 장치가 실제 문제를 잡음
+- 화면 확인(Claude가 스크린샷 직접 봄): 후보 썸네일에 다른 크리에이터 얼굴, "65kg→44kg" 같은 다이어트 문구가 보임. 코스 탭은 카드 한 장(남의 썸네일)만 보여서 코스 장면으로 약함
+
+**고친 것 (v2)**
+- app_recorder: 화면마다 남의 썸네일 위치(thumb_boxes)를 남겨 5단계에서 자동으로 흐리게. 메뉴는 앱이 고른 이름(menu), 유튜브 제목은 saved_title로 따로 기록. 코스 장면으로 첫 끼 화면의 "이어 먹는 끼니" 목록(course_on_recipe) 추가
+- prompts/script_writer_v2.md: saved_title은 자막에 쓰지 말 것, 썸네일 내용 언급 금지. 코드 점검에 saved_title 노출 검사 추가
+- 재실행 폴더 runs/20261129-course-02 (1·2단계 결과는 course-01에서 복사)
+- (06:45) course-02 3단계 실패: 저장 직후 /folder/none으로 바로 가서 레시피 카드가 안 보임(60초 대기 초과). 저장이 비동기라 경쟁 상태로 보임 → 홈의 폴더 카드("레시피 N 개")가 뜰 때까지 기다린 뒤 눌러 들어가게 고침. 실패하면 app/error.png와 error.txt를 남기게 함
+- (06:47) 다시 실패: 앱이 지나온 화면을 숨겨 둔 채 남겨서 <main>이 3개 → 보이는 main만 읽게 고침 (main:visible)
+- (06:50) course-02 3·4단계 성공. 후보: 양배추 계란볶음밥 / 새우 부추전 / 양배추 샐러드 → 주재료 우선으로 계란볶음밥, 샐러드 고름. 저장 이름은 "양배추 볶음밥", "강남 한정식집 스타일 샐러드"(유튜브 제목). 대본 v2: 11장면, AI 장면 1개(생양배추 훅), Claude 자체 점검 어김 1(자막 길이), 코드 점검 0. 썸네일 위치는 후보 화면부터 3~4개씩 기록됨
+- v1 대 v2: 자체 점검 어김 2 → 1, 코드 점검 1 → 0, 실명 노출 0
+
+## 2026-11-29 (일) 12:00 — 대본 승인, 5단계 준비
+- 11:55 사람이 course-02 대본 승인(수정 없음). 5단계는 Hypit으로 하기로 사람이 결정(조립 스크립트 대신)
+- 5a `pipeline/clip_prep.py`: 앱 장면 클립 + 흐림. 처음엔 녹화 영상에서 잘랐는데 Playwright 녹화가 360x640 화면을 720x1280 틀 왼쪽 위에 회색 여백으로 넣어서(확대 안 함) 흐림 위치가 어긋남 → 장면마다 찍은 스크린샷을 원본으로 바꿈. 코스 화면의 유튜브 플레이어(iframe)가 흐림에서 빠짐 → 이번 run은 app.json에 manual_blur로 직접 추가(run.json에 기록), 녹화 코드는 iframe, video까지 잡고 숨은 요소는 빼게 고침, 스크린샷 배율 2 → 3
+- Claude가 클립 프레임을 직접 보고 흐림 위치 확인(render/check_frames.jpg)
+- 5b `.claude/commands/render-reel.md` + `docs/tasks/render_hypit.md`: 맥 Claude Code에서 Hypit으로 렌더링, HiAPI는 이미지 모델만
+- 관찰: 코스 목록에는 유튜브 제목 기반 저장 이름("강남 한정식집 스타일 샐러드")이 보이는데 자막은 앱이 고른 이름("양배추 샐러드") → 화면과 자막이 다르게 읽힘. 앱(SWAI)에서 코스 목록에 고른 메뉴 이름을 보여 주게 고치는 게 근본 해결
+
+## 2026-11-29 (일) 15:30 — Hypit 렌더 1차 (Claude Code)와 4번 장면 수정
+- Claude Code가 /render-reel로 렌더링: 1080x1920, 30fps, 36.5초, 자막 11개 일치, GPT Image 2 호출 1번(HiAPI), FFmpeg가 없어 한 번 멈췄다가 사용자가 brew로 설치
+- Claude Code 자체 확인에서 4번 장면(first_meal_saved)에 남의 유튜브 플레이어가 흐림 없이 보여 checks_passed=false로 기록, 게시 안 함 → 같은 종류의 빈틈이 두 번째로 사람 개입 없이 잡힘
+- app.json에 first_meal_saved.manual_blur 추가(run.json 기록), clip_prep 다시 실행. 녹화 코드는 이미 iframe을 잡게 고쳐져 있어 다음 run부터는 수동 추가 필요 없음
+- 남은 작은 문제: 7, 8번 긴 자막의 상자 오른쪽 여백 잘림(Claude Code 메모), Hypit이 무음 오디오 트랙을 넣음
+
+## 2026-11-29 (일) 16:00 — 방향 전환: 클론 모드
+- 사람 피드백(15:51): 1차 렌더는 원본을 거의 안 닮은 앱 화면 슬라이드라 올릴 수 없음. Hypit을 쓴 이유는 터진 영상을 거의 그대로 가져오고 요소만 바꾸기 위해서. 썸네일 흐림은 앱을 못생기게 만들고 필요 없음. Claude가 덧붙인 제한이 너무 빡빡했음. 원본이 터진 이유는 내용이 쓸모 있고 소리와 영상 느낌이 좋아서라고 봄
+- 바꾼 것
+  - `config/brand_rules.md` v2(v1은 brand_rules_v1.md로 보관): 원본을 가깝게 클론, 사용자 규칙만 남김(돈/낭비 프레임, 타협 표현, 계몽, 배달 비하, 앱이 안 만든 메뉴, ! · —). 원본 화면과 소리를 결과물에 직접 넣지 않는 것만 유지
+  - `config/reels.yaml`: blur_thumbnails false, 금지어에서 소분 뺌
+  - 새 단계 `pipeline/fetch_reference.py`(맥, yt-dlp): 고른 쇼츠 mp4를 runs/<run>/reference/에 받음(.gitignore, 참고용)
+  - 새 단계 `pipeline/clone_brief.py` + `prompts/clone_brief_v1.md`: 그대로 둘 것, 바꿀 것, 자막, 앱 화면 위치, 소리, Hypit 지시문 → clone_brief.md 승인
+  - 새 명령 `.claude/commands/clone-reel.md`: Hypit이 원본 파일과 지시서로 클론. 유료 요청 10개 넘으면 멈추고 보고
+- 1차 렌더(render-reel, 앱 슬라이드)는 비교 자료로 남김
+- (16:15) 사람이 fetch_reference(원본 36초, 2160x3840)와 clone_brief를 실행. 지시서: 샷 순서와 손질 정보는 그대로, 라벨 3개를 앱 코스(덮밥, 계란볶음밥, 샐러드)로, 훅은 낭비 대신 선택 문장으로, 엔딩은 앱 코스 화면. 자체 점검 어김 0
+- 코드 점검 2개는 지시서가 앱 화면을 키 대신 파일 경로로 적어서 생긴 것 → 둘 다 받게 고치고 `--relint`(API 호출 없이 다시 점검) 추가 → 0개
+- `tools/hiapi_balance.py`: HiAPI 잔액을 run.json에 기록. 첫 렌더 뒤 잔액 $0.02, 누적 사용 $0.08 (무료 200 크레딧은 약 $0.10이었던 것으로 보임). 클론은 영상 생성이 여러 번 필요해 충전 필요
+- (16:20) 사람 방향: 릴스는 앱 홍보가 아니라 채널 존재를 알리는 게 우선, 앱 코스 화면도 넣지 않음, 원본 거의 그대로 → brand_rules v2에 "릴스의 쓰임" 추가, reels.yaml use_app_in_reels false, `prompts/clone_brief_v2.md`(최소 변경, 사람 지시 우선), clone_brief에 `--direction` 추가(run.json에 기록), app.json 없어도 동작
+- (16:25) 사람 피드백: 가치를 "즐거움"으로 바꿨으니 "버린다"를 금지어처럼 엄격하게 막을 필요는 없음 → brand_rules: 돈/낭비를 릴스의 메시지로 삼지 않는 것만 남기고, 지나가는 실용적 언급은 허용. 코드 금지어는 "어쩔 수 없이", "돈이 없어서" 두 개만(맥락 판단은 Claude 자체 점검)
+- (16:30) 사람 피드백: 클론이면 "무엇을 바꿀지"만 정하면 됨 → `prompts/clone_brief_v3.md`: 지시서는 바꿀 목록(요소, 원본, 바꾸면, 이유)만. 나머지는 원본 그대로가 기본. `config/reels.yaml` default_swaps(원본 크리에이터 표시 → 넣지 않거나 @palettekitch.en, 원본 소리 → 생성 자연음)는 매번 들어감. clone-reel 명령도 "swaps 말고는 전부 원본 그대로"로 고침
+
+## 2026-11-29 (일) 17:10 — 클론 plan (Claude Code, /clone-reel, 빌드 안 함)
+- 승인된 clone_brief(v3, 바꿀 것 2개)로 `runs/20261129-course-02/hypit_clone/` 만들고 `hypit plan`까지만 실행(사용자 지시). 빌드와 유료 요청 없음
+- 원본 읽기: 36초, 고정 탑뷰, 손만 나옴, 점프컷 약 25개, 자막 16개(시간 + 짧은 문장, 제목만 손글씨체), 워터마크 @dabung_meal → @palettekitch.en
+- 구성: GPT Image 2로 세트 정지 이미지 1장 → Seedance 2.0(1080p, 자연음) 4개 요청(10/9/9/8초)에 참조로 넣어 같은 부엌 유지. 자막과 워터마크는 Hypit 글자로 얹음
+- plan: 유료 5건, 정가 약 $26.28. 720p면 약 $10.59, fast 720p 약 $6.42, mini 720p 약 $1.34
+- 결정 필요: 모델/해상도, HiAPI 충전(잔액 $0.02), 원본의 미피 인형(라이선스 캐릭터) → 계획은 일반 토끼 인형으로 바꿔 둠(brief swaps 밖 변경이라 사람 확인 필요)
+- Claude Code 메모(17:00): 앞선 /render-reel 실행 기록은 15:30 항목에 있음. 걸린 시간 약 40분
+- (17:10) hypit plan(Claude Code): 1080p Seedance 2.0이면 한 편 약 $26.28 → 사람 결정: Seedance 2.0 mini 720p(약 $1.34)로 먼저, 미피 인형(라이선스 캐릭터)은 일반 토끼 인형으로
+- (17:10) 윤리 논의: 원본이 개인 크리에이터가 직접 찍은 영상이라 문장까지 가져오는 건 걸림. 인스타는 원본 아닌 콘텐츠를 추천에서 빼서(우리 목표인 채널 알리기와 충돌) 이 점도 고려. 사람 결정: 자막은 같은 정보를 우리 말투로 다시 쓰기(기본 교체에 추가), 한 줄 더하기와 출처 표시는 하지 않음. clone-reel에 자막 표 승인 단계(3b) 추가
+- (17:56) HiAPI 대시보드(사람 확인): 무료 할당량 $0.10, 총 호출 2번, 누적 $0.08 → GPT Image 2 2K 장당 약 $0.04로 보면 FFmpeg 때문에 멈춘 첫 빌드 시도도 실제로 과금됨(Claude Code는 과금 안 됐을 거라고 봤음). 실패한 시도도 비용으로 셀 것. 자동 충전은 꺼 둠, 1회 $10 충전 예정
+- (18:00) 사람 결정: 장면 생성은 HiAPI 대신 힉스필드(구독, MCP 연결)로. 구독 플랜 크레딧은 MCP/CLI로 연결해야 쓸 수 있음(API는 별도 결제). config/reels.yaml에 generator: higgsfield_mcp. clone-reel: Claude Code가 힉스필드 MCP로 장면을 만들어 hypit_clone/assets/에 저장하고 Hypit은 편집만. 생성 전에 샷 목록, 모델, 크레딧을 보여 주고 사람 승인
+- (18:19) 사람: Higgsfield Starter 월간 결제. 다음은 `claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp`, `/mcp`에서 로그인, 그다음 `/clone-reel runs/20261129-course-02`. HiAPI는 더 충전 안 함. 업그레이드는 결과 보고 결정
+
+## 2026-11-29 23:25 · Claude Code · course-02 10샷 짧은 편집 (render_short)
+- 한 일: 기존 Higgsfield 클립 10개(s01, s02, s03, s04a, s04b, s07, s08, s09, s11, s12)와 승인 자막 10줄, 글자만 있는 끝 장면(4초)으로 Hypit 로컬 렌더. render/reel_short.mp4, 21.9초, 1080x1920 30fps, 무음.
+- 결정: 원본 mp4는 측정 증거로만 썼음(장면 전환 컷 시점, 자막 줄 픽셀 위치). SVML에는 넣지 않아 결과물에 원본 화면과 소리가 들어갈 수 없음. 끝 장면 색과 폰트는 runs/20261129-course-02/design_tokens.json 변수로 빼서 카드뉴스와 같이 씀.
+- 막힌 곳: `hypit get`이 기존 파일을 덮어쓰지 않아 첫 렌더 파일이 남아 있었음(오류는 grep에 가려짐). 지우고 다시 내보내 확인. 제목 2줄째가 원본보다 길어 잘려서 줄여 맞춤.
+- 크레딧: 0 (로컬 요청 23건). 걸린 시간: 약 25분.
+
+## 2026-11-29 23:55 · Claude Code · 카드 템플릿 들여오기, 끝 장면 색 통일, 소리 버전
+- 한 일: practical_ai/palette-cards의 config, templates, tools, samples를 레포에 복사(덮어쓴 파일 없음). card_style.json handle을 @palettekitch.en으로. 카드 7장 렌더(1080x1350, 3.2초, 금지 표현 0건). 릴스 끝 장면을 card_style 색과 Pretendard/Fredoka로 다시 렌더. 생성음 살린 reel_short_audio.mp4(컷마다 0.1초 페이드, 자막 5px 테두리 #1f1a17) 따로 저장, 무음 reel_short.mp4는 유지.
+- 결정: handle은 config/reels.yaml(사람이 정한 우리 채널 @palettekitch.en)을 근거로 바꿈. 영상 위 자막 폰트(Gaegu, Gowun Dodum)는 원본 클론이라 그대로, 끝 장면만 카드 폰트로.
+- 막힌 곳: 시스템 python에 playwright 없음 → .venv로 실행. Python 3.10 f-string 따옴표 오류 수정.
+- 크레딧: 0.
+
+## 2026-11-30 · Claude Code · 게시(tools/publish.py)와 반응(tools/review.py)
+- 한 일: `tools/ig_api.py`(공용 클라이언트), `tools/publish.py`(릴스 resumable upload, 캐러셀, `--check`), `tools/review.py`(조회, 도달, 저장, 공유, 프로필 방문 → run.json review, `--due`로 24h와 7d 지점만), `config/instagram.yaml`.
+- 결정: 사람이 직접 지시해 손으로 돌리는 도구(yes 입력 후 게시)로 tools/에 둠. 자동 게시 단계 pipeline/scheduler.py는 그대로(명세 → Antigravity 순서 유지). 호스트는 토큰으로 고름: EAA → graph.facebook.com, 그 밖(Instagram Login) → graph.instagram.com. AI 라벨은 is_ai_generated(Meta 문서 확인, 캐러셀은 부모 컨테이너에만).
+- 확인: 게시 없이 `--check`만. 현재 .env 토큰은 EAA(Facebook Login)라 그걸로 조회됨(@palettekitch.en, 게시물 0, 한도 0/100). 확인 화면에서 no 입력 시 아무 요청도 안 보내는 것 확인.
+- 막힌 곳: .env의 IG_USER_ID 끝에 `=`가 붙어 있어 계정 조회 실패 → 코드가 숫자가 아니면 멈추게 함. .env 값은 사람이 고칠 것. 인사이트에는 instagram_business_manage_insights 권한이 추가로 필요. 캐러셀 이미지 공개 URL 호스트는 미정(사람 승인 대기).
+- 걸린 시간: 약 30분.
+- (추가) Meta 대시보드가 "Instagram 로그인" 대신 "통합 로그인(Unified login)"으로 바뀌어 있었음. 통합 로그인 토큰도 EAA라 graph.facebook.com 그대로 씀(CLAUDE.md 규칙 유지). posts 앱 구성에 instagram_manage_insights 추가 → 토큰 문자열은 같고 권한만 늘어남(me/permissions 확인, 계정 insights 조회 성공). 사람이 IG_USER_ID의 `=` 고침. `--check` 통과: @palettekitch.en, 게시물 0, 한도 0/100. 막힌 곳: 토큰 발급 팝업이 Business Suite(업무용 로그인)로 넘어가 대시보드로 못 돌아옴 → 시크릿 창에서 Facebook 로그인으로 해결.
+- (추가) `tools/ig_token.py`: debug_token으로 만료일과 권한 확인, 14일 안 남으면 fb_exchange_token으로 갱신(Instagram Login 토큰이면 refresh_access_token). 새 토큰이 유효하고 권한이 다 있고 더 늦게 만료될 때만 .env의 IG_TOKEN 줄을 바꿈(값 출력 안 함). `--github`이면 gh secret set으로 Actions 비밀값도 바꿈. publish.py, review.py가 시작할 때 자동으로 점검. 필요: .env에 IG_APP_SECRET(사람이 넣을 것). Meta 문서상 유효한 장기 토큰을 다시 교환하면 연장되는지는 확인 안 됨 → 같은 만료일이 돌아오면 대시보드에서 다시 생성하라고 안내하게 함.
+- (추가) 음악: API로는 인스타 음악을 붙일 수 없음 → 앱에서 직접 올린 게시물을 `publish.py --record <링크>`로 run.json에 등록해 review.py가 추적하게 함.
+
+## 2026-11-30 · Claude Code · 보고서 숫자 정리
+- 한 일: `docs/report_numbers.md`. run.json, worklog, git 로그에서만 뽑음. 없는 값은 "기록 없음".
+- 드러난 빈칸: 단계별 걸린 시간 대부분이 기록 없음(기록된 제작 시간은 약 65분뿐) → 게시물 하나 총 시간을 손 작업 2~4시간과 비교할 수 없음. 릴스 작업은 커밋 없음. 다음 run부터 단계 시작/끝 시각과 사람 검토 시간을 run.json에 남길 것.
+
+## 2026-11-30 · Claude Code · 시간 기록 추가, 보고서 수정, 커밋
+- 결정(사람): Reviewer 자동화(명세, Antigravity, Actions)는 보류, review.py 수동 실행.
+- 한 일: `log_stage`가 started_at, ended_at, duration_s를 남김(단계마다 별도 명령이라 프로세스 시작 = 단계 시작). 사람 검토 시간은 `python -m pipeline.log_review --run ... --stage ... --start HH:MM --end HH:MM`. publish.py는 확인 화면에서 yes까지 걸린 시간(human_review_s)을 남김.
+- report_numbers.md: s04를 "물리 문제, AI(Claude Code 프레임 비교)가 잡음"으로 옮김(사람 확인). 대화 타임스탬프 기준 시간표는 요청에 표가 빠져 있어 자리만 둠.
+- 커밋: 코드, config, prompts, docs, run 폴더의 글 기록. .env, 원본 mp4(runs/*/reference/), 렌더와 생성 영상, 이미지, node_modules, .hypit 캐시는 .gitignore로 뺌.

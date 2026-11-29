@@ -1,0 +1,251 @@
+{
+  "ingredient": "양배추",
+  "first_link": "https://www.youtube.com/shorts/qqnaOJRzHd0",
+  "first_meal": "양배추 덮밥",
+  "options": [
+    {
+      "order": 1,
+      "name": "양배추 계란볶음밥",
+      "reuse": "양배추, 밥, 오일, 간장",
+      "extra": "달걀"
+    },
+    {
+      "order": 2,
+      "name": "새우 부추전",
+      "reuse": "해동한 새우, 오일",
+      "extra": "부추, 부침가루"
+    },
+    {
+      "order": 3,
+      "name": "양배추 샐러드",
+      "reuse": "양배추",
+      "extra": "마요네즈, 케첩"
+    }
+  ],
+  "picked": [
+    "양배추 계란볶음밥",
+    "양배추 샐러드"
+  ],
+  "viewport": {
+    "width": 360,
+    "height": 640
+  },
+  "video_size": {
+    "width": 720,
+    "height": 1280
+  },
+  "course": {
+    "title": "양배추 덮밥 코스",
+    "text": "양배추 덮밥 코스\n\n양배추 덮밥\n 재료로 3끼\n\n1끼\n\n양배추 덮밥\n\n2끼\n\n양배추 볶음밥\n\n양배추, 밥, 오일, 간장\n\n3끼\n\n강남 한정식집 스타일 샐러드\n\n양배추"
+  },
+  "meals": [
+    {
+      "order": 1,
+      "menu": "양배추 덮밥",
+      "saved_title": "양배추 덮밥"
+    },
+    {
+      "order": 2,
+      "menu": "양배추 계란볶음밥",
+      "saved_title": "양배추 볶음밥"
+    },
+    {
+      "order": 3,
+      "menu": "양배추 샐러드",
+      "saved_title": "강남 한정식집 스타일 샐러드"
+    }
+  ],
+  "screens": {
+    "home": {
+      "what": "empty recipe book",
+      "start_sec": 1.72,
+      "end_sec": 3.29,
+      "screenshot": "app/home.png",
+      "thumb_boxes": []
+    },
+    "import_link": {
+      "what": "pasting the first meal's recipe link",
+      "start_sec": 3.39,
+      "end_sec": 4.44,
+      "screenshot": "app/import_link.png",
+      "thumb_boxes": []
+    },
+    "recipe_found": {
+      "what": "the app read the recipe from the link",
+      "start_sec": 9.27,
+      "end_sec": 10.82,
+      "screenshot": "app/recipe_found.png",
+      "thumb_boxes": []
+    },
+    "first_meal_saved": {
+      "what": "first meal saved: 양배추 덮밥",
+      "start_sec": 13.08,
+      "end_sec": 14.66,
+      "screenshot": "app/first_meal_saved.png",
+      "thumb_boxes": [],
+      "manual_blur": [
+        {
+          "x": 0,
+          "y": 52,
+          "w": 360,
+          "h": 204,
+          "why": "embedded YouTube player (iframe) not caught by recorder v2; found by Claude Code's frame check after the Hypit render (checks_passed false), added by Claude after checking the screenshot, 2026-11-29"
+        }
+      ]
+    },
+    "next_meal_button": {
+      "what": "the 이 재료로 다음 끼니 차리기 button",
+      "start_sec": 14.7,
+      "end_sec": 15.76,
+      "screenshot": "app/next_meal_button.png",
+      "thumb_boxes": []
+    },
+    "next_meal_options": {
+      "what": "suggested next meals with their YouTube recipes",
+      "start_sec": 20.61,
+      "end_sec": 22.69,
+      "screenshot": "app/next_meal_options.png",
+      "thumb_boxes": [
+        {
+          "x": 31,
+          "y": 339,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 436,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 533,
+          "w": 112,
+          "h": 63
+        }
+      ]
+    },
+    "picked_1": {
+      "what": "picked next meal 1: 양배추 계란볶음밥",
+      "start_sec": 33.62,
+      "end_sec": 34.67,
+      "screenshot": "app/picked_1.png",
+      "thumb_boxes": [
+        {
+          "x": 31,
+          "y": 339,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 436,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 533,
+          "w": 112,
+          "h": 63
+        }
+      ]
+    },
+    "picked_2": {
+      "what": "picked next meal 2: 양배추 샐러드",
+      "start_sec": 39.54,
+      "end_sec": 40.61,
+      "screenshot": "app/picked_2.png",
+      "thumb_boxes": [
+        {
+          "x": 31,
+          "y": 339,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 436,
+          "w": 112,
+          "h": 63
+        },
+        {
+          "x": 31,
+          "y": 533,
+          "w": 112,
+          "h": 63
+        }
+      ]
+    },
+    "course_on_recipe": {
+      "what": "the 이어 먹는 끼니 list on the first meal's page",
+      "start_sec": 41.13,
+      "end_sec": 43.2,
+      "screenshot": "app/course_on_recipe.png",
+      "thumb_boxes": [
+        {
+          "x": 73,
+          "y": 421,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "x": 73,
+          "y": 486,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "x": 73,
+          "y": 551,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "manual_blur": [
+        {
+          "x": 0,
+          "y": 52,
+          "w": 360,
+          "h": 204,
+          "why": "embedded YouTube player (iframe) was not caught by thumb_boxes in recorder v2; added by Claude after checking the screenshot, 2026-11-29"
+        }
+      ]
+    },
+    "course_view": {
+      "what": "the stacked course",
+      "start_sec": 46.19,
+      "end_sec": 48.8,
+      "screenshot": "app/course_view.png",
+      "thumb_boxes": [
+        {
+          "x": 21,
+          "y": 206,
+          "w": 306,
+          "h": 229
+        },
+        {
+          "x": 73,
+          "y": 498,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "x": 73,
+          "y": 563,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "x": 73,
+          "y": 628,
+          "w": 44,
+          "h": 44
+        }
+      ]
+    }
+  },
+  "video": "app/flow.webm",
+  "app_url": "https://palette-kitchen-app.vercel.app"
+}

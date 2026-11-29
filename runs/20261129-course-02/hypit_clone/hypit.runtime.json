@@ -1,0 +1,36 @@
+{
+  "format": "hypit.runtime-local@1",
+  "dataRoot": ".hypit/runtimes/local",
+  "credentials": {
+    "env": {
+      "use": "@hypit/credential-store-env"
+    }
+  },
+  "endpoints": {
+    "hiapi.default": {
+      "use": "@hypit/provider-hiapi",
+      "pool": "hiapi.default",
+      "config": {
+        "apiKey": {
+          "store": "env",
+          "key": "HIAPI_API_KEY"
+        },
+        "defaultConcurrency": 2,
+        "pollIntervalMs": 10000
+      }
+    },
+    "media.local": {
+      "use": "@hypit/media-local"
+    },
+    "html.local": {
+      "use": "@hypit/provider-html-local",
+      "config": {
+        "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      }
+    }
+  },
+  "bindings": {
+    "@hypit/gpt-image@1#gpt-image-2": "hiapi.default",
+    "@hypit/seedance@1#seedance-2": "hiapi.default"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "settings": {
+    "published_within_days": 14,
+    "max_duration_sec": 180,
+    "max_subscribers": 100000,
+    "min_subscribers": 1000,
+    "min_views": 10000,
+    "search_pages": 1,
+    "channel_recent_videos": 20,
+    "min_median_samples": 3,
+    "min_score": 2,
+    "top_per_query": 3,
+    "region_code": "KR",
+    "relevance_language": "ko"
+  },
+  "queries": [
+    "자취 요리",
+    "자취 집밥",
+    "냉털 요리",
+    "1인분 레시피",
+    "혼밥 차리기",
+    "애호박 요리"
+  ],
+  "candidates": [
+    {
+      "query": "자취 요리",
+      "id": "r8rWci_R0wg",
+      "title": "일본 뉴스까지 난리 난 김나영의 3분 신라면 요리 레시피 공개해요",
+      "url": "https://www.youtube.com/shorts/r8rWci_R0wg",
+      "views": 555929,
+      "subs": 2520,
+      "channel_median": 2144,
+      "score": 259.3,
+      "duration_sec": 50
+    },
+    {
+      "query": "자취 요리",
+      "id": "gTVAF1ZfFlk",
+      "title": "요리 잘하는 연예인들 주방에 무조건 있다는 감칠맛 폭발 치트키 공개! #정재형 #고소영 #오이탕탕이",
+      "url": "https://www.youtube.com/shorts/gTVAF1ZfFlk",
+      "views": 38701,
+      "subs": 12200,
+      "channel_median": 2003,
+      "score": 19.3,
+      "duration_sec": 38
+    },
+    {
+      "query": "자취 요리",
+      "id": "QvczSg8Rtic",
+      "title": "전자레인지로 짜파게티 끓이는 방법",
+      "url": "https://www.youtube.com/shorts/QvczSg8Rtic",
+      "views": 12055,
+      "subs": 93600,
+      "channel_median": 1442.5,
+      "score": 8.4,
+      "duration_sec": 20
+    },
+    {
+      "query": "자취 집밥",
+      "id": "HaL-udRlC0I",
+      "title": "자취생의 600원 모짜렐라 1kg 소분하는 법!🧀 #shorts #자취요리 #집밥 #요리 #레시피",
+      "url": "https://www.youtube.com/shorts/HaL-udRlC0I",
+      "views": 180787,
+      "subs": 18500,
+      "channel_median": 33816,
+      "score": 5.3,
+      "duration_sec": 33
+    },
+    {
+      "query": "자취 집밥",
+      "id": "-XAupT4GYxc",
+      "title": "자취생의 양배추 한 통 알차게 소분하는 방법!🔥#shorts #자취요리 #집밥 #요리 #양배추",
+      "url": "https://www.youtube.com/shorts/-XAupT4GYxc",
+      "views": 93373,
+      "subs": 18500,
+      "channel_median": 33816,
+      "score": 2.8,
+      "duration_sec": 37
+    },
+    {
+      "query": "1인분 레시피",
+      "id": "oi15AziGl8A",
+      "title": "먹자마자 속이 확 풀린다는 성시경의 순두부 열라면 레시피",
+      "url": "https://www.youtube.com/shorts/oi15AziGl8A",
+      "views": 90158,
+      "subs": 9550,
+      "channel_median": 8000,
+      "score": 11.3,
+      "duration_sec": 122
+    },
+    {
+      "query": "1인분 레시피",
+      "id": "EBrWlJSTXEA",
+      "title": "밀가루 끊고 이걸로 바꿨어요! 요즘 난리난 김국수 레시피🍜",
+      "url": "https://www.youtube.com/shorts/EBrWlJSTXEA",
+      "views": 46538,
+      "subs": 46800,
+      "channel_median": 4935,
+      "score": 9.4,
+      "duration_sec": 27
+    },
+    {
+      "query": "1인분 레시피",
+      "id": "GkWp66iOrO0",
+      "title": "실패없는 대패삼겹살 김치볶음 #대패삼겹살요리 #대패삼겹살김치볶음 #김치볶음 #삼겹살요리 #김미푸드 #집밥 #한끼식사 #10분요리 #레시피 #한식 #대패삼겹살볶음 #food",
+      "url": "https://www.youtube.com/shorts/GkWp66iOrO0",
+      "views": 28364,
+      "subs": 34400,
+      "channel_median": 9895,
+      "score": 2.9,
+      "duration_sec": 22
+    },
+    {
+      "query": "애호박 요리",
+      "id": "iqZUtcyJ3yw",
+      "title": "개운하고 너무 맛있는 윤혜진 시어머니표 애호박 볶음",
+      "url": "https://www.youtube.com/shorts/iqZUtcyJ3yw",
+      "views": 16958,
+      "subs": 3480,
+      "channel_median": 3439,
+      "score": 4.9,
+      "duration_sec": 30
+    },
+    {
+      "query": "애호박 요리",
+      "id": "mfFRhOVWBBY",
+      "title": "#highlights 삶은 호박이나 볶은 호박은 이재명 회장이 매일 저녁 즐겨 먹는 반찬입니다. #trend #food #viral #healthtips #fyp #shorts",
+      "url": "https://www.youtube.com/shorts/mfFRhOVWBBY",
+      "views": 10747,
+      "subs": 57800,
+      "channel_median": 2196.5,
+      "score": 4.9,
+      "duration_sec": 26
+    },
+    {
+      "query": "애호박 요리",
+      "id": "BwSn8T_ijtk",
+      "title": "이연복 셰프가 알려주는 애호박 맛있게 먹는 법",
+      "url": "https://www.youtube.com/shorts/BwSn8T_ijtk",
+      "views": 14360,
+      "subs": 3410,
+      "channel_median": 3082,
+      "score": 4.7,
+      "duration_sec": 62
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?svml using="@hypit/recipe@1"?>
+<sheet version="1">
+  text.title { size: 76; weight: 700; }
+  text.caption { size: 34; weight: 400; }
+  text.time { size: 32; weight: 400; }
+  text.mark { size: 34; weight: 700; }
+  film.main { background: #000000; }
+</sheet>

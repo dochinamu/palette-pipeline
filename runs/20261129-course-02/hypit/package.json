@@ -1,0 +1,13 @@
+{
+  "name": "reel-20261129-course-02",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "hypit": {
+    "project": true
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.1",
+    "@hypit/provider-hiapi": "^0.1.0"
+  }
+}

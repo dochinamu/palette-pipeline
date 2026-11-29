@@ -1,0 +1,157 @@
+{
+  "_note": "Higgsfield generation plan (generator: higgsfield_mcp). Text-to-video only: no reference frames, video or audio are sent to the model. Each clip is trimmed to its slot by Hypit. Rabbit: owner approved (2026-11-29) replacing the original's branded figurine with a generic plush rabbit doll.",
+  "model": "seedance_2_0_mini",
+  "settings": {
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "generate_audio": true
+  },
+  "setting_prefix": "Vertical handheld phone video, top-down view of a home kitchen counter in warm evening indoor light. Speckled grey-beige stone countertop, a round light grey plastic cutting board in the middle, a wooden bowl at the back, a small plain cream-colored plush rabbit doll with long floppy ears and no clothing sitting at the back left. Only a woman's bare hands and forearms are visible, no face. Natural kitchen sounds only, no music, no speech, no text on screen.",
+  "shots": [
+    {
+      "id": "s01",
+      "slot": [
+        0.0,
+        1.0
+      ],
+      "duration": 4,
+      "action": "Both hands hold a whole round green cabbage on the cutting board and slowly turn it, showing it to the camera."
+    },
+    {
+      "id": "s02",
+      "slot": [
+        1.0,
+        4.25
+      ],
+      "duration": 4,
+      "action": "A chef's knife slices the rounded outer sides off a whole cabbage one by one, leaving a square block of cabbage around the core in the middle; the cut-off curved slabs lie beside it."
+    },
+    {
+      "id": "s03",
+      "slot": [
+        4.25,
+        5.33
+      ],
+      "duration": 4,
+      "action": "One hand lifts large curved outer cabbage leaf slabs and stacks them aside at the left of the board, keeping them whole for wraps."
+    },
+    {
+      "id": "s04",
+      "slot": [
+        5.33,
+        9.98
+      ],
+      "duration": 5,
+      "action": "The knife chops a flat cabbage slab into bite-size squares with quick downward cuts, the other hand holding the slab, a pile of cabbage squares growing on the board."
+    },
+    {
+      "id": "s05",
+      "slot": [
+        9.98,
+        13.8
+      ],
+      "duration": 4,
+      "action": "The knife shaves the leaves around a square cabbage core into very thin shreds, the hand guiding the block, fine shreds piling up on the board."
+    },
+    {
+      "id": "s06",
+      "slot": [
+        13.8,
+        15.03
+      ],
+      "duration": 4,
+      "action": "A hand picks up the bare pale cabbage core block and holds it up close toward the camera for a moment."
+    },
+    {
+      "id": "s07",
+      "slot": [
+        15.03,
+        16.0
+      ],
+      "duration": 4,
+      "action": "A hand scoops a pile of thin cabbage shreds and drops it into a clear plastic zip bag standing open inside the wooden bowl."
+    },
+    {
+      "id": "s08",
+      "slot": [
+        16.0,
+        18.55
+      ],
+      "duration": 4,
+      "action": "The knife dices the pale cabbage core into small cubes; the fingers drop the cubes into a small clear plastic food container."
+    },
+    {
+      "id": "s09",
+      "slot": [
+        18.55,
+        20.2
+      ],
+      "duration": 4,
+      "action": "The knife slices the remaining cabbage wedge into thin shreds on the cutting board."
+    },
+    {
+      "id": "s10",
+      "slot": [
+        20.2,
+        21.82
+      ],
+      "duration": 4,
+      "action": "A hand playfully picks up the plain cream plush rabbit doll and swings it close past the camera, then sets it back; a heap of thin cabbage shreds on a white oval plate."
+    },
+    {
+      "id": "s11",
+      "slot": [
+        21.82,
+        22.68
+      ],
+      "duration": 4,
+      "action": "Next to a big mound of thin cabbage shreds on a white oval plate and an empty white bowl, a hand pulls a sheet of plastic food wrap from a box."
+    },
+    {
+      "id": "s12",
+      "slot": [
+        22.68,
+        24.6
+      ],
+      "duration": 4,
+      "action": "Both hands press one meal-size handful of thin cabbage shreds firmly into a white bowl lined with plastic wrap."
+    },
+    {
+      "id": "s13",
+      "slot": [
+        24.6,
+        27.87
+      ],
+      "duration": 4,
+      "action": "The hands twist the plastic wrap closed around the cabbage shreds and roll it into a tight round ball; a few wrapped cabbage balls sit on the board."
+    },
+    {
+      "id": "s14",
+      "slot": [
+        27.87,
+        29.73
+      ],
+      "duration": 4,
+      "action": "The plain cream plush rabbit doll is lifted and wobbled right in front of the camera, close and soft-focus, then moves away revealing about seven round plastic-wrapped cabbage balls on the grey cutting board."
+    },
+    {
+      "id": "s15",
+      "slot": [
+        29.73,
+        31.52
+      ],
+      "duration": 4,
+      "action": "Hands in a plain grey long-sleeve top place a folded paper kitchen towel on the front and back of a plastic bag of shredded cabbage.",
+      "owner_edit": "2026-11-29: sleeves changed from pink floral pajama to plain grey"
+    },
+    {
+      "id": "s16",
+      "slot": [
+        31.52,
+        36.0
+      ],
+      "duration": 5,
+      "action": "Hands in a pink floral long-sleeve pajama top press the air out of a large clear plastic bag holding the wrapped cabbage balls and tie it shut, the bag crinkling."
+    }
+  ]
+}

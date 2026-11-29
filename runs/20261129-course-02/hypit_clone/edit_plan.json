@@ -1,0 +1,48 @@
+{
+  "_note": "10-shot short edit (owner 2026-11-29). Times are frames at 30 fps. Program cut points copy the reference's measured cuts (ffmpeg scene detection on reference/source.mp4, see reference_notes/edit_reference.md). src = in-point inside our generated clip, in frames on the 30 fps program clock. The reference video is evidence only: it is not declared in edit.svml and nothing of it is rendered. Audio: silent (owner).",
+  "fps": 30,
+  "pieces": [
+    {"shot": "s01",  "from": 0,   "until": 30,  "src": 15, "ref": "0.00-1.00"},
+    {"shot": "s02",  "from": 30,  "until": 75,  "src": 0,  "ref": "1.00-2.50"},
+    {"shot": "s02",  "from": 75,  "until": 112, "src": 60, "ref": "2.50-3.73 (jump cut)"},
+    {"shot": "s02",  "from": 112, "until": 128, "src": 105, "ref": "3.73-4.25 (jump cut)"},
+    {"shot": "s03",  "from": 128, "until": 160, "src": 0,  "ref": "4.25-5.33"},
+    {"shot": "s04a", "from": 160, "until": 213, "src": 6,  "ref": "5.33-7.10"},
+    {"shot": "s04a", "from": 213, "until": 263, "src": 69, "ref": "7.10-8.75 (jump cut)"},
+    {"shot": "s04b", "from": 263, "until": 299, "src": 39, "ref": "8.75-9.98"},
+    {"shot": "s07",  "from": 299, "until": 328, "src": 45, "ref": "15.03-16.00"},
+    {"shot": "s08",  "from": 328, "until": 381, "src": 6,  "ref": "16.00-17.75"},
+    {"shot": "s08",  "from": 381, "until": 404, "src": 90, "ref": "17.75-18.55 (jump cut)"},
+    {"shot": "s09",  "from": 404, "until": 454, "src": 15, "ref": "18.55-20.20"},
+    {"shot": "s11",  "from": 454, "until": 479, "src": 69, "ref": "21.82-22.68"},
+    {"shot": "s12",  "from": 479, "until": 537, "src": 15, "ref": "22.68-24.60"}
+  ],
+  "captions": [
+    {"n": 0,  "from": 0,   "until": 30,  "title": ["혼자 사는 집", "양배추 소분하는 날이에요"]},
+    {"n": 1,  "from": 30,  "until": 128, "clock": "08:50 PM", "text": "가운데 네모만 남기고 잘라요 🥬"},
+    {"n": 2,  "from": 128, "until": 160, "clock": "08:52 PM", "text": "쌈용은 따로 빼 두고요"},
+    {"n": 3,  "from": 160, "until": 213, "clock": "08:53 PM", "text": "볶음용은 깍둑 썰어요 🍳"},
+    {"n": 4,  "from": 213, "until": 299, "clock": "08:53 PM", "text": "( 심지 위쪽까지만 썰어요 )"},
+    {"n": 7,  "from": 299, "until": 328, "clock": "08:58 PM", "text": "쏙 넣어요 .."},
+    {"n": 8,  "from": 328, "until": 404, "clock": "08:59 PM", "text": "심지는 작게 잘라 줘요"},
+    {"n": 9,  "from": 404, "until": 454, "clock": "09:01 PM", "text": "남은 양배추도 얇게 슥슥"},
+    {"n": 11, "from": 454, "until": 479, "clock": "09:10 PM", "text": "랩 위에 한 줌 올려요"},
+    {"n": 12, "from": 479, "until": 537, "clock": "09:10 PM", "text": "한 끼만큼 꾹꾹 눌러요"}
+  ],
+  "end_card": {
+    "from": 537, "for": 120,
+    "heading": "마무리는 이렇게 해요",
+    "steps": ["1  랩으로 돌돌 말아요", "2  비닐엔 키친타월을 앞뒤로 대요", "3  공기 빼고 꼭 묶어요"],
+    "step_delay": [8, 22, 36],
+    "mark": "@palettekitch.en"
+  },
+  "overlay_layout_from_reference": {
+    "_note": "Measured on reference frames scaled to 1080x1920 (white-ink rows). Band = [top, bottom] px; text is block-centered in it.",
+    "watermark_band": [45, 106], "watermark_ink_width": 339,
+    "clock_band": [899, 959], "caption_band": [960, 1020],
+    "title_band": [820, 1095],
+    "size_watermark": 54, "size_clock": 56, "size_caption": 53, "size_title": 112
+  },
+  "used_shots": ["s01", "s02", "s03", "s04a", "s04b", "s07", "s08", "s09", "s11", "s12"],
+  "dropped_shots": {"s05": "owner: not in this edit", "s06": "owner: cut earlier", "s10": "owner: cut earlier", "s13": "owner: not in this edit (end card covers wrapping)", "s14": "owner: cut earlier", "s15": "owner: not in this edit (end card covers towels)", "s16": "owner: not in this edit (end card covers air out and tie)"}
+}

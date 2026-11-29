@@ -5,3 +5,21 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# downloaded reference videos (YouTube): local analysis only, never committed
+runs/*/reference/
+
+# run folders: keep text records (run.json, md, json, svml/svs/svrun, py). Media, renders and tool caches stay local.
+runs/**/node_modules/
+runs/**/.hypit/
+runs/**/*.mp4
+runs/**/*.webm
+runs/**/*.wav
+runs/**/*.png
+runs/**/*.jpg
+runs/**/*.jpeg
+runs/**/*.woff
+runs/**/*.woff2
+runs/**/*.sqlite*
+.claude/settings.local.json
+samples/out/*.png
