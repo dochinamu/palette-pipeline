@@ -247,3 +247,7 @@
 - 한 일: `log_stage`가 started_at, ended_at, duration_s를 남김(단계마다 별도 명령이라 프로세스 시작 = 단계 시작). 사람 검토 시간은 `python -m pipeline.log_review --run ... --stage ... --start HH:MM --end HH:MM`. publish.py는 확인 화면에서 yes까지 걸린 시간(human_review_s)을 남김.
 - report_numbers.md: s04를 "물리 문제, AI(Claude Code 프레임 비교)가 잡음"으로 옮김(사람 확인). 대화 타임스탬프 기준 시간표는 요청에 표가 빠져 있어 자리만 둠.
 - 커밋: 코드, config, prompts, docs, run 폴더의 글 기록. .env, 원본 mp4(runs/*/reference/), 렌더와 생성 영상, 이미지, node_modules, .hypit 캐시는 .gitignore로 뺌.
+
+## 2026-11-30 05:40 · Claude (claude.ai) · README 다시 쓰기
+- 한 일: README를 지금 릴스 흐름 기준으로 다시 씀. 준비(키, Higgsfield MCP, Hypit), 단계별 명령과 사람이 하는 일 표, 설정 파일, 지키는 것, 다른 프로덕트에 쓰는 법, 예전 구조. 레포 링크 넣음.
+- 근거: 각 모듈 docstring, .claude/commands/clone-reel.md, config/reels.yaml, worklog. 커밋은 안 함(사람이 확인 후).
