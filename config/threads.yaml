@@ -1,3 +1,5 @@
+# Account: @superdochi, the owner's own Threads account, where she also posts other side projects (owner, 2026-12-02).
+# The reviewer only looks at posts carrying this experiment's UTM links, so other posts are ignored.
 # Settings for tools/threads_api.py, tools/threads_post.py and the Threads part of pipeline/reviewer.py.
 # Secrets stay in .env: THREADS_TOKEN (long-lived, about 60 days), THREADS_USER_ID. Never commit them.
 # Token: Meta app with the Threads use case, permissions threads_basic, threads_content_publish, threads_manage_insights.

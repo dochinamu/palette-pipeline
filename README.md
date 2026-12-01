@@ -1,6 +1,6 @@
 # palette-pipeline
 
-팔레트키친([앱](https://palette-kitchen-app.vercel.app), 인스타와 스레드 @palettekitch.en)을 알리는 1인 메이커용 마케팅 파이프라인입니다. 연세대 PSY3172 캡스톤 결과물입니다.
+팔레트키친([앱](https://palette-kitchen-app.vercel.app), 인스타 @palettekitch.en, 스레드는 만든 사람 계정 @superdochi)을 알리는 1인 메이커용 마케팅 파이프라인입니다. 연세대 PSY3172 캡스톤 결과물입니다.
 
 지금(v2, 2026-12-02부터)은 **유입 가설을 검정하는 파이프라인**입니다. 매일 밤 스레드 글 하나와 같은 말을 담은 인스타 사진 카드 하나를 올리고, 글마다 고유 UTM 링크로 앱에 들어온 사람을 세어, 미리 적어 둔 가설이 맞는지 판정합니다. v1(터진 쇼츠를 클론한 릴스)은 아래 "v1"에 남겨 두었습니다.
 
