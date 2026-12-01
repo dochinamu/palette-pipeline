@@ -54,3 +54,8 @@ week_plan:
     recipe video. Picked meals stack into a "course". The app's AI only picks menu names; it never invents recipes.
   # Menus the app actually produced, so posts may name them. Leave empty unless the owner adds real ones.
   app_menus: []
+
+collect:
+  # pipeline/collect.py. Replies under our Threads posts are off: the owner found they are almost all people promoting
+  # their own channels, not people talking about cooking (2026-12-02 02:58). Turn on if that changes.
+  replies: false

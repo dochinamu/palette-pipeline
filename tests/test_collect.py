@@ -41,7 +41,10 @@ EVENTS = [
 ]
 
 
-def test_collect_writes_material_without_usernames(tmp_path):
+def test_collect_writes_material_without_usernames(tmp_path, monkeypatch):
+    from pipeline import experiment
+    real = experiment.cfg
+    monkeypatch.setattr(collect, "cfg", lambda: {**real(), "collect": {"replies": True}})
     w = week(tmp_path)
     res = collect.collect(w, threads=FakeThreads(), events=EVENTS)
     assert res["menus"]["typed"] == [{"menu": "계란볶음밥", "count": 2}]
@@ -58,3 +61,9 @@ def test_week_plan_from_uses_collect_md(tmp_path):
     from datetime import date
     p = week_plan.build_prompt(date(2026, 12, 9), w)
     assert "계란볶음밥(2)" in p and "Never quote" in p
+
+
+def test_replies_off_by_default(tmp_path):
+    w = week(tmp_path)
+    res = collect.collect(w, threads=FakeThreads(), events=EVENTS)
+    assert "replies" not in res and "끔" in res["replies_error"]

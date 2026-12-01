@@ -10,7 +10,7 @@ api_version: v1.0
 
 token:
   refresh_days_before: 14
-  required_scopes: [threads_basic, threads_content_publish, threads_manage_insights, threads_read_replies]  # read_replies: pipeline/collect.py (12-02)
+  required_scopes: [threads_basic, threads_content_publish, threads_manage_insights, threads_read_replies]  # read_replies only if config/experiment.yaml collect.replies is on (off since 12-02)
 
 publish:
   # Meta asks to wait about 30 s between creating a container and publishing it.

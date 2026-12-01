@@ -292,4 +292,4 @@
 - 사람 요청: 지난주 결과를 다음 주 글에 쓰기, 그리고 Collector는 그래도 써야 함.
 - 확인: 스레드 키워드 검색은 threads_keyword_search 앱 심사 전에는 로그인한 사용자 본인 글만 검색됨(Meta 문서). 발표 전 심사는 어려움. 비공식 스크래퍼는 v1에서 스크래핑을 접고 공식 API로 간 이유와 맞지 않아 안 씀.
 - 한 일: pipeline/collect.py(앱 events에서 사람들이 입력하거나 고른 메뉴, 우리 스레드 글 댓글을 아이디 없이, 글별 48시간 시점값과 판정 → collect.json, collect.md, 둘 다 gitignore). tools/threads_api.py replies(), threads.yaml에 threads_read_replies. prompts/week_plan_v4.md(지난주 자료는 소재 고르기에만, 댓글 문장 옮기지 않기, 조건 안 바꿈), week_plan --from. v1 collector.py는 기록으로 둠. 테스트 20개(3.10, 3.13).
-- 사람이 할 것: Meta 앱 Threads 권한에 threads_read_replies 추가 후 토큰 다시 받기(--setup). 안 하면 댓글만 빠지고 나머지는 모임.
+- (02:58 추가) 사람 판단: 댓글은 대부분 자기 채널 키우려는 홍보라 소재 신호가 아님 → collect.replies: false로 끔. threads_read_replies 권한은 안 받아도 됨. 보고서 재료: "스레드 댓글은 쓰임 신호가 아니어서 앱 안 입력(메뉴)을 소재 신호로 씀".

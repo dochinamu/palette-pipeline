@@ -8,7 +8,8 @@ Searching other people's public Threads posts needs Meta App Review for threads_
 covers only our own posts), so v2 collects only what is ours:
     1. menus people typed or picked in the app that week (events: start with kind=menu, example_menu, next_meal_pick,
        search), counted, owner excluded (config/exclusions.json)
-    2. replies under our Threads posts of that week, without usernames (needs threads_read_replies)
+    2. replies under our Threads posts of that week, without usernames (needs threads_read_replies). Off by default
+       (config/experiment.yaml collect.replies): the owner found they are mostly self-promotion, not cooking talk
     3. each post's numbers and the verdict so far (run.json checkpoints, latest review)
 pipeline/week_plan.py --from <this folder> puts collect.md into next week's prompt. It is used only to pick topics,
 ingredients and questions; the experiment's conditions do not change. collect.json and collect.md hold other people's
@@ -153,7 +154,9 @@ def collect(week, threads=None, events=None) -> dict:
         res["menus"] = menus_from_events(rows, app_visits.load_exclusions())
     except SystemExit as e:
         res["menus_error"] = str(e)
-    if threads is not None:
+    if not cfg().get("collect", {}).get("replies", False):
+        res["replies_error"] = "끔(config/experiment.yaml collect.replies: 댓글이 대부분 자기 채널 홍보라 소재 신호가 아님)"
+    elif threads is not None:
         try:
             res["replies"] = replies_for_week(plan, threads)
         except SystemExit as e:
@@ -174,7 +177,7 @@ def main():
     args = ap.parse_args()
     week = week_dir(args.week)
     threads = None
-    if not args.no_threads:
+    if not args.no_threads and cfg().get("collect", {}).get("replies", False):
         from tools.threads_api import Threads
         threads = Threads()
     collect(week, threads)
