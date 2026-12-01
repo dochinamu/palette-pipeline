@@ -37,3 +37,17 @@ def test_media_insights_retries_bad_metric_alone():
     s = FakeSession([("GET", "/M1/insights", 200, body)])
     got, skipped = Threads(session=s).media_insights("M1", ["views", "replies", "shares"])
     assert got == {"views": 7, "replies": 7} and "shares" in skipped
+
+
+def test_setup_writes_env_without_leaking(tmp_path, monkeypatch):
+    from tools import threads_api
+    monkeypatch.setattr(threads_api, "ROOT", tmp_path)
+    (tmp_path / ".env").write_text("IG_TOKEN=keep\nTHREADS_TOKEN=\n")
+    monkeypatch.setenv("THREADS_APP_SECRET", "APPSECRET")
+    s = FakeSession([("GET", "/access_token", 200, {"access_token": "LONGTOKEN", "expires_in": 5183944}),
+                     ("GET", "/v1.0/me", 200, {"id": "998877", "username": "palettekitch.en"})])
+    out = threads_api.setup(session=s, short_token="SHORT")
+    env = (tmp_path / ".env").read_text()
+    assert "THREADS_TOKEN=LONGTOKEN" in env and "THREADS_USER_ID=998877" in env and "IG_TOKEN=keep" in env
+    assert out == {"username": "palettekitch.en", "days": 59}
+    assert s.calls[0][2]["params"]["grant_type"] == "th_exchange_token"

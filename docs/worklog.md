@@ -278,3 +278,7 @@
 - 사람 요청(01:59): 오늘 카드만이 아니라 앞으로 파이프라인이 레퍼런스 톤을 쓸 수 있게 문서화나 스킬로. 양배추는 당분간 언급하지 않기.
 - 한 일: config/card_voice.md(레퍼런스 헤드라인, 패턴 4가지, 카드 형식, 하지 말 것, 우리 좋은 예와 고친 예). 레퍼런스 스크린샷 5장 docs/references/card_voice/. prompts/week_plan_v3.md는 card_voice.md를 통째로 넣고 avoid_words를 넣음(말투를 바꿀 때 프롬프트 새 버전 없이 card_voice.md만 고치면 됨). config/experiment.yaml에 card_voice, avoid_words: [양배추]. text_issues가 avoid_words를 모든 글에서 warn으로 검사. .claude/skills/palette-card-copy(Claude Code에서 카드 문구 쓰고 고칠 때, 사람이 고친 말투를 card_voice.md 예시에 쌓기). 첫 주 1202 글의 양배추를 콩나물로(글, 카드, 캡션, 사진).
 - 확인: 테스트 16개(양배추 warn, 질림은 카드에서만 warn, 프롬프트에 card_voice와 avoid_words가 들어가는지). plan.md 규칙 점검 7개 모두 걸린 것 없음.
+
+## 2026-12-02 02:15 · Claude (claude.ai) · 스레드 토큰 받기 도우미
+- 한 일: `python -m tools.threads_api --setup`. Graph API Explorer에서 받은 짧은 토큰을 보이지 않게 붙여 넣으면, .env의 THREADS_APP_SECRET으로 60일 토큰으로 바꾸고 /me로 user id를 찾아 THREADS_TOKEN, THREADS_USER_ID를 .env에 씀(값 출력 안 함, 오류 메시지에서도 가림). 토큰이 셸 기록에 남지 않게 curl 대신 이걸로. .env.example에 THREADS_APP_SECRET. 테스트 17개.
+- 근거: Meta 문서 long-lived tokens(grant_type=th_exchange_token, Threads App secret), get started(Threads Tester 초대, 웹사이트 권한에서 수락).

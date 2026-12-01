@@ -2,6 +2,8 @@
 
     python -m tools.threads_api --check      # who the token belongs to, publishing quota; posts nothing
     python -m tools.threads_api --refresh    # swap the long-lived token for a fresh 60-day one and update .env
+    python -m tools.threads_api --setup      # first time: paste the short-lived token (hidden), get a 60-day token
+                                             # and your Threads user id, write both into .env (values not shown)
 
 Token safety (same rules as tools/ig_api.py): the token is never printed. Errors show the endpoint label,
 HTTP status and Meta's message only, with the token masked. No URLs in errors, since GET calls carry the token.
@@ -131,13 +133,52 @@ class Threads:
         return d["access_token"], int(d.get("expires_in", 0))
 
 
-def replace_env_token(new_token: str) -> None:
-    """Rewrite the THREADS_TOKEN line in .env without printing the value."""
+def set_env(name: str, value: str) -> None:
+    """Set NAME=value in .env (replace the line or append it) without printing the value."""
     path = ROOT / ".env"
-    text = path.read_text(encoding="utf-8")
-    if not re.search(r"^THREADS_TOKEN=.*$", text, flags=re.M):
-        raise SystemExit("THREADS_TOKEN line not found in .env")
-    path.write_text(re.sub(r"^THREADS_TOKEN=.*$", f"THREADS_TOKEN={new_token}", text, flags=re.M), encoding="utf-8")
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    line = f"{name}={value}"
+    if re.search(rf"^{name}=.*$", text, flags=re.M):
+        text = re.sub(rf"^{name}=.*$", lambda _: line, text, flags=re.M)
+    else:
+        text = text.rstrip("\n") + ("\n" if text else "") + line + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def replace_env_token(new_token: str) -> None:
+    set_env("THREADS_TOKEN", new_token)
+
+
+def setup(session=None, short_token: str | None = None) -> dict:
+    """Exchange a short-lived token (from Graph API Explorer, "Generate Threads Access Token") for a long-lived one,
+    look up the user id, and write THREADS_TOKEN and THREADS_USER_ID to .env. Needs THREADS_APP_SECRET in .env
+    (App Dashboard > App settings > Basic > Threads App secret)."""
+    import getpass
+    http = session or requests
+    cfg = load_settings("threads")
+    secret = require("THREADS_APP_SECRET")["THREADS_APP_SECRET"].strip()
+    short = (short_token or getpass.getpass("짧은 토큰을 붙여 넣고 Enter (화면에 안 보여요): ")).strip()
+
+    def call(label, url, params):
+        try:
+            r = http.request("GET", url, params=params, timeout=60)
+        except requests.RequestException as e:
+            raise ThreadsError(f"{label}: network error ({type(e).__name__})") from None
+        body = r.json() if r.text else {}
+        if not r.ok or "error" in body:
+            msg = str((body.get("error") or {}).get("message") or r.text[:200])
+            for secret_value in (short, secret):
+                msg = msg.replace(secret_value, "<hidden>")
+            raise ThreadsError(f"{label}: HTTP {r.status_code} {msg}")
+        return body
+
+    long = call("exchange token", f'{cfg["host"]}/access_token',
+                {"grant_type": "th_exchange_token", "client_secret": secret, "access_token": short})
+    token = long["access_token"]
+    me = call("me", f'{cfg["host"]}/{cfg["api_version"]}/me', {"fields": "id,username", "access_token": token})
+    set_env("THREADS_TOKEN", token)
+    set_env("THREADS_USER_ID", str(me["id"]))
+    return {"username": me.get("username"), "days": int(long.get("expires_in", 0)) // 86400}
 
 
 def main():
@@ -145,7 +186,12 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--check", action="store_true")
     g.add_argument("--refresh", action="store_true")
+    g.add_argument("--setup", action="store_true")
     args = ap.parse_args()
+    if args.setup:
+        out = setup()
+        print(f"@{out['username']} 토큰(약 {out['days']}일)과 THREADS_USER_ID를 .env에 넣었어요. 값은 보여 주지 않아요.")
+        return
     th = Threads()
     if args.check:
         me = th.me()
