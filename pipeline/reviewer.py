@@ -16,8 +16,8 @@ import statistics
 from datetime import datetime, timedelta
 
 from pipeline.config import load_settings
-from pipeline.experiment import (KST, cfg, load_plan, now_iso, parse_ts, read_json, utm_content_of, week_dir,
-                                 write_json)
+from pipeline.experiment import (KST, cfg, load_plan, now_iso, parse_db_ts, parse_ts, read_json, utm_content_of,
+                                 week_dir, write_json)
 from tools import app_visits
 
 
@@ -37,7 +37,7 @@ def people_until(rows: list[dict], ex: dict, content: str, until: datetime | Non
     for r in rows:
         if r.get("utm_content") != content or app_visits.is_excluded(r, ex):
             continue
-        created = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+        created = parse_db_ts(r["created_at"])
         if until and created > until:
             continue
         visits += 1
@@ -45,7 +45,7 @@ def people_until(rows: list[dict], ex: dict, content: str, until: datetime | Non
         seen = r.get("last_seen_at")
         if not seen:
             no_time += 1
-        elif (datetime.fromisoformat(seen.replace("Z", "+00:00")) - created).total_seconds() < bounce_s:
+        elif (parse_db_ts(seen) - created).total_seconds() < bounce_s:
             bounced += 1
     return {"people": len(users), "visits": visits, "bounced": bounced, "no_time": no_time}
 

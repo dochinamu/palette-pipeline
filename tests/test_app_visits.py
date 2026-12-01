@@ -32,3 +32,10 @@ def test_fetch_pages_and_hides_key():
         app_visits.fetch_visits("x", session=s2)
     except SystemExit as e:
         assert "SERVICEKEY" not in str(e)
+
+
+def test_parse_db_ts_handles_short_fractions():
+    from pipeline.experiment import parse_db_ts
+    a = parse_db_ts("2026-11-30T21:51:22.63814+09:00")
+    b = parse_db_ts("2026-11-30T12:51:22.638140Z")
+    assert a == b and parse_db_ts(None) is None and parse_db_ts("2026-12-01T20:12:28+09:00").second == 28

@@ -265,6 +265,6 @@
   - 첫 주 글: runs/week-20261202/plan.json(12-02~12-08, problem 4개 feature 3개 번갈아). ANTHROPIC 키가 없어 week_plan.py로 부르지 않고 Claude가 대화에서 같은 조건으로 직접 씀(plan.json source에 적음). 규칙 점검 걸린 것 없음. 사진은 아직 없음
   - config/experiment.yaml(가설, 판정 규칙, UTM, 주간 순서), config/exclusions.json, docs/hypotheses.md(사전 등록, 코드의 판정 규칙과 맞춤), analysis/funnel.sql(대시보드 재료)
   - .github/workflows의 schedule 제거(Notion 흐름이 매일 13:00, 20:30에 돌게 남아 있었음), README와 CLAUDE.md v2로, .env.example에 새 키 3개
-- 확인: tests/ 13개(가짜 응답, 네트워크 없음). app_visits는 실제 visits 표에서 뽑은 10줄로 같은 조건의 SQL 결과(Supabase에서 직접 실행)와 대조해 일치. 리뷰는 48시간 뒤 방문과 봇이 시점값에 안 들어가는지, 시점값이 덮어써지지 않는지 확인. 카드 7장 문구는 자리 시험 렌더로 두 줄 안에 들어가는 것 확인.
+- 확인: tests/ 14개(가짜 응답, 네트워크 없음), Python 3.10(맥 .venv와 같은 버전)과 3.13 둘 다 통과. Postgres 시각의 소수 자릿수가 5자리일 때 3.10 fromisoformat이 실패해서 parse_db_ts로 맞춤. app_visits는 실제 visits 표에서 뽑은 10줄로 같은 조건의 SQL 결과(Supabase에서 직접 실행)와 대조해 일치. 리뷰는 48시간 뒤 방문과 봇이 시점값에 안 들어가는지, 시점값이 덮어써지지 않는지 확인. 카드 7장 문구는 자리 시험 렌더로 두 줄 안에 들어가는 것 확인.
 - 확인 못 한 것: 스레드, 인스타, Supabase 실제 호출(키 없음). 스레드 permalink 필드와 user insights clicks 응답 모양은 문서 기준. 아침에 --check부터.
 - 드러난 것: 앱 visits의 last_seen_at이 12-01 오후 전 방문에는 비어 있음 → 그때 방문은 머문 시간 "모름"으로 따로 셈.

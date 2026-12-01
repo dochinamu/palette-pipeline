@@ -24,7 +24,7 @@ from pathlib import Path
 import requests
 
 from pipeline.config import ROOT, require
-from pipeline.experiment import KST, cfg, read_json, write_json
+from pipeline.experiment import KST, cfg, parse_db_ts, read_json, write_json
 
 FIELDS = "id,user_id,utm_source,utm_medium,utm_campaign,utm_content,referrer,path,created_at,last_seen_at"
 PAGE = 1000
@@ -66,9 +66,7 @@ def is_excluded(row: dict, ex: dict) -> str | None:
 
 
 def _ts(s: str | None) -> datetime | None:
-    if not s:
-        return None
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return parse_db_ts(s)
 
 
 def summarize(rows: list[dict], ex: dict, bounce_seconds: int) -> dict:

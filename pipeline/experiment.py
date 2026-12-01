@@ -106,6 +106,19 @@ def text_issues(text: str) -> list[dict]:
     return found
 
 
+def parse_db_ts(s: str | None) -> datetime | None:
+    """Postgres/Supabase timestamps (e.g. 2026-11-30T21:51:22.63814+09:00 or ...Z). Python 3.10's fromisoformat
+    accepts only 3 or 6 fraction digits, and Postgres drops trailing zeros, so pad the fraction to 6."""
+    if not s:
+        return None
+    s = s.replace("Z", "+00:00")
+    m = re.match(r"^(.*T\d{2}:\d{2}:\d{2})(\.\d+)?(.*)$", s)
+    if m and m.group(2):
+        frac = (m.group(2)[1:] + "000000")[:6]
+        s = f"{m.group(1)}.{frac}{m.group(3)}"
+    return datetime.fromisoformat(s)
+
+
 def parse_ts(s: str) -> datetime:
     """Meta timestamps look like 2026-12-02T12:00:05+0000."""
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
