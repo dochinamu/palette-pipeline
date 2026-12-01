@@ -4,7 +4,7 @@ Generate each with the Higgsfield MCP in Claude Code (one image, 4:5), save as t
 
 ## photos/1202-problem.png
 
-A candid phone photo of simple Korean home food for one person: stir-fried cabbage and egg over rice, with a small bowl of soup.
+A candid phone photo of simple Korean home food for one person: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk.
 Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
 Everyday dishes, one portion, food a real person would make for themselves after work.
 Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.

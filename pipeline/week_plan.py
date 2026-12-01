@@ -60,6 +60,8 @@ def build_prompt(start: date) -> str:
     wp = e["week_plan"]
     tpl = (ROOT / wp["prompt"]).read_text(encoding="utf-8")
     return tpl.format(app_description=wp["app_description"].strip(), brand_rules=post_rules(),
+                      card_voice=(ROOT / wp["card_voice"]).read_text(encoding="utf-8").strip(),
+                      avoid_words=", ".join(wp.get("avoid_words") or []) or "(none)",
                       hypothesis=e["hypothesis"]["statement"].strip(),
                       app_menus=", ".join(wp.get("app_menus") or []) or "(none)",
                       n_posts=wp["n_posts"], start_date=start.isoformat(),

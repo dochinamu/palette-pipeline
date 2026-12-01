@@ -7,17 +7,17 @@
       "date": "2026-12-02",
       "condition": "problem",
       "first_line_pattern": "공감 저격",
-      "threads_text": "자취하면 같은 재료로 사흘 먹는 거 국룰 아님?\n양배추 한 통 사면 첫날은 맛있고\n둘째 날부터는 그냥 숙제가 됨\n그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어\n다들 질릴 때 보통 뭐로 바꿔 먹어?",
+      "threads_text": "자취하면 같은 재료로 사흘 먹는 거 국룰 아님?\n콩나물 한 봉지 사면 첫날은 맛있고\n둘째 날부터는 그냥 숙제가 됨\n그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어\n다들 질릴 때 보통 뭐로 바꿔 먹어?",
       "card": {
         "kicker": "1인 가구 장보기의 흔한 결말",
-        "main": "양배추 한 통이\n*사흘치 식단*이 될 때",
+        "main": "콩나물 한 봉지가\n*사흘치 식단*이 될 때",
         "sub": "같은 재료, 다른 끼니가 필요한 순간",
         "photo": "photos/1202-problem.png"
       },
-      "ig_caption": "양배추 한 통을 사면 사흘은 양배추와 함께예요.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
-      "photo_dish": "stir-fried cabbage and egg over rice, with a small bowl of soup",
+      "ig_caption": "콩나물 한 봉지를 사면 사흘은 콩나물과 함께예요.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
+      "photo_dish": "kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk",
       "photo_scene": "a small table by the window",
-      "note": "양배추는 예시. 실제로 질려 본 재료가 있으면 그걸로 바꾸기",
+      "note": "콩나물은 예시(양배추는 당분간 안 씀, 12-02). 실제로 질려 본 재료가 있으면 그걸로 바꾸기",
       "id": "1202-problem",
       "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem",
       "checks": {
@@ -165,5 +165,5 @@
       }
     }
   ],
-  "card_voice": "인스타 카드와 캡션은 잡지 카드뉴스 톤(사용자 12-02 01:48: '~함, ~됨, 질림' 같은 말투 말고 레퍼런스처럼). 스레드 글은 반말 그대로"
+  "card_voice": "인스타 카드와 캡션 말투는 config/card_voice.md (사용자 레퍼런스 12-02). 스레드 글은 반말 그대로"
 }

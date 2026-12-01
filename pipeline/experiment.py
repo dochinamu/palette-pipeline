@@ -100,6 +100,9 @@ def text_issues(text: str, card: bool = False) -> list[dict]:
     for ph in reels.get("banned_phrases", []):
         if ph in text:
             found.append({"level": "block", "what": ph})
+    for w in cfg().get("week_plan", {}).get("avoid_words") or []:   # owner's "not for now" words
+        if w in text:
+            found.append({"level": "warn", "what": w})
     skip = set() if card else set(lint.get("card_only", []))
     for level in ("block", "warn"):
         for w in lint.get(level, []):

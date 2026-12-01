@@ -9,22 +9,22 @@
 스레드:
 
 자취하면 같은 재료로 사흘 먹는 거 국룰 아님?
-양배추 한 통 사면 첫날은 맛있고
+콩나물 한 봉지 사면 첫날은 맛있고
 둘째 날부터는 그냥 숙제가 됨
 그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
 다들 질릴 때 보통 뭐로 바꿔 먹어?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem
 
-카드: [1인 가구 장보기의 흔한 결말] 양배추 한 통이 / *사흘치 식단*이 될 때  |  같은 재료, 다른 끼니가 필요한 순간
-카드 사진: stir-fried cabbage and egg over rice, with a small bowl of soup, a small table by the window -> photos/1202-problem.png
+카드: [1인 가구 장보기의 흔한 결말] 콩나물 한 봉지가 / *사흘치 식단*이 될 때  |  같은 재료, 다른 끼니가 필요한 순간
+카드 사진: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk, a small table by the window -> photos/1202-problem.png
 
 인스타 캡션:
 
-양배추 한 통을 사면 사흘은 양배추와 함께예요.
+콩나물 한 봉지를 사면 사흘은 콩나물과 함께예요.
 같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.
 
-확인할 것: 양배추는 예시. 실제로 질려 본 재료가 있으면 그걸로 바꾸기
+확인할 것: 콩나물은 예시(양배추는 당분간 안 씀, 12-02). 실제로 질려 본 재료가 있으면 그걸로 바꾸기
 
 규칙 점검: 걸린 것 없음
 

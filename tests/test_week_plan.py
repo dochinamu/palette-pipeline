@@ -35,3 +35,15 @@ def test_wrong_condition_order_stops():
 def test_prompt_has_rules_but_not_reel_sections():
     p = week_plan.build_prompt(date(2026, 12, 9))
     assert "Never (owner's rules)" in p and "How reels borrow" not in p and "{" not in p.replace("{}", "")
+
+
+def test_avoid_words_and_card_only_words():
+    from pipeline.experiment import text_issues
+    assert {"level": "warn", "what": "양배추"} in text_issues("양배추 한 통")
+    assert text_issues("요리보다 힘든 건 질림") == []                 # fine in a casual Threads post
+    assert {"level": "warn", "what": "질림"} in text_issues("요리보다 힘든 건 질림", card=True)
+
+
+def test_prompt_carries_card_voice_and_avoid_words():
+    p = week_plan.build_prompt(date(2026, 12, 9))
+    assert "카드뉴스 말투" in p and "조금 다릅니다" in p and "양배추" in p

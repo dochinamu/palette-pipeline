@@ -70,7 +70,10 @@
 | `config/instagram.yaml` | 인스타 게시 기본값, AI 표시, 카드 이미지 버킷 |
 | `config/brand_rules.md` | 브랜드 규칙. 글에는 "가치", "하지 않는 것", "표시" 부분만 들어감 |
 | `config/card_lint.json`, `config/reels.yaml` | 기계적으로 막는 문자와 표현 (block은 게시 안 함, warn은 사람이 봄) |
-| `prompts/week_plan_v1.md`, `prompts/card_photo_v1.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 |
+| `config/card_voice.md` | 인스타 카드와 캡션 말투. 사용자가 고른 레퍼런스(`docs/references/card_voice/`)와 패턴, 하지 말 것, 우리 예시. 주간 글 프롬프트에 통째로 들어감. 말투를 바꾸려면 이 파일을 고침 |
+| `config/experiment.yaml` week_plan.avoid_words | 당분간 쓰지 않을 말 (지금: 양배추). 프롬프트에 들어가고, 모든 글에서 warn으로 걸림 |
+| `prompts/week_plan_v3.md`, `prompts/card_photo_v1.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 (v1, v2는 기록) |
+| `.claude/skills/palette-card-copy/` | Claude Code에서 카드 문구를 쓰거나 고칠 때 쓰는 스킬. 사용자가 말투를 고치면 card_voice.md 예시에 쌓음 |
 | `.claude/commands/card-photos.md` | 카드 사진 생성 지시문. 크레딧 승인과 사진 검수 지점이 적혀 있음 |
 | `analysis/funnel.sql` | 앱 안 퍼널(담기, 이어 먹기, 재방문). 파이프라인 밖, 대시보드 재료 |
 
