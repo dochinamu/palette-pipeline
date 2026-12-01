@@ -13,7 +13,7 @@
 ## 흐름
 
 ```
-주간 글 초안 (Claude) → [사람: 고르고 고침] → 카드 사진 생성 (Higgsfield) → [사람: 사진 검수] → 카드 렌더
+지난주 모으기 (앱 메뉴, 댓글, 숫자) → 주간 글 초안 (Claude) → [사람: 고르고 고침] → 카드 사진 생성 (Higgsfield) → [사람: 사진 검수] → 카드 렌더
 → 매일 21시 [사람: yes] 스레드 글 + 인스타 카드 게시 → 48시간 뒤 리뷰 (스레드 조회 + 앱 방문) → 주간 판정
 ```
 
@@ -48,7 +48,8 @@
 
 | 언제 | 명령 | 결과 | 사람이 하는 일 |
 |---|---|---|---|
-| 주 시작 (30분) | `python -m pipeline.week_plan --start 2026-12-09` | plan.json, plan.md, cards.json, photo_prompts.md | 글 고르고 고치기. 고친 뒤 `--render <폴더>`로 링크와 규칙 점검 다시 |
+| 주 끝 (5분) | `python -m pipeline.collect runs/week-20261202` | collect.md (앱에서 사람들이 찾은 메뉴, 우리 글 댓글, 글별 숫자) | 읽어 보기 |
+| 주 시작 (30분) | `python -m pipeline.week_plan --start 2026-12-09 --from runs/week-20261202` | plan.json, plan.md, cards.json, photo_prompts.md | 글 고르고 고치기. 고친 뒤 `--render <폴더>`로 링크와 규칙 점검 다시 |
 | 주 시작 | Claude Code에서 `/card-photos runs/week-<날짜>` | photos/, cards/<글 id>.png | 사진 크레딧 승인, 사진 검수 |
 | 매일 21시 (5분) | `python -m tools.threads_post <주> --post 1202-problem` | run.json publish | 글 확인하고 yes |
 | 매일 21시 | `python -m tools.publish <주> --image cards/1202-problem.png --post-id 1202-problem` | run.json publish | 카드 확인하고 yes |
@@ -75,6 +76,7 @@
 | `prompts/week_plan_v3.md`, `prompts/card_photo_v1.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 (v1, v2는 기록) |
 | `.claude/skills/palette-card-copy/` | Claude Code에서 카드 문구를 쓰거나 고칠 때 쓰는 스킬. 사용자가 말투를 고치면 card_voice.md 예시에 쌓음 |
 | `.claude/commands/card-photos.md` | 카드 사진 생성 지시문. 크레딧 승인과 사진 검수 지점이 적혀 있음 |
+| `pipeline/collect.py` | Collector v2. 남의 인기 글은 Meta 앱 심사(threads_keyword_search) 전에는 검색이 안 돼서, 우리 데이터만 모음. collect.json, collect.md는 남의 글이 들어 있어 커밋 안 함 |
 | `analysis/funnel.sql` | 앱 안 퍼널(담기, 이어 먹기, 재방문). 파이프라인 밖, 대시보드 재료 |
 
 ## 지키는 것

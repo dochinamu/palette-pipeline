@@ -41,7 +41,7 @@ week_plan:
   model: claude-opus-5-5
   effort: medium
   max_tokens: 16000
-  prompt: prompts/week_plan_v3.md   # v3 (12-02): card voice comes from card_voice below, so the voice can change without a new prompt
+  prompt: prompts/week_plan_v4.md   # v4 (12-02): + last week's collected material (--from). v3: card voice from card_voice below
   card_voice: config/card_voice.md   # Instagram card and caption voice, with the owner's references (edit this file)
   # Words not to use for now, anywhere (owner). Checked as "warn" on every text, and given to the prompt.
   avoid_words: [양배추]              # 2026-12-02 01:59 owner: "양배추는 당분간 언급하지 말자"

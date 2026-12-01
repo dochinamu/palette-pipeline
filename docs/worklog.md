@@ -287,3 +287,9 @@
 - 사람 결정: 맥은 대체로 켜져 있으니 21시쯤 승인 요청을 보내고, 채팅에서 yes 하면 바로 올리기.
 - 한 일: threads_post.py, publish.py에 --yes(채팅에서 받은 승인, run.json에 approved_via: chat). 예약 작업(매일 20:46 KST, 맥 필요): 오늘 글과 카드를 보여 주고 승인을 받으면 두 군데 게시, 이어서 리뷰. hypotheses.md 고정 조건에 게시 시각(승인 즉시, 22시 넘으면 다시 물음)을 데이터 보기 전에 적음. .venv-linux는 gitignore(맥 안 리눅스 셸용 환경).
 - 막힌 곳: 맥 안 리눅스 셸에서 graph.threads.net, fztcakiphhlledxaxtin.supabase.co가 허용 사이트에 없어 막힘(graph.facebook.com, pypi는 됨). 사람이 허용 사이트에 추가해야 예약 작업이 돌 수 있음.
+
+## 2026-12-02 03:10 · Claude (claude.ai) · Collector v2
+- 사람 요청: 지난주 결과를 다음 주 글에 쓰기, 그리고 Collector는 그래도 써야 함.
+- 확인: 스레드 키워드 검색은 threads_keyword_search 앱 심사 전에는 로그인한 사용자 본인 글만 검색됨(Meta 문서). 발표 전 심사는 어려움. 비공식 스크래퍼는 v1에서 스크래핑을 접고 공식 API로 간 이유와 맞지 않아 안 씀.
+- 한 일: pipeline/collect.py(앱 events에서 사람들이 입력하거나 고른 메뉴, 우리 스레드 글 댓글을 아이디 없이, 글별 48시간 시점값과 판정 → collect.json, collect.md, 둘 다 gitignore). tools/threads_api.py replies(), threads.yaml에 threads_read_replies. prompts/week_plan_v4.md(지난주 자료는 소재 고르기에만, 댓글 문장 옮기지 않기, 조건 안 바꿈), week_plan --from. v1 collector.py는 기록으로 둠. 테스트 20개(3.10, 3.13).
+- 사람이 할 것: Meta 앱 Threads 권한에 threads_read_replies 추가 후 토큰 다시 받기(--setup). 안 하면 댓글만 빠지고 나머지는 모임.

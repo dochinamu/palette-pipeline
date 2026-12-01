@@ -25,3 +25,6 @@ runs/**/*.sqlite*
 samples/out/*.png
 .pytest_cache/
 .venv-linux/
+# other people's words (replies) and app inputs; local only
+runs/**/collect.json
+runs/**/collect.md

@@ -3,7 +3,7 @@
 팔레트키친을 알리는 마케팅 파이프라인. 대학 캡스톤(PSY3172) 과제의 결과물이기도 하다.
 
 ## 지금 (v2, 2026-12-02~): 유입 가설 검정
-주간 글 초안(pipeline/week_plan.py) → 사람이 고침 → 카드 사진(/card-photos, Higgsfield) → 매일 21시 사람이 yes 후
+지난주 모으기(pipeline/collect.py: 앱에서 찾은 메뉴, 우리 글 댓글, 글별 숫자) → 주간 글 초안(pipeline/week_plan.py --from) → 사람이 고침 → 카드 사진(/card-photos, Higgsfield) → 매일 21시 사람이 yes 후
 스레드 글(tools/threads_post.py) + 인스타 사진 카드(tools/publish.py --image) → 48시간 뒤 리뷰(pipeline/reviewer.py:
 스레드 조회 + 앱 방문 tools/app_visits.py) → 주간 판정. 가설과 판정 규칙은 docs/hypotheses.md, config/experiment.yaml.
 판정 규칙은 숫자를 보기 전에 정한 것이라, 결과를 보고 바꾸지 않는다(바꿔야 하면 사람에게 묻고 hypotheses.md에 날짜와 이유).

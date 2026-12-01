@@ -86,6 +86,12 @@ class Threads:
                      fields="id,permalink,timestamp,text,media_type,link_attachment_url", limit=limit)
         return d.get("data", [])
 
+    def replies(self, media_id: str) -> list[dict]:
+        """Top-level replies under one of our posts. Needs threads_read_replies."""
+        d = self.get(f"replies {media_id}", f"{media_id}/replies",
+                     fields="id,text,timestamp,username,hide_status", reverse="false")
+        return d.get("data", [])
+
     def media_insights(self, media_id: str, metrics: list[str]) -> tuple[dict, dict]:
         """Returns (values, skipped). One bad metric is retried alone so it does not lose the rest."""
         def one(ms):

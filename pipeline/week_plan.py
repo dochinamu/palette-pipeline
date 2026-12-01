@@ -1,6 +1,8 @@
 """Week plan (v2): write the week's posts for the hypothesis, one per day, alternating conditions.
 
-    python -m pipeline.week_plan --start 2026-12-09                 # one Claude call -> runs/week-20261209/
+    python -m pipeline.week_plan --start 2026-12-09 --from runs/week-20261202   # one Claude call -> runs/week-20261209/
+                                                                    # --from: last week's folder; its collect.md
+                                                                    # (pipeline/collect.py) goes into the prompt
     python -m pipeline.week_plan --start 2026-12-09 --show-prompt   # print the prompt, call nothing
     python -m pipeline.week_plan --render runs/week-20261202        # rebuild plan.md, links and checks from plan.json
                                                                     # (after editing plan.json by hand)
@@ -55,13 +57,23 @@ def post_rules() -> str:
     return "\n\n".join(parts)
 
 
-def build_prompt(start: date) -> str:
+def last_week_text(prev) -> str:
+    if prev is None:
+        return "(no data yet: first week)"
+    path = prev / "collect.md"
+    if not path.exists():
+        sys.exit(f"{path} is missing; run `python -m pipeline.collect {prev}` first")
+    return path.read_text(encoding="utf-8").strip()
+
+
+def build_prompt(start: date, prev=None) -> str:
     e = cfg()
     wp = e["week_plan"]
     tpl = (ROOT / wp["prompt"]).read_text(encoding="utf-8")
     return tpl.format(app_description=wp["app_description"].strip(), brand_rules=post_rules(),
                       card_voice=(ROOT / wp["card_voice"]).read_text(encoding="utf-8").strip(),
                       avoid_words=", ".join(wp.get("avoid_words") or []) or "(none)",
+                      last_week=last_week_text(prev),
                       hypothesis=e["hypothesis"]["statement"].strip(),
                       app_menus=", ".join(wp.get("app_menus") or []) or "(none)",
                       n_posts=wp["n_posts"], start_date=start.isoformat(),
@@ -138,6 +150,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--start", help="first posting day, YYYY-MM-DD")
     g.add_argument("--render", metavar="WEEK", help="rebuild links, checks, plan.md, cards.json from plan.json")
+    ap.add_argument("--from", dest="prev", metavar="LAST_WEEK", help="last week's folder (uses its collect.md)")
     ap.add_argument("--show-prompt", action="store_true")
     args = ap.parse_args()
 
@@ -148,7 +161,8 @@ def main():
         return
 
     start = date.fromisoformat(args.start)
-    prompt = build_prompt(start)
+    prev = week_dir(args.prev) if args.prev else None
+    prompt = build_prompt(start, prev)
     if args.show_prompt:
         print(prompt)
         return
@@ -160,7 +174,8 @@ def main():
     week.mkdir(parents=True, exist_ok=True)
     parsed, usage = call_claude(wp, prompt, Week)
     plan = from_model(parsed, start)
-    plan["source"] = f"pipeline/week_plan.py, {wp['prompt']}, {wp['model']}, {now_iso()}"
+    plan["source"] = (f"pipeline/week_plan.py, {wp['prompt']}, {wp['model']}, {now_iso()}"
+                      + (f", material from {prev.name}/collect.md" if prev else ""))
     finish(week, plan)
     log(week, "stages", {"stage": "week_plan", "prompt": wp["prompt"], "model": wp["model"], "usage": usage})
     print((week / "plan.md").read_text(encoding="utf-8"))
