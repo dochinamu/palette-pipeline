@@ -48,7 +48,7 @@
 
 | 언제 | 명령 | 결과 | 사람이 하는 일 |
 |---|---|---|---|
-| 주 끝 (5분) | `python -m pipeline.collect runs/week-20261202` | collect.md (앱에서 사람들이 찾은 메뉴, 우리 글 댓글, 글별 숫자) | 읽어 보기 |
+| 주 끝 (5분) | `python -m pipeline.collect runs/week-20261202` | collect.md (유튜브에서 여러 채널에 같이 뜬 메뉴와 재료, 앱에서 사람들이 찾은 메뉴, 글별 숫자) | 읽어 보기 |
 | 주 시작 (30분) | `python -m pipeline.week_plan --start 2026-12-09 --from runs/week-20261202` | plan.json, plan.md, cards.json, photo_prompts.md | 글 고르고 고치기. 고친 뒤 `--render <폴더>`로 링크와 규칙 점검 다시 |
 | 주 시작 | Claude Code에서 `/card-photos runs/week-<날짜>` | photos/, cards/<글 id>.png | 사진 크레딧 승인, 사진 검수 |
 | 매일 21시 (5분) | `python -m tools.threads_post <주> --post 1202-problem` | run.json publish | 글 확인하고 yes |
@@ -76,6 +76,8 @@
 | `prompts/week_plan_v3.md`, `prompts/card_photo_v1.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 (v1, v2는 기록) |
 | `.claude/skills/palette-card-copy/` | Claude Code에서 카드 문구를 쓰거나 고칠 때 쓰는 스킬. 사용자가 말투를 고치면 card_voice.md 예시에 쌓음 |
 | `.claude/commands/card-photos.md` | 카드 사진 생성 지시문. 크레딧 승인과 사진 검수 지점이 적혀 있음 |
+| `pipeline/trends.py` | Collector의 트렌드 부분. 최근 7일 유튜브 쇼츠 제목에서 메뉴와 재료 이름만 뽑아(Claude, `prompts/trend_extract_v1.md`) 서로 다른 채널 3곳 이상에서 보인 것만 트렌드로 침. 제목, 첫 문장, 순서는 가져오지 않음 |
+| `config/experiment.yaml` week_plan.pillars | 주제 갈래 6개(재료 하나로 여러 끼, 요즘 뜨는 메뉴, 나를 위한 한 끼, 장보기와 냉장고, 오늘 저녁 고르기, 만드는 사람 이야기). 12-09 주부터 조건마다 따로 돌려서 두 조건에 고르게 들어감 |
 | `pipeline/collect.py` | Collector v2. 남의 인기 글은 Meta 앱 심사(threads_keyword_search) 전에는 검색이 안 돼서, 우리 데이터만 모음. collect.json, collect.md는 남의 글이 들어 있어 커밋 안 함 |
 | `analysis/funnel.sql` | 앱 안 퍼널(담기, 이어 먹기, 재방문). 파이프라인 밖, 대시보드 재료 |
 

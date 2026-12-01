@@ -28,3 +28,4 @@ samples/out/*.png
 # other people's words (replies) and app inputs; local only
 runs/**/collect.json
 runs/**/collect.md
+runs/**/trends.json

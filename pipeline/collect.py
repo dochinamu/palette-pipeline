@@ -11,6 +11,8 @@ covers only our own posts), so v2 collects only what is ours:
     2. replies under our Threads posts of that week, without usernames (needs threads_read_replies). Off by default
        (config/experiment.yaml collect.replies): the owner found they are mostly self-promotion, not cooking talk
     3. each post's numbers and the verdict so far (run.json checkpoints, latest review)
+    4. menus and ingredients popping up across many YouTube Shorts this week (pipeline/trends.py, names only),
+       when config/experiment.yaml collect.youtube_trends is on. This is the outside signal while the app has few users
 pipeline/week_plan.py --from <this folder> puts collect.md into next week's prompt. It is used only to pick topics,
 ingredients and questions; the experiment's conditions do not change. collect.json and collect.md hold other people's
 words, so they are git-ignored.
@@ -142,10 +144,15 @@ def to_md(plan: dict, res: dict) -> str:
     if v:
         L += ["", f"판정: {v.get('text')}"]
     L += ["", "숫자는 아주 작다(파일럿). 글 하나의 결과로 주제를 단정하지 않는다.", ""]
+    if "trends" in res:
+        from pipeline.trends import to_md as trends_md
+        L += ["", trends_md(res["trends"], cfg()["trends"], res.get("trend_videos", 0))]
+    elif res.get("trends_error"):
+        L += ["", f"## 요즘 뜨는 메뉴와 재료", "", f"- 못 모음: {res['trends_error'][:120]}", ""]
     return "\n".join(L)
 
 
-def collect(week, threads=None, events=None) -> dict:
+def collect(week, threads=None, events=None, trends=None) -> dict:
     plan = load_plan(week)
     res = {"collected_at": now_iso(), "week": plan["week"]}
     start = datetime.combine(date.fromisoformat(plan["week"]), datetime.min.time(), KST)
@@ -164,6 +171,15 @@ def collect(week, threads=None, events=None) -> dict:
     else:
         res["replies_error"] = "스레드 확인 안 함(--no-threads)"
     res["numbers"] = numbers(week)
+    if cfg().get("collect", {}).get("youtube_trends", False):
+        try:
+            if trends is None:
+                from pipeline import trends as trend_step
+                trends = trend_step.run(week)
+            res["trends"] = trends["trends"]
+            res["trend_videos"] = len(trends["videos"])
+        except SystemExit as e:
+            res["trends_error"] = str(e)
     write_json(week / "collect.json", res)
     (week / "collect.md").write_text(to_md(plan, res), encoding="utf-8")
     log(week, "stages", {"stage": "collect", "menus": bool(res.get("menus")), "replies": bool(res.get("replies"))})

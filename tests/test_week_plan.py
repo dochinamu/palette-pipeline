@@ -7,7 +7,7 @@ from pipeline.week_plan import Post, Week
 
 
 def post(cond, text="같은 재료로 사흘째\n둘째\n셋째\n그래서 만들었어\n너는?"):
-    return Post(condition=cond, first_line_pattern="x", threads_text=text, card_kicker="k", card_main="a\n*b*", card_sub="c",
+    return Post(condition=cond, pillar="one_ingredient", first_line_pattern="x", threads_text=text, card_kicker="k", card_main="a\n*b*", card_sub="c",
                 ig_caption="d", photo_dish="rice", photo_scene="table", note="")
 
 
@@ -47,3 +47,17 @@ def test_avoid_words_and_card_only_words():
 def test_prompt_carries_card_voice_and_avoid_words():
     p = week_plan.build_prompt(date(2026, 12, 9))
     assert "카드뉴스 말투" in p and "조금 다릅니다" in p and "양배추" in p
+
+
+def test_pillar_rotation_balances_conditions():
+    from collections import Counter
+    seen = Counter()
+    for w in range(6):                                   # six weeks from the rotation start
+        start = date(2026, 12, 9) + __import__("datetime").timedelta(days=7 * w)
+        for cond, pillar in week_plan.pillar_schedule(start):
+            seen[(cond, pillar)] += 1
+    pillars = {p for _, p in seen}
+    assert len(pillars) == 6
+    for p in pillars:                                    # every pillar shows up in both conditions
+        assert seen[("problem", p)] >= 3 and seen[("feature", p)] >= 3
+    assert week_plan.pillar_schedule(date(2026, 12, 2))[0][1] is None   # before the rotation: no pillar

@@ -32,6 +32,7 @@ POST_SECTIONS = ("## Value to convey", "## Never (owner's rules)", "## Disclosur
 
 class Post(BaseModel):
     condition: str
+    pillar: str
     first_line_pattern: str
     threads_text: str
     card_kicker: str
@@ -66,6 +67,24 @@ def last_week_text(prev) -> str:
     return path.read_text(encoding="utf-8").strip()
 
 
+def pillar_schedule(start: date) -> list[tuple[str, str | None]]:
+    """[(condition, pillar)] for each day of the week starting at `start`. Pillars rotate separately inside each
+    condition from week_plan.pillar_rotation_start, so each pillar lands in both conditions about equally."""
+    wp = cfg()["week_plan"]
+    order = wp["order"]
+    rot_start = wp.get("pillar_rotation_start")
+    if not rot_start or start < date.fromisoformat(str(rot_start)):
+        return [(c, None) for c in order]
+    w = (start - date.fromisoformat(str(rot_start))).days // 7
+    seen, out = {}, []
+    for cond in order:
+        j = seen.get(cond, 0)
+        seen[cond] = j + 1
+        seq = wp[f"pillar_order_{cond}"]
+        out.append((cond, seq[(w * order.count(cond) + j) % len(seq)]))
+    return out
+
+
 def build_prompt(start: date, prev=None) -> str:
     e = cfg()
     wp = e["week_plan"]
@@ -74,6 +93,10 @@ def build_prompt(start: date, prev=None) -> str:
                       card_voice=(ROOT / wp["card_voice"]).read_text(encoding="utf-8").strip(),
                       avoid_words=", ".join(wp.get("avoid_words") or []) or "(none)",
                       last_week=last_week_text(prev),
+                      schedule="\n".join(
+                          f"- Day {i + 1} ({start + timedelta(days=i)}): {c}, pillar {p or 'free'}"
+                          + (f": {wp['pillars'][p]}" if p else "")
+                          for i, (c, p) in enumerate(pillar_schedule(start))),
                       hypothesis=e["hypothesis"]["statement"].strip(),
                       app_menus=", ".join(wp.get("app_menus") or []) or "(none)",
                       n_posts=wp["n_posts"], start_date=start.isoformat(),
@@ -117,7 +140,8 @@ def render_md(plan: dict) -> str:
          "고칠 때는 plan.json을 고치고 `python -m pipeline.week_plan --render <폴더>`로 다시 만든다.", ""]
     for p in plan["posts"]:
         flags = [f"{k} [{i['level']}] {i['what']}" for k, v in p["checks"].items() for i in v]
-        L += [f"## {p['date']} {p['id']} ({p['condition']}, {p.get('first_line_pattern', '-')})", "",
+        L += [f"## {p['date']} {p['id']} ({p['condition']}, 주제 {p.get('pillar', '-')}, "
+              f"{p.get('first_line_pattern', '-')})", "",
               "스레드:", "", p["threads_text"], "",
               f"링크(본문 마지막 줄에 붙여 올림): {p['link']}", "",
               f"카드: [{p['card'].get('kicker', '')}] {p['card'].get('main', '').replace(chr(10), ' / ')}  |  "
@@ -135,10 +159,12 @@ def from_model(week_obj: Week, start: date) -> dict:
     if len(week_obj.posts) != len(order):
         sys.exit(f"Claude returned {len(week_obj.posts)} posts, expected {len(order)}")
     posts = []
-    for i, (p, cond) in enumerate(zip(week_obj.posts, order)):
+    for i, (p, (cond, pillar)) in enumerate(zip(week_obj.posts, pillar_schedule(start))):
         if p.condition != cond:
             sys.exit(f"post {i + 1}: condition {p.condition!r}, expected {cond!r} (order is fixed by config)")
-        posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond,
+        if pillar and p.pillar != pillar:
+            sys.exit(f"post {i + 1}: pillar {p.pillar!r}, expected {pillar!r} (rotation is fixed by config)")
+        posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond, "pillar": pillar or p.pillar,
                       "first_line_pattern": p.first_line_pattern, "threads_text": p.threads_text.strip(),
                       "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub}, "ig_caption": p.ig_caption.strip(),
                       "photo_dish": p.photo_dish, "photo_scene": p.photo_scene, "note": p.note})

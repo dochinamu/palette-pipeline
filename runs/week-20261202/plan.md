@@ -4,7 +4,7 @@
 
 고칠 때는 plan.json을 고치고 `python -m pipeline.week_plan --render <폴더>`로 다시 만든다.
 
-## 2026-12-02 1202-problem (problem, 공감 저격)
+## 2026-12-02 1202-problem (problem, 주제 one_ingredient, 공감 저격)
 
 스레드:
 
@@ -28,7 +28,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-03 1203-feature (feature, 단정형)
+## 2026-12-03 1203-feature (feature, 주제 one_ingredient, 단정형)
 
 스레드:
 
@@ -50,7 +50,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-04 1204-problem (problem, 고백형)
+## 2026-12-04 1204-problem (problem, 주제 one_ingredient, 고백형)
 
 스레드:
 
@@ -74,7 +74,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-05 1205-feature (feature, 양자택일)
+## 2026-12-05 1205-feature (feature, 주제 one_ingredient, 양자택일)
 
 스레드:
 
@@ -96,7 +96,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-06 1206-problem (problem, 단정형 도발)
+## 2026-12-06 1206-problem (problem, 주제 one_ingredient, 단정형 도발)
 
 스레드:
 
@@ -118,7 +118,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-07 1207-feature (feature, 고백형)
+## 2026-12-07 1207-feature (feature, 주제 one_ingredient, 고백형)
 
 스레드:
 
@@ -142,7 +142,7 @@
 
 규칙 점검: 걸린 것 없음
 
-## 2026-12-08 1208-problem (problem, 반전 예고)
+## 2026-12-08 1208-problem (problem, 주제 one_ingredient, 반전 예고)
 
 스레드:
 

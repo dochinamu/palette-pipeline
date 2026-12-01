@@ -24,7 +24,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-03",
@@ -47,7 +48,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-04",
@@ -70,7 +72,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-05",
@@ -93,7 +96,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-06",
@@ -116,7 +120,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-07",
@@ -139,7 +144,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     },
     {
       "date": "2026-12-08",
@@ -162,7 +168,8 @@
         "threads_text": [],
         "card": [],
         "ig_caption": []
-      }
+      },
+      "pillar": "one_ingredient"
     }
   ],
   "card_voice": "인스타 카드와 캡션 말투는 config/card_voice.md (사용자 레퍼런스 12-02). 스레드 글은 반말 그대로"

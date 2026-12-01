@@ -293,3 +293,9 @@
 - 확인: 스레드 키워드 검색은 threads_keyword_search 앱 심사 전에는 로그인한 사용자 본인 글만 검색됨(Meta 문서). 발표 전 심사는 어려움. 비공식 스크래퍼는 v1에서 스크래핑을 접고 공식 API로 간 이유와 맞지 않아 안 씀.
 - 한 일: pipeline/collect.py(앱 events에서 사람들이 입력하거나 고른 메뉴, 우리 스레드 글 댓글을 아이디 없이, 글별 48시간 시점값과 판정 → collect.json, collect.md, 둘 다 gitignore). tools/threads_api.py replies(), threads.yaml에 threads_read_replies. prompts/week_plan_v4.md(지난주 자료는 소재 고르기에만, 댓글 문장 옮기지 않기, 조건 안 바꿈), week_plan --from. v1 collector.py는 기록으로 둠. 테스트 20개(3.10, 3.13).
 - (02:58 추가) 사람 판단: 댓글은 대부분 자기 채널 키우려는 홍보라 소재 신호가 아님 → collect.replies: false로 끔. threads_read_replies 권한은 안 받아도 됨. 보고서 재료: "스레드 댓글은 쓰임 신호가 아니어서 앱 안 입력(메뉴)을 소재 신호로 씀".
+
+## 2026-12-02 03:20 · Claude (claude.ai) · 트렌드와 주제 갈래
+- 사람 판단: 앱 사용자가 아직 없어 앱 데이터만으로는 소재가 안 나옴, 요즘 유행은 보고 올리고 싶음. 카드뉴스가 재료 얘기만 되지 않게 주제 갈래 6개 전부 쓰기.
+- 결정과 이유: 유튜브(공식 API, 키와 허용 사이트가 이미 있음)에서 메뉴와 재료 "이름"만 모음. 한 영상을 따라 하면 v1처럼 베낀 게 되므로 제목, 훅, 순서는 안 가져오고, 서로 다른 채널 3곳 이상에서 보인 이름만 트렌드로 침. 스레드 키워드 검색은 앱 심사 전이라 못 씀.
+- 한 일: pipeline/trends.py(쇼츠 검색 → Claude가 제목에서 메뉴와 재료 이름 추출, prompts/trend_extract_v1.md → 채널 수로 걸러 상위 10개, trends.json은 gitignore), collect.py가 트렌드를 collect.md에 넣음(collect.youtube_trends). 주제 갈래 6개와 조건별 회전 순서(config), week_plan이 날짜마다 조건과 갈래를 정해 프롬프트에 넣고 결과를 검사(prompts/week_plan_v5.md). hypotheses.md에 주제 회전 규칙을 데이터 보기 전에 적음. 첫 주 plan에 pillar one_ingredient. 테스트 25개.
+- 확인 못 한 것: 유튜브 검색과 Claude 추출 실제 호출(이 환경에 키 없음). 일요일 첫 실행 때 quota와 결과 확인.
