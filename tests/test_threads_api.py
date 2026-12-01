@@ -51,3 +51,13 @@ def test_setup_writes_env_without_leaking(tmp_path, monkeypatch):
     assert "THREADS_TOKEN=LONGTOKEN" in env and "THREADS_USER_ID=998877" in env and "IG_TOKEN=keep" in env
     assert out == {"username": "palettekitch.en", "days": 59}
     assert s.calls[0][2]["params"]["grant_type"] == "th_exchange_token"
+
+
+def test_setup_keeps_token_that_is_already_long(tmp_path, monkeypatch):
+    from tools import threads_api
+    monkeypatch.setattr(threads_api, "ROOT", tmp_path)
+    monkeypatch.setenv("THREADS_APP_SECRET", "APPSECRET")
+    s = FakeSession([("GET", "/access_token", 400, {"error": {"message": "token already long-lived"}}),
+                     ("GET", "/v1.0/me", 200, {"id": "42", "username": "superdochi"})])
+    out = threads_api.setup(session=s, short_token="ALREADYLONG")
+    assert "THREADS_TOKEN=ALREADYLONG" in (tmp_path / ".env").read_text() and out["days"] == 0

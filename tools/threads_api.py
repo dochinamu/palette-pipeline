@@ -150,8 +150,9 @@ def replace_env_token(new_token: str) -> None:
 
 
 def setup(session=None, short_token: str | None = None) -> dict:
-    """Exchange a short-lived token (from Graph API Explorer, "Generate Threads Access Token") for a long-lived one,
-    look up the user id, and write THREADS_TOKEN and THREADS_USER_ID to .env. Needs THREADS_APP_SECRET in .env
+    """Exchange a short-lived token (Graph API Explorer "Generate Threads Access Token", or the App Dashboard's
+    Threads user token generator) for a long-lived one; a token that is already long-lived is kept as is. Then
+    look up the user id and write THREADS_TOKEN and THREADS_USER_ID to .env. Needs THREADS_APP_SECRET in .env
     (App Dashboard > App settings > Basic > Threads App secret)."""
     import getpass
     http = session or requests
@@ -172,9 +173,14 @@ def setup(session=None, short_token: str | None = None) -> dict:
             raise ThreadsError(f"{label}: HTTP {r.status_code} {msg}")
         return body
 
-    long = call("exchange token", f'{cfg["host"]}/access_token',
-                {"grant_type": "th_exchange_token", "client_secret": secret, "access_token": short})
-    token = long["access_token"]
+    try:
+        long = call("exchange token", f'{cfg["host"]}/access_token',
+                    {"grant_type": "th_exchange_token", "client_secret": secret, "access_token": short})
+        token = long["access_token"]
+    except ThreadsError:
+        # The App Dashboard's token generator may already hand out a long-lived token, which cannot be exchanged
+        # again. Keep it as is if it works.
+        token, long = short, {"expires_in": 0}
     me = call("me", f'{cfg["host"]}/{cfg["api_version"]}/me', {"fields": "id,username", "access_token": token})
     set_env("THREADS_TOKEN", token)
     set_env("THREADS_USER_ID", str(me["id"]))
@@ -190,7 +196,8 @@ def main():
     args = ap.parse_args()
     if args.setup:
         out = setup()
-        print(f"@{out['username']} 토큰(약 {out['days']}일)과 THREADS_USER_ID를 .env에 넣었어요. 값은 보여 주지 않아요.")
+        days = f"약 {out['days']}일" if out["days"] else "이미 긴 토큰이라 그대로, 만료일은 --check 뒤 토큰 디버거에서 확인"
+        print(f"@{out['username']} 토큰({days})과 THREADS_USER_ID를 .env에 넣었어요. 값은 보여 주지 않아요.")
         return
     th = Threads()
     if args.check:
