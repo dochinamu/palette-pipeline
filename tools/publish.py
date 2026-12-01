@@ -175,6 +175,8 @@ def main():
     ap.add_argument("--ai", dest="ai", action="store_true", default=None, help="force is_ai_generated=true")
     ap.add_argument("--no-ai", dest="ai", action="store_false", help="force no AI label")
     ap.add_argument("--again", action="store_true", help="allow posting a file that run.json says is already published")
+    ap.add_argument("--yes", dest="approved_in_chat", action="store_true",
+                    help="the owner approved this exact post in chat (scheduled run); skip the typed yes")
     args = ap.parse_args()
 
     run = run_dir(args.run)
@@ -250,14 +252,17 @@ def main():
     if warns:
         summary.append("캡션 경고: " + ", ".join(warns))
     t_review = time.time()
-    if not confirm(summary):
+    if args.approved_in_chat:
+        print("\n".join(summary) + "\n(채팅에서 받은 승인으로 게시)")
+    elif not confirm(summary):
         print("취소함. 아무것도 보내지 않았어요.")
         return
     review_s = round(time.time() - t_review, 1)
 
     entry = {"kind": kind, "files": [str(f.relative_to(run)) for f in files], "sha": digest,
              "caption_source": cap_src, "caption": caption, "is_ai_generated": ai, "login": ig.login,
-             "confirmed_at": now(), "human_review_s": review_s}
+             "confirmed_at": now(), "human_review_s": review_s,
+             "approved_via": "chat" if args.approved_in_chat else "terminal"}
     ai_param = {"is_ai_generated": "true"} if ai else {}
 
     if args.post_id:

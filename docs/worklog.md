@@ -282,3 +282,8 @@
 ## 2026-12-02 02:15 · Claude (claude.ai) · 스레드 토큰 받기 도우미
 - 한 일: `python -m tools.threads_api --setup`. Graph API Explorer에서 받은 짧은 토큰을 보이지 않게 붙여 넣으면, .env의 THREADS_APP_SECRET으로 60일 토큰으로 바꾸고 /me로 user id를 찾아 THREADS_TOKEN, THREADS_USER_ID를 .env에 씀(값 출력 안 함, 오류 메시지에서도 가림). 토큰이 셸 기록에 남지 않게 curl 대신 이걸로. .env.example에 THREADS_APP_SECRET. 테스트 17개.
 - 근거: Meta 문서 long-lived tokens(grant_type=th_exchange_token, Threads App secret), get started(Threads Tester 초대, 웹사이트 권한에서 수락).
+
+## 2026-12-02 02:45 · Claude (claude.ai) · 밤 게시를 승인 요청 방식으로
+- 사람 결정: 맥은 대체로 켜져 있으니 21시쯤 승인 요청을 보내고, 채팅에서 yes 하면 바로 올리기.
+- 한 일: threads_post.py, publish.py에 --yes(채팅에서 받은 승인, run.json에 approved_via: chat). 예약 작업(매일 20:46 KST, 맥 필요): 오늘 글과 카드를 보여 주고 승인을 받으면 두 군데 게시, 이어서 리뷰. hypotheses.md 고정 조건에 게시 시각(승인 즉시, 22시 넘으면 다시 물음)을 데이터 보기 전에 적음. .venv-linux는 gitignore(맥 안 리눅스 셸용 환경).
+- 막힌 곳: 맥 안 리눅스 셸에서 graph.threads.net, fztcakiphhlledxaxtin.supabase.co가 허용 사이트에 없어 막힘(graph.facebook.com, pypi는 됨). 사람이 허용 사이트에 추가해야 예약 작업이 돌 수 있음.

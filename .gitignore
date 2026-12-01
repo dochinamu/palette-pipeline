@@ -24,3 +24,4 @@ runs/**/*.sqlite*
 .claude/settings.local.json
 samples/out/*.png
 .pytest_cache/
+.venv-linux/

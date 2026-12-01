@@ -2,6 +2,8 @@
 
     python -m tools.threads_post runs/week-20261202 --post 1202-problem          # shows the post, asks yes, publishes
     python -m tools.threads_post runs/week-20261202 --post 1202-problem --dry    # shows only, sends nothing
+    python -m tools.threads_post runs/week-20261202 --post 1202-problem --yes    # owner already said yes in chat
+                                                                                 # (scheduled 21:00 run), no prompt
     python -m tools.threads_post runs/week-20261202 --record 1202-problem        # find a post made by hand in the app
                                                                                  # (matched by the utm link) and log it
 
@@ -49,6 +51,8 @@ def main():
     g.add_argument("--post", metavar="POST_ID")
     g.add_argument("--record", metavar="POST_ID")
     ap.add_argument("--dry", action="store_true", help="with --post: show what would be sent, send nothing")
+    ap.add_argument("--yes", dest="approved_in_chat", action="store_true",
+                    help="the owner approved this exact post in chat (scheduled run); skip the typed yes")
     args = ap.parse_args()
 
     week = week_dir(args.week)
@@ -93,7 +97,9 @@ def main():
     lines.insert(1, f"계정: @{me.get('username')}  24시간 게시 {lim.get('quota_usage')}"
                     f"/{(lim.get('config') or {}).get('quota_total')}")
     t0 = time.time()
-    if not confirm(lines):
+    if args.approved_in_chat:
+        print("\n".join(lines) + "\n(채팅에서 받은 승인으로 게시)")
+    elif not confirm(lines):
         print("취소함. 아무것도 보내지 않았어요.")
         return
     review_s = round(time.time() - t0, 1)
@@ -103,7 +109,8 @@ def main():
     print(f"  container {cid} 만듦, {wait}초 기다린 뒤 게시")
     time.sleep(wait)
     entry = {"channel": "threads", "post_id": post["id"], "condition": post["condition"], "via": "api",
-             "text": text, "link": post["link"], "container_id": cid, "human_review_s": review_s}
+             "text": text, "link": post["link"], "container_id": cid, "human_review_s": review_s,
+             "approved_via": "chat" if args.approved_in_chat else "terminal"}
     try:
         mid = th.publish(cid)
     except SystemExit as e:
