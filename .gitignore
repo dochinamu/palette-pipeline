@@ -23,3 +23,4 @@ runs/**/*.woff2
 runs/**/*.sqlite*
 .claude/settings.local.json
 samples/out/*.png
+.pytest_cache/

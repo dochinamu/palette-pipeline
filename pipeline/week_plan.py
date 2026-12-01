@@ -1,0 +1,166 @@
+"""Week plan (v2): write the week's posts for the hypothesis, one per day, alternating conditions.
+
+    python -m pipeline.week_plan --start 2026-12-09                 # one Claude call -> runs/week-20261209/
+    python -m pipeline.week_plan --start 2026-12-09 --show-prompt   # print the prompt, call nothing
+    python -m pipeline.week_plan --render runs/week-20261202        # rebuild plan.md, links and checks from plan.json
+                                                                    # (after editing plan.json by hand)
+
+Output in the week folder:
+    plan.json   posts with id (<MMDD>-<condition>), date, condition, threads_text, card, ig_caption, photo prompt
+                fields, link (the post's own UTM link) and checks (owner's rules, see pipeline/experiment.text_issues)
+    plan.md     the same for reading; the owner edits plan.json (or tells Claude) and re-runs --render
+    cards.json  input for tools/render_cards.py (photo cards; photos/<id>.png must be generated first)
+    photo_prompts.md  one filled photo prompt per post (prompts/card_photo_v1.md) for Higgsfield in Claude Code
+The prompt is prompts/week_plan_v1.md (English). Settings: config/experiment.yaml week_plan.
+"""
+import argparse
+import sys
+from datetime import date, timedelta
+
+from pydantic import BaseModel
+
+from pipeline.config import ROOT
+from pipeline.experiment import cfg, load_plan, log, now_iso, post_id, text_issues, utm_link, week_dir, write_json
+from pipeline.reels_common import brand_rules
+
+# Sections of config/brand_rules.md that apply to posts. The reels-only sections (what reels are for, how they
+# borrow from Shorts) are left out because they describe the v1 clone flow.
+POST_SECTIONS = ("## Value to convey", "## Never (owner's rules)", "## Disclosure")
+
+
+class Post(BaseModel):
+    condition: str
+    first_line_pattern: str
+    threads_text: str
+    card_main: str
+    card_sub: str
+    ig_caption: str
+    photo_dish: str
+    photo_scene: str
+    note: str
+
+
+class Week(BaseModel):
+    posts: list[Post]
+
+
+def post_rules() -> str:
+    text = brand_rules()
+    parts = []
+    for block in text.split("\n## ")[1:]:
+        block = "## " + block
+        if block.startswith(POST_SECTIONS):
+            parts.append(block.strip())
+    return "\n\n".join(parts)
+
+
+def build_prompt(start: date) -> str:
+    e = cfg()
+    wp = e["week_plan"]
+    tpl = (ROOT / wp["prompt"]).read_text(encoding="utf-8")
+    return tpl.format(app_description=wp["app_description"].strip(), brand_rules=post_rules(),
+                      hypothesis=e["hypothesis"]["statement"].strip(),
+                      app_menus=", ".join(wp.get("app_menus") or []) or "(none)",
+                      n_posts=wp["n_posts"], start_date=start.isoformat(),
+                      conditions_order=", ".join(wp["order"]))
+
+
+def finish(week, plan: dict) -> dict:
+    """Fill ids, links, card fields and checks; write plan.json, plan.md, cards.json."""
+    for p in plan["posts"]:
+        d = date.fromisoformat(p["date"])
+        p["id"] = post_id(d, p["condition"])
+        p["link"] = utm_link(p["id"])
+        p.setdefault("card", {})
+        p["card"].setdefault("photo", f"photos/{p['id']}.png")
+        p["checks"] = {"threads_text": text_issues(p["threads_text"]),
+                       "card": text_issues(p["card"].get("main", "") + " " + p["card"].get("sub", "")),
+                       "ig_caption": text_issues(p.get("ig_caption", ""))}
+    write_json(week / "plan.json", plan)
+    write_json(week / "cards.json", {"_source": f"{week.name}/plan.json",
+                                     "cards": [{"type": "photo", "id": p["id"], **p["card"]} for p in plan["posts"]]})
+    (week / "plan.md").write_text(render_md(plan), encoding="utf-8")
+    (week / "photo_prompts.md").write_text(photo_prompts(plan), encoding="utf-8")
+    return plan
+
+
+def photo_prompts(plan: dict) -> str:
+    tpl = (ROOT / "prompts" / "card_photo_v1.md").read_text(encoding="utf-8")
+    body = tpl.split("## Prompt", 1)[1].split("## Checks", 1)[0].strip()
+    L = [f"# {plan['week']} card photos", "",
+         "Generate each with the Higgsfield MCP in Claude Code (one image, 4:5), save as the file named, "
+         "then check it by eye (prompts/card_photo_v1.md, 'Checks before use').", ""]
+    for p in plan["posts"]:
+        L += [f"## {p['card']['photo']}", "",
+              body.replace("{dish}", p.get("photo_dish", "")).replace("{scene}", p.get("photo_scene", "")), ""]
+    return "\n".join(L)
+
+
+def render_md(plan: dict) -> str:
+    L = [f"# {plan['week']} 주간 글 ({plan['hypothesis']})", "",
+         f"만든 방법: {plan.get('source', '-')}", "",
+         "고칠 때는 plan.json을 고치고 `python -m pipeline.week_plan --render <폴더>`로 다시 만든다.", ""]
+    for p in plan["posts"]:
+        flags = [f"{k} [{i['level']}] {i['what']}" for k, v in p["checks"].items() for i in v]
+        L += [f"## {p['date']} {p['id']} ({p['condition']}, {p.get('first_line_pattern', '-')})", "",
+              "스레드:", "", p["threads_text"], "",
+              f"링크(본문 마지막 줄에 붙여 올림): {p['link']}", "",
+              f"카드: {p['card'].get('main', '').replace(chr(10), ' / ')}  |  {p['card'].get('sub', '')}",
+              f"카드 사진: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}", "",
+              "인스타 캡션:", "", p.get("ig_caption", ""), ""]
+        if p.get("note"):
+            L += [f"확인할 것: {p['note']}", ""]
+        L += [f"규칙 점검: {', '.join(flags) if flags else '걸린 것 없음'}", ""]
+    return "\n".join(L)
+
+
+def from_model(week_obj: Week, start: date) -> dict:
+    order = cfg()["week_plan"]["order"]
+    if len(week_obj.posts) != len(order):
+        sys.exit(f"Claude returned {len(week_obj.posts)} posts, expected {len(order)}")
+    posts = []
+    for i, (p, cond) in enumerate(zip(week_obj.posts, order)):
+        if p.condition != cond:
+            sys.exit(f"post {i + 1}: condition {p.condition!r}, expected {cond!r} (order is fixed by config)")
+        posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond,
+                      "first_line_pattern": p.first_line_pattern, "threads_text": p.threads_text.strip(),
+                      "card": {"main": p.card_main, "sub": p.card_sub}, "ig_caption": p.ig_caption.strip(),
+                      "photo_dish": p.photo_dish, "photo_scene": p.photo_scene, "note": p.note})
+    return {"week": start.isoformat(), "hypothesis": cfg()["hypothesis"]["id"], "posts": posts}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--start", help="first posting day, YYYY-MM-DD")
+    g.add_argument("--render", metavar="WEEK", help="rebuild links, checks, plan.md, cards.json from plan.json")
+    ap.add_argument("--show-prompt", action="store_true")
+    args = ap.parse_args()
+
+    if args.render:
+        week = week_dir(args.render)
+        plan = finish(week, load_plan(week))
+        print((week / "plan.md").read_text(encoding="utf-8"))
+        return
+
+    start = date.fromisoformat(args.start)
+    prompt = build_prompt(start)
+    if args.show_prompt:
+        print(prompt)
+        return
+    from pipeline.reels_common import call_claude
+    wp = cfg()["week_plan"]
+    week = ROOT / "runs" / f"week-{start:%Y%m%d}"
+    if (week / "plan.json").exists():
+        sys.exit(f"{week}/plan.json exists; edit it and use --render, or remove it first")
+    week.mkdir(parents=True, exist_ok=True)
+    parsed, usage = call_claude(wp, prompt, Week)
+    plan = from_model(parsed, start)
+    plan["source"] = f"pipeline/week_plan.py, {wp['prompt']}, {wp['model']}, {now_iso()}"
+    finish(week, plan)
+    log(week, "stages", {"stage": "week_plan", "prompt": wp["prompt"], "model": wp["model"], "usage": usage})
+    print((week / "plan.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    main()

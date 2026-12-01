@@ -3,6 +3,9 @@
     python -m tools.publish runs/<run> --check                       # token, account, publishing limit; posts nothing
     python -m tools.publish runs/<run> --reel [render/x.mp4]         # default from config/instagram.yaml
     python -m tools.publish runs/<run> --carousel [cards] --image-base-url https://.../   # PNGs must be public
+    python -m tools.publish runs/week-20261202 --image cards/1202-problem.png --post-id 1202-problem
+                                          # v2: one photo card; uploaded to Supabase Storage (tools/image_host.py)
+                                          # for a public URL, caption from plan.json ig_caption
     python -m tools.publish runs/<run> --record https://www.instagram.com/reel/... --file render/x.mp4 --ai
                                           # register a post made in the Instagram app (music) for review.py
 
@@ -35,14 +38,20 @@ def sha(path: Path) -> str:
 
 def record(run: Path, entry: dict):
     path = run / "run.json"
-    log = read_json(path)
+    log = read_json(path) if path.exists() else {"run": run.name}
     log.setdefault("publish", []).append(entry)
     write_json(path, log)
 
 
-def caption_for(run: Path, cfg: dict, caption_file: str | None) -> tuple[str, str]:
+def caption_for(run: Path, cfg: dict, caption_file: str | None, post_id: str | None = None) -> tuple[str, str]:
     if caption_file:
         return Path(caption_file).read_text(encoding="utf-8").strip(), caption_file
+    if post_id:
+        plan = json.loads((run / "plan.json").read_text(encoding="utf-8"))
+        post = next((p for p in plan["posts"] if p["id"] == post_id), None)
+        if not post or not post.get("ig_caption"):
+            sys.exit(f"plan.json has no ig_caption for {post_id}")
+        return post["ig_caption"].strip(), f"plan.json:{post_id}.ig_caption"
     for fname, key in cfg["caption_sources"]:
         p = run / fname
         if p.exists():
@@ -141,6 +150,8 @@ def record_manual(ig: IG, run: Path, args):
 
 
 def already_posted(run: Path, digest: str) -> dict | None:
+    if not (run / "run.json").exists():
+        return None
     for e in read_json(run / "run.json").get("publish", []):
         if e.get("status") == "published" and e.get("sha") == digest:
             return e
@@ -154,10 +165,12 @@ def main():
     g.add_argument("--check", action="store_true", help="account info and content_publishing_limit only")
     g.add_argument("--reel", nargs="?", const="", help="mp4 path relative to the run (default from config)")
     g.add_argument("--carousel", nargs="?", const="", help="folder with card_*.png (default from config)")
+    g.add_argument("--image", metavar="PNG", help="one photo card (path relative to the run); hosted on Supabase Storage")
     g.add_argument("--record", metavar="PERMALINK",
                    help="register a post made in the Instagram app (e.g. reel with music) so review.py tracks it")
     ap.add_argument("--file", help="with --record: the run file that was uploaded (for run.json)")
     ap.add_argument("--caption-file")
+    ap.add_argument("--post-id", help="v2 week folder: take the caption from plan.json posts[id].ig_caption")
     ap.add_argument("--image-base-url", help="public URL prefix where the card PNGs are already served")
     ap.add_argument("--ai", dest="ai", action="store_true", default=None, help="force is_ai_generated=true")
     ap.add_argument("--no-ai", dest="ai", action="store_false", help="force no AI label")
@@ -181,7 +194,7 @@ def main():
         record_manual(ig, run, args)
         return
 
-    caption, cap_src = caption_for(run, cfg, args.caption_file)
+    caption, cap_src = caption_for(run, cfg, args.caption_file, args.post_id)
     warns = caption_warnings(caption, cfg)
 
     if args.reel is not None:
@@ -196,6 +209,14 @@ def main():
         files, preview, digest = [mp4], reel_preview(mp4, p["duration"]), sha(mp4)
         file_lines = [f"  {mp4.relative_to(run)}  {p['duration']} s, {p['video']}, audio {p['audio']}, "
                       f"{mp4.stat().st_size / 1e6:.1f} MB"]
+    elif args.image:
+        kind = "image"
+        img = run / args.image
+        if not img.exists():
+            sys.exit(f"not found: {img}")
+        files, preview, digest = [img], img, sha(img)
+        file_lines = [f"  {img.relative_to(run)}  {img.stat().st_size / 1e6:.2f} MB",
+                      f"  -> Supabase Storage 공개 버킷에 올린 뒤 그 주소로 게시 (tools/image_host.py)"]
     else:
         kind = "carousel"
         d = run / (args.carousel or cfg["default_cards_dir"])
@@ -239,7 +260,15 @@ def main():
              "confirmed_at": now(), "human_review_s": review_s}
     ai_param = {"is_ai_generated": "true"} if ai else {}
 
-    if kind == "reel":
+    if args.post_id:
+        entry["post_id"] = args.post_id
+    if kind == "image":
+        from tools.image_host import upload
+        url = upload(files[0], f"{run.name}/{files[0].name}")
+        entry["image_url"] = url
+        cid = ig.post("create image container", f"{ig.user_id}/media", image_url=url, caption=caption, **ai_param)["id"]
+        wait_finished(ig, cid, cfg)
+    elif kind == "reel":
         c = ig.post("create reel container", f"{ig.user_id}/media", media_type="REELS", upload_type="resumable",
                     caption=caption, share_to_feed=str(cfg["reel_share_to_feed"]).lower(), **ai_param)
         cid, uri = c["id"], c["uri"]

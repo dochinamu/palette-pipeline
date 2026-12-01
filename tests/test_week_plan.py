@@ -1,0 +1,37 @@
+from datetime import date
+
+import pytest
+
+from pipeline import week_plan
+from pipeline.week_plan import Post, Week
+
+
+def post(cond, text="같은 재료로 사흘째\n둘째\n셋째\n그래서 만들었어\n너는?"):
+    return Post(condition=cond, first_line_pattern="x", threads_text=text, card_main="a\n*b*", card_sub="c",
+                ig_caption="d", photo_dish="rice", photo_scene="table", note="")
+
+
+ORDER = ["problem", "feature", "problem", "feature", "problem", "feature", "problem"]
+
+
+def test_from_model_and_finish(tmp_path):
+    w = Week(posts=[post(c) for c in ORDER[:-1]] + [post("problem", "오늘 진짜 맛있음!")])
+    plan = week_plan.from_model(w, date(2026, 12, 2))
+    out = week_plan.finish(tmp_path, plan)
+    ids = [p["id"] for p in out["posts"]]
+    assert ids[0] == "1202-problem" and ids[-1] == "1208-problem"
+    assert out["posts"][0]["link"].endswith("utm_content=1202-problem")
+    assert out["posts"][-1]["checks"]["threads_text"] == [{"level": "block", "what": "!"}]
+    assert (tmp_path / "cards.json").exists() and (tmp_path / "photo_prompts.md").exists()
+    assert "stir" not in (tmp_path / "photo_prompts.md").read_text() and "rice" in (tmp_path / "photo_prompts.md").read_text()
+
+
+def test_wrong_condition_order_stops():
+    w = Week(posts=[post("feature")] + [post(c) for c in ORDER[1:]])
+    with pytest.raises(SystemExit):
+        week_plan.from_model(w, date(2026, 12, 2))
+
+
+def test_prompt_has_rules_but_not_reel_sections():
+    p = week_plan.build_prompt(date(2026, 12, 9))
+    assert "Never (owner's rules)" in p and "How reels borrow" not in p and "{" not in p.replace("{}", "")

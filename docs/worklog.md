@@ -251,3 +251,20 @@
 ## 2026-11-30 05:40 · Claude (claude.ai) · README 다시 쓰기
 - 한 일: README를 지금 릴스 흐름 기준으로 다시 씀. 준비(키, Higgsfield MCP, Hypit), 단계별 명령과 사람이 하는 일 표, 설정 파일, 지키는 것, 다른 프로덕트에 쓰는 법, 예전 구조. 레포 링크 넣음.
 - 근거: 각 모듈 docstring, .claude/commands/clone-reel.md, config/reels.yaml, worklog. 커밋은 안 함(사람이 확인 후).
+
+## 2026-12-02 01:40~ · Claude (claude.ai, 사람이 "밤사이 직접 개발" 요청) · v2: 유입 가설 검정 파이프라인
+- 배경(사람 결정, 12-01 밤 ~ 12-02 01시): 릴스 클론은 원본을 따라 했다는 댓글로 삭제(12-01 새벽). 스레드에 매일 밤 글을 올리고 같은 말을 인스타 사진 카드로 올리되, 파이프라인은 "어떤 글이 앱으로 사람을 데려오나" 하나만 본다. 가설: 문제 프레임(같은 재료로 질림) 글이 기능 소개 글보다 조회 1,000회당 앱 유입이 높다. 이어 먹기 사용과 재방문은 파이프라인 밖(앱 대시보드). AI 결과 확인은 횟수나 비율을 세지 않고 로그에 한 줄씩(가이드 요구 수준).
+- 분업: CLAUDE.md는 "명세 → Antigravity"지만 사람이 이번엔 Claude가 직접 짜라고 함. 브랜치 v2-threads-hypothesis에만 올리고 main 합치기는 사람이 확인 후.
+- 한 일:
+  - 카드: practical_ai/palette-cards의 photo 카드 타입(사진 꽉 채움, 아래 어둡게, 헤드라인 두 줄, 작은 한 줄)을 tools/render_cards.py, templates/cards/card.css에 옮김. 카드에 id가 있으면 <id>.png로 저장, 사진이 없으면 렌더하지 않음. prompts/card_photo_v1.md(영어 사진 프롬프트), .claude/commands/card-photos.md(Higgsfield로 사진 생성, 크레딧 승인과 사람 검수 지점)
+  - 스레드: tools/threads_api.py(텍스트 게시, 내 글 목록, 글별 insights, 토큰 갱신, 토큰 마스킹), tools/threads_post.py(plan의 하루 글을 yes 후 게시, 손으로 올린 글은 --record로 UTM 링크로 찾아 기록), config/threads.yaml(링크는 본문 마지막 줄로 고정. API로 올리든 손으로 올리든 같게)
+  - 앱 방문: tools/app_visits.py(Supabase visits를 서비스 키로 읽기만, config/exclusions.json 적용, utm_content별 방문, 사람, 15초 안에 나감, 시간 모름)
+  - 리뷰: pipeline/reviewer.py(plan의 글마다 UTM 링크로 스레드 글을 찾아 조회수, 그 링크로 들어온 사람 수, 1,000회당 사람. 게시 48시간 시점값을 run.json checkpoints에 한 번만 저장, 방문은 48시간 안의 것만. 판정: 중앙값 1.5배 이상 + 날짜순 짝 비교 과반, 조건마다 3개 미만이면 보류. report.md)
+  - 인스타: tools/publish.py --image(사진 카드 한 장, 캡션은 plan의 ig_caption, AI 표시 켬), tools/image_host.py(앱 Supabase Storage 공개 버킷 pipeline-cards, 처음 쓸 때 만듦, PNG를 JPEG로 바꿔 올림. 인스타 게시 API가 JPEG만 받음)
+  - 주간 글: pipeline/week_plan.py + prompts/week_plan_v1.md(영어, 조건 설명, 고정할 것, threads-post 스킬 원칙, 브랜드 규칙 중 글에 해당하는 부분만). --render로 링크, 규칙 점검, plan.md, cards.json, photo_prompts.md 다시 만듦
+  - 첫 주 글: runs/week-20261202/plan.json(12-02~12-08, problem 4개 feature 3개 번갈아). ANTHROPIC 키가 없어 week_plan.py로 부르지 않고 Claude가 대화에서 같은 조건으로 직접 씀(plan.json source에 적음). 규칙 점검 걸린 것 없음. 사진은 아직 없음
+  - config/experiment.yaml(가설, 판정 규칙, UTM, 주간 순서), config/exclusions.json, docs/hypotheses.md(사전 등록, 코드의 판정 규칙과 맞춤), analysis/funnel.sql(대시보드 재료)
+  - .github/workflows의 schedule 제거(Notion 흐름이 매일 13:00, 20:30에 돌게 남아 있었음), README와 CLAUDE.md v2로, .env.example에 새 키 3개
+- 확인: tests/ 13개(가짜 응답, 네트워크 없음). app_visits는 실제 visits 표에서 뽑은 10줄로 같은 조건의 SQL 결과(Supabase에서 직접 실행)와 대조해 일치. 리뷰는 48시간 뒤 방문과 봇이 시점값에 안 들어가는지, 시점값이 덮어써지지 않는지 확인. 카드 7장 문구는 자리 시험 렌더로 두 줄 안에 들어가는 것 확인.
+- 확인 못 한 것: 스레드, 인스타, Supabase 실제 호출(키 없음). 스레드 permalink 필드와 user insights clicks 응답 모양은 문서 기준. 아침에 --check부터.
+- 드러난 것: 앱 visits의 last_seen_at이 12-01 오후 전 방문에는 비어 있음 → 그때 방문은 머문 시간 "모름"으로 따로 셈.

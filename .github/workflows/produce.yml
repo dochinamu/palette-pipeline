@@ -3,8 +3,7 @@
 name: produce
 
 on:
-  schedule:
-    - cron: "0 4 * * *"      # 04:00 UTC = 13:00 KST
+  # schedule removed 2026-12-02 (v2): the Notion flow is retired; manual runs only.
   workflow_dispatch:
     inputs:
       stage:

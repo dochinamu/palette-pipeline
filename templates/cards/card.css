@@ -138,3 +138,104 @@ body {
   color: var(--point);
 }
 .end .bottom { margin-top: 120px; }
+.end .endsub {
+  margin-top: 40px;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--fg);
+  opacity: 0.7;
+  white-space: pre-line;
+}
+
+/* 장면 (이야기형, 번호 없음) */
+.scene .label {
+  margin-top: 170px;
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--point);
+  letter-spacing: -0.01em;
+}
+.scene .main {
+  margin-top: 40px;
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+}
+.scene .main mark {
+  background: linear-gradient(transparent 58%, var(--point-light) 58%);
+  color: inherit;
+}
+.scene .sub {
+  margin-top: auto;
+  padding-top: 40px;
+  border-top: 3px solid var(--line);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+/* 이모지 그림 레이어 (card["art"]) */
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("fonts/NotoColorEmoji.ttf") format("truetype");
+}
+body { position: relative; }
+.art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.art .emo {
+  position: absolute;
+  font-family: "Noto Color Emoji";
+  line-height: 1;
+}
+.art .shape { position: absolute; }
+
+/* 사진 카드 (인스타 단독 게시, 스레드와 같은 훅) */
+.photo {
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.photo .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 62%, rgba(0,0,0,0.78) 100%);
+}
+.photo .copy {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 96px;
+}
+.photo .logo {
+  font-size: 36px;
+  opacity: 0.9;
+}
+.photo .main {
+  margin-top: 18px;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+}
+.photo .main mark {
+  background: none;
+  color: var(--point-light);
+}
+.photo .sub {
+  margin-top: 28px;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.85;
+  white-space: pre-line;
+}

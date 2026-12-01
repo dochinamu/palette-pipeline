@@ -7,9 +7,15 @@ cards.json 형식:
     {"cards": [
         {"type": "cover", "kicker": "...", "title": "...", "sub": "..."},
         {"type": "step", "main": "...", "sub": "..."},
-        {"type": "end", "main": "..."}
+        {"type": "scene", "label": "...", "main": "...", "sub": "..."},
+        {"type": "end", "main": "...", "sub": "..."},
+        {"type": "photo", "photo": "photos/a.png", "main": "...", "sub": "..."}
     ]}
 줄바꿈은 \n, 강조는 *단어* 로 쓴다. 단계 번호와 쪽수는 자동으로 붙는다.
+scene은 번호 없이 장면 이름(label)을 다는 이야기형 카드다.
+photo는 사진을 꽉 채우고 아래쪽을 어둡게 깐 뒤 헤드라인 두 줄과 작은 한 줄을 올리는 단일 카드다
+(인스타 단독 게시용, 쪽수 없음). photo 경로는 cards.json 기준 상대 경로.
+카드에 id가 있으면 파일 이름이 <id>.png가 된다(v2 주간 폴더, pipeline/week_plan.py가 넣음).
 렌더 전에 config/card_lint.json으로 금지 표현을 검사하고, block에 걸리면 멈춘다.
 """
 import html
@@ -35,7 +41,7 @@ def fmt(text: str) -> str:
 def lint(cards, rules):
     found = []
     for i, card in enumerate(cards, 1):
-        text = " ".join(str(v) for k, v in card.items() if k != "type")
+        text = " ".join(str(v) for k, v in card.items() if k not in ("type", "art", "photo"))
         for level in ("block", "warn"):
             for word in rules.get(level, []):
                 if word in text:
@@ -43,7 +49,30 @@ def lint(cards, rules):
     return found
 
 
-def card_html(card, idx, total, style):
+def art_html(card, style):
+    """card["art"]: 이모지와 도형을 1080x1350 좌표에 놓는다.
+    {"e": "😋", "x": 540, "y": 700, "s": 140, "r": 0}  이모지, x/y는 중심, s는 크기(px), r은 회전(도)
+    {"box": [x, y, w, h], "c": "surface", "round": 24}  도형, x/y는 왼쪽 위, c는 style 색 이름이나 #hex
+    뒤에 적은 것이 위에 그려진다."""
+    out = []
+    colors = style["color"]
+    for z, el in enumerate(card.get("art", []), 1):
+        if "e" in el:
+            out.append(
+                f'<span class="emo" style="left:{el["x"]}px;top:{el["y"]}px;font-size:{el.get("s", 120)}px;'
+                f'transform:translate(-50%,-50%) rotate({el.get("r", 0)}deg);z-index:{z}">{html.escape(el["e"])}</span>'
+            )
+        elif "box" in el:
+            x, y, w, h = el["box"]
+            c = colors.get(el.get("c", "surface"), el.get("c", "#ffffff"))
+            out.append(
+                f'<span class="shape" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;'
+                f'background:{c};border-radius:{el.get("round", 0)}px;z-index:{z}"></span>'
+            )
+    return f'<div class="art">{"".join(out)}</div>' if out else ""
+
+
+def card_html(card, idx, total, style, base=None):
     c, f = style["color"], style["font"]
     root_vars = (
         f"--w:{style['size']['width']}px;--h:{style['size']['height']}px;"
@@ -71,19 +100,39 @@ def card_html(card, idx, total, style):
           <div class="main">{fmt(card['main'])}</div>
           {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
         </div>"""
+    elif kind == "scene":
+        body = f"""
+        <div class="card scene">
+          <div class="top">{logo}{pager}</div>
+          <div class="label">{fmt(card.get('label', ''))}</div>
+          <div class="main">{fmt(card['main'])}</div>
+          {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
+        </div>"""
     elif kind == "end":
         body = f"""
         <div class="card end">
           <div class="main">{fmt(card['main'])}</div>
+          {f'<div class="endsub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
           <div class="handle">{html.escape(style.get('handle', ''))}</div>
           <div class="top bottom">{logo}{pager}</div>
+        </div>"""
+    elif kind == "photo":
+        src = (Path(base) / card["photo"]).resolve().as_uri() if base else card["photo"]
+        body = f"""
+        <div class="card photo" style="background-image:url('{src}')">
+          <div class="shade"></div>
+          <div class="copy">
+            <span class="logo">{html.escape(style["brand_name"])}</span>
+            <div class="main">{fmt(card['main'])}</div>
+            {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
+          </div>
         </div>"""
     else:
         raise ValueError(f"모르는 카드 종류: {kind}")
 
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <link rel="stylesheet" href="card.css"><style>:root{{{root_vars}}}</style></head>
-<body>{body}</body></html>"""
+<body>{body}{art_html(card, style)}</body></html>"""
 
 
 def main():
@@ -109,6 +158,13 @@ def main():
         print("금지 표현이 있어 렌더하지 않았습니다.")
         sys.exit(2)
 
+    missing = [c["photo"] for c in cards if c["type"] == "photo" and not (cards_path.parent / c["photo"]).exists()]
+    if missing:
+        log["status"] = "missing_photos"
+        log["missing"] = missing
+        (out_dir / "render_cards.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+        sys.exit("사진이 없어 렌더하지 않았습니다: " + ", ".join(missing))
+
     step_no = 0
     for card in cards:
         if card["type"] == "step":
@@ -124,10 +180,10 @@ def main():
         page = browser.new_page(viewport={"width": style["size"]["width"], "height": style["size"]["height"]})
         for i, card in enumerate(cards, 1):
             tmp = TEMPLATE_DIR / f"_render_{i:02d}.html"
-            tmp.write_text(card_html(card, i, len(cards), style), encoding="utf-8")
+            tmp.write_text(card_html(card, i, len(cards), style, cards_path.parent), encoding="utf-8")
             page.goto(tmp.as_uri())
             page.evaluate("document.fonts.ready")
-            out = out_dir / f"card_{i:02d}.png"
+            out = out_dir / (f"{card['id']}.png" if card.get("id") else f"card_{i:02d}.png")
             page.screenshot(path=str(out))
             tmp.unlink()
             files.append(out.name)

@@ -1,0 +1,167 @@
+# 2026-12-02 주간 글 (h1)
+
+만든 방법: Claude (claude.ai 대화, 2026-12-02 새벽)가 prompts/week_plan_v1.md와 같은 조건, threads-post 스킬 원칙으로 직접 씀. week_plan.py API 호출 아님(키 없음). 사람이 고르고 고칠 초안
+
+고칠 때는 plan.json을 고치고 `python -m pipeline.week_plan --render <폴더>`로 다시 만든다.
+
+## 2026-12-02 1202-problem (problem, 공감 저격)
+
+스레드:
+
+자취하면 같은 재료로 사흘 먹는 거 국룰 아님?
+양배추 한 통 사면 첫날은 맛있고
+둘째 날부터는 그냥 숙제가 됨
+그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+다들 질릴 때 보통 뭐로 바꿔 먹어?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem
+
+카드: 같은 재료로 / *사흘째*  |  둘째 날부터는 그냥 숙제가 됨
+카드 사진: stir-fried cabbage and egg over rice, with a small bowl of soup, a small table by the window -> photos/1202-problem.png
+
+인스타 캡션:
+
+양배추 한 통 사면 사흘은 양배추랑 같이 사는 거지
+같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+
+확인할 것: 양배추는 예시. 실제로 질려 본 재료가 있으면 그걸로 바꾸기
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-03 1203-feature (feature, 단정형)
+
+스레드:
+
+먹고 싶은 메뉴 하나 고르면 다음 끼니까지 이어 주는 앱 만들었어
+고른 메뉴의 재료를 보고
+같은 재료로 해 먹을 다음 메뉴를 찾아 줌
+메뉴마다 진짜 레시피 영상도 같이
+이런 거 있으면 써 볼 것 같아?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1203-feature
+
+카드: 메뉴 하나 고르면 / *다음 끼니*까지  |  같은 재료로 해 먹을 다음 메뉴를 찾아 줌
+카드 사진: kimchi fried rice with a fried egg on top, a low folding table, evening -> photos/1203-feature.png
+
+인스타 캡션:
+
+메뉴 하나 고르면 그 재료로 다음 끼니까지 이어 줘
+써 보는 건 프로필 링크에서
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-04 1204-problem (problem, 고백형)
+
+스레드:
+
+나만 냉장고 앞에서 또 이거냐 하는 줄 알았음
+두부 한 모 사면 찌개, 부침, 또 찌개
+재료는 남았는데 먹고 싶은 게 없음
+그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+너는 같은 재료 몇 끼째에 질려?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1204-problem
+
+카드: 냉장고 앞에서 / *또 이거냐*  |  재료는 남았는데 먹고 싶은 게 없음
+카드 사진: dubu-jorim (Korean braised tofu) with a bowl of rice and one side dish, a small table in a studio apartment, warm lamp light -> photos/1204-problem.png
+
+인스타 캡션:
+
+두부 한 모로 찌개, 부침, 또 찌개
+같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+
+확인할 것: 두부는 예시. 실제 경험으로 바꿔도 됨
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-05 1205-feature (feature, 양자택일)
+
+스레드:
+
+레시피 하나 보고 끝나는 앱 vs 다음 끼니까지 알려 주는 앱
+내가 만든 건 뒤쪽이야
+처음 한 끼를 고르면
+그 재료로 이어서 해 먹을 메뉴를 영상이랑 같이 찾아 줌
+너라면 어느 쪽 써?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-feature
+
+카드: 레시피 하나 vs / *다음 끼니*까지  |  그 재료로 이어서 해 먹을 메뉴를 찾아 줌
+카드 사진: bibimbap in a single bowl with a fried egg, a small table by the window, evening -> photos/1205-feature.png
+
+인스타 캡션:
+
+처음 한 끼를 고르면 그 재료로 이어서 해 먹을 메뉴까지
+써 보는 건 프로필 링크에서
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-06 1206-problem (problem, 단정형 도발)
+
+스레드:
+
+계란 한 판 사면 그때부터 식단은 계란이 정함
+계란말이, 계란밥, 다시 계란말이
+메뉴가 아니라 재료가 끼니를 정해 버림
+그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+너는 어떤 재료 살 때 제일 망설여져?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1206-problem
+
+카드: 계란 한 판이 / *식단*을 정함  |  메뉴가 아니라 재료가 끼니를 정해 버림
+카드 사진: gyeran-bap: rice with a soft fried egg, soy sauce and sesame oil, with kimchi on the side, a small table in a studio apartment, evening -> photos/1206-problem.png
+
+인스타 캡션:
+
+계란말이, 계란밥, 다시 계란말이
+같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-07 1207-feature (feature, 고백형)
+
+스레드:
+
+다음 끼니 뭐 먹을지 고민하는 거 앱한테 넘기려고 만들었어
+먹고 싶은 거 하나 고르면
+그 재료가 다시 쓰이는 메뉴를 골라 줌
+고른 메뉴들은 코스처럼 쌓임
+끼니 고민할 때 제일 귀찮은 게 뭐야?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1207-feature
+
+카드: 다음 끼니 고민 / *앱한테* 넘김  |  그 재료가 다시 쓰이는 메뉴를 골라 줌
+카드 사진: yakgwa (Korean honey cookies) on a small plate with a cup of barley tea, a small table by the window, late evening -> photos/1207-feature.png
+
+인스타 캡션:
+
+먹고 싶은 거 하나 고르면 그 재료가 다시 쓰이는 메뉴를 골라 줘
+써 보는 건 프로필 링크에서
+
+확인할 것: 이번 주 디저트 사진은 이 날 하나
+
+규칙 점검: 걸린 것 없음
+
+## 2026-12-08 1208-problem (problem, 반전 예고)
+
+스레드:
+
+자취 요리에서 제일 힘든 건 요리가 아니라 질림임
+같은 애호박으로 볶음, 전, 다시 볶음
+맛없는 게 아니라 그냥 지겨운 거
+그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+너는 질리면 그냥 버티는 편이야, 바꾸는 편이야?
+
+링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1208-problem
+
+카드: 요리보다 힘든 건 / *질림*  |  맛없는 게 아니라 그냥 지겨운 거
+카드 사진: aehobak-bokkeum (stir-fried Korean zucchini) with a bowl of rice, a small table in a studio apartment, warm lamp light -> photos/1208-problem.png
+
+인스타 캡션:
+
+같은 애호박으로 볶음, 전, 다시 볶음
+같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+
+확인할 것: 12-08 글은 48시간 지표가 발표 뒤에 나옴. 발표에는 12-07까지
+
+규칙 점검: 걸린 것 없음

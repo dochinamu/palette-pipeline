@@ -3,8 +3,7 @@
 name: publish
 
 on:
-  schedule:
-    - cron: "30 11 * * *"    # 11:30 UTC = 20:30 KST
+  # schedule removed 2026-12-02 (v2): the Notion flow is retired; manual runs only.
   workflow_dispatch:
 
 concurrency:

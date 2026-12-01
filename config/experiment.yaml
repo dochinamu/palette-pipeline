@@ -1,0 +1,50 @@
+# v2 (2026-12-02): marketing pipeline that tests an acquisition hypothesis.
+# One question: which posts bring people to the app. Result number = app visits per 1,000 Threads views, per post.
+# Edit here, not in code. Pre-registered hypothesis text: docs/hypotheses.md
+
+hypothesis:
+  id: h1
+  statement: >
+    Posts that open with the problem "eating the same ingredients until you are sick of them" bring more app visits
+    per 1,000 views than posts that introduce the feature.
+  conditions: [problem, feature]        # the one thing that changes between posts
+  favoured: problem                     # the condition the hypothesis predicts is higher
+  # Decision rule, fixed before data (docs/hypotheses.md)
+  min_ratio: 1.5                        # median(favoured) / median(other) must be at least this
+  pair_majority: true                   # and in date-ordered pairs, favoured > other in more than half
+  min_posts_per_condition: 3            # below this the report says "not enough posts", no verdict
+  checkpoint_hours: 48                  # a post counts only once this many hours have passed since publishing
+
+schedule:
+  post_time: "21:00"                    # KST, fixed for every post (not a variable)
+
+app:
+  url: https://palette-kitchen-app.vercel.app/
+  supabase_url: https://fztcakiphhlledxaxtin.supabase.co   # public project URL; the service key stays in .env
+  bounce_seconds: 15                    # a visit shorter than this (or with no heartbeat) counts as "left right away"
+
+utm:
+  # utm_content is set per post to "<MMDD>-<condition>", e.g. 1202-problem
+  threads: {utm_source: threads, utm_medium: social, utm_campaign: h1}
+  instagram_bio: {utm_source: ig, utm_medium: social, utm_content: link_in_bio}
+
+# Posts made before the experiment, kept as a baseline (not part of the verdict)
+baseline_utm_content: [th1, "1201", "1130", evt_free, link_in_bio]
+
+exclusions: config/exclusions.json      # owner's anonymous ids and bot referrers, applied when counting visits
+
+week_plan:
+  # pipeline/week_plan.py: one structured Claude call writes the week's posts (prompts/week_plan_v1.md)
+  model: claude-opus-5-5
+  effort: medium
+  max_tokens: 16000
+  prompt: prompts/week_plan_v1.md
+  n_posts: 7
+  # Alternate so that day-of-week and the account's growth spread evenly over both conditions
+  order: [problem, feature, problem, feature, problem, feature, problem]
+  app_description: >
+    Pick one meal you want to eat (or paste a recipe video link); the app reads the recipe. Then tap
+    "이 재료로 다음 끼니 찾기" and it suggests next meals that reuse the same ingredients, each with a real YouTube
+    recipe video. Picked meals stack into a "course". The app's AI only picks menu names; it never invents recipes.
+  # Menus the app actually produced, so posts may name them. Leave empty unless the owner adds real ones.
+  app_menus: []

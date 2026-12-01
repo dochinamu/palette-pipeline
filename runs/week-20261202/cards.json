@@ -1,0 +1,54 @@
+{
+  "_source": "week-20261202/plan.json",
+  "cards": [
+    {
+      "type": "photo",
+      "id": "1202-problem",
+      "main": "같은 재료로\n*사흘째*",
+      "sub": "둘째 날부터는 그냥 숙제가 됨",
+      "photo": "photos/1202-problem.png"
+    },
+    {
+      "type": "photo",
+      "id": "1203-feature",
+      "main": "메뉴 하나 고르면\n*다음 끼니*까지",
+      "sub": "같은 재료로 해 먹을 다음 메뉴를 찾아 줌",
+      "photo": "photos/1203-feature.png"
+    },
+    {
+      "type": "photo",
+      "id": "1204-problem",
+      "main": "냉장고 앞에서\n*또 이거냐*",
+      "sub": "재료는 남았는데 먹고 싶은 게 없음",
+      "photo": "photos/1204-problem.png"
+    },
+    {
+      "type": "photo",
+      "id": "1205-feature",
+      "main": "레시피 하나 vs\n*다음 끼니*까지",
+      "sub": "그 재료로 이어서 해 먹을 메뉴를 찾아 줌",
+      "photo": "photos/1205-feature.png"
+    },
+    {
+      "type": "photo",
+      "id": "1206-problem",
+      "main": "계란 한 판이\n*식단*을 정함",
+      "sub": "메뉴가 아니라 재료가 끼니를 정해 버림",
+      "photo": "photos/1206-problem.png"
+    },
+    {
+      "type": "photo",
+      "id": "1207-feature",
+      "main": "다음 끼니 고민\n*앱한테* 넘김",
+      "sub": "그 재료가 다시 쓰이는 메뉴를 골라 줌",
+      "photo": "photos/1207-feature.png"
+    },
+    {
+      "type": "photo",
+      "id": "1208-problem",
+      "main": "요리보다 힘든 건\n*질림*",
+      "sub": "맛없는 게 아니라 그냥 지겨운 거",
+      "photo": "photos/1208-problem.png"
+    }
+  ]
+}
