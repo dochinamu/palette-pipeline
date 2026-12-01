@@ -299,3 +299,8 @@
 - 결정과 이유: 유튜브(공식 API, 키와 허용 사이트가 이미 있음)에서 메뉴와 재료 "이름"만 모음. 한 영상을 따라 하면 v1처럼 베낀 게 되므로 제목, 훅, 순서는 안 가져오고, 서로 다른 채널 3곳 이상에서 보인 이름만 트렌드로 침. 스레드 키워드 검색은 앱 심사 전이라 못 씀.
 - 한 일: pipeline/trends.py(쇼츠 검색 → Claude가 제목에서 메뉴와 재료 이름 추출, prompts/trend_extract_v1.md → 채널 수로 걸러 상위 10개, trends.json은 gitignore), collect.py가 트렌드를 collect.md에 넣음(collect.youtube_trends). 주제 갈래 6개와 조건별 회전 순서(config), week_plan이 날짜마다 조건과 갈래를 정해 프롬프트에 넣고 결과를 검사(prompts/week_plan_v5.md). hypotheses.md에 주제 회전 규칙을 데이터 보기 전에 적음. 첫 주 plan에 pillar one_ingredient. 테스트 25개.
 - 확인 못 한 것: 유튜브 검색과 Claude 추출 실제 호출(이 환경에 키 없음). 일요일 첫 실행 때 quota와 결과 확인.
+
+## 2026-12-02 03:25 · Claude (claude.ai) · 릴스 생성물 정리
+- 사람 결정: 최종본에서는 릴스 이야기를 꺼내지 않음. 파이프라인 폴더의 릴스 관련 생성물은 지우고 코드는 남김.
+- 한 일: git에서 지움 runs/20261129-course-01, runs/20261129-course-02(대본, 클론 지시서, 샷 프롬프트, Hypit 편집 파일, 렌더 기록), docs/outliers-1129.md, docs/report_numbers.md, samples/cabbage_cards.json, samples/out/render_cards.json. git 기록에는 남아 있어 필요하면 되살릴 수 있음. README의 v1 설명을 "이전 코드" 한 문단으로 줄임. pipeline/ 코드, prompts, .claude/commands, config는 그대로.
+- 맥에만 있는 파일(커밋 안 된 영상, 이미지, 원본 다운로드, node_modules)은 사람이 지움.
