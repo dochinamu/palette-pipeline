@@ -7,7 +7,7 @@ from pipeline.week_plan import Post, Week
 
 
 def post(cond, text="같은 재료로 사흘째\n둘째\n셋째\n그래서 만들었어\n너는?"):
-    return Post(condition=cond, first_line_pattern="x", threads_text=text, card_main="a\n*b*", card_sub="c",
+    return Post(condition=cond, first_line_pattern="x", threads_text=text, card_kicker="k", card_main="a\n*b*", card_sub="c",
                 ig_caption="d", photo_dish="rice", photo_scene="table", note="")
 
 

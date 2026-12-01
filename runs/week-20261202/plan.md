@@ -16,13 +16,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem
 
-카드: 같은 재료로 / *사흘째*  |  둘째 날부터는 그냥 숙제가 됨
+카드: [1인 가구 장보기의 흔한 결말] 양배추 한 통이 / *사흘치 식단*이 될 때  |  같은 재료, 다른 끼니가 필요한 순간
 카드 사진: stir-fried cabbage and egg over rice, with a small bowl of soup, a small table by the window -> photos/1202-problem.png
 
 인스타 캡션:
 
-양배추 한 통 사면 사흘은 양배추랑 같이 사는 거지
-같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+양배추 한 통을 사면 사흘은 양배추와 함께예요.
+같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.
 
 확인할 것: 양배추는 예시. 실제로 질려 본 재료가 있으면 그걸로 바꾸기
 
@@ -40,13 +40,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1203-feature
 
-카드: 메뉴 하나 고르면 / *다음 끼니*까지  |  같은 재료로 해 먹을 다음 메뉴를 찾아 줌
+카드: [팔레트키친이 하는 일] 메뉴 하나만 고르면 / 다음 끼니는 *정해집니다*  |  같은 재료로 해 먹을 메뉴를 레시피 영상과 함께
 카드 사진: kimchi fried rice with a fried egg on top, a low folding table, evening -> photos/1203-feature.png
 
 인스타 캡션:
 
-메뉴 하나 고르면 그 재료로 다음 끼니까지 이어 줘
-써 보는 건 프로필 링크에서
+먹고 싶은 메뉴 하나만 고르면 그 재료로 다음 끼니까지 이어 드려요.
+써 보는 건 프로필 링크에서.
 
 규칙 점검: 걸린 것 없음
 
@@ -62,13 +62,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1204-problem
 
-카드: 냉장고 앞에서 / *또 이거냐*  |  재료는 남았는데 먹고 싶은 게 없음
+카드: [혼자 사는 집 냉장고 이야기] 두부 한 모로 / *세 끼*를 먹는 사람들  |  찌개, 부침, 그리고 다시 찌개
 카드 사진: dubu-jorim (Korean braised tofu) with a bowl of rice and one side dish, a small table in a studio apartment, warm lamp light -> photos/1204-problem.png
 
 인스타 캡션:
 
-두부 한 모로 찌개, 부침, 또 찌개
-같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+두부 한 모로 찌개, 부침, 그리고 다시 찌개.
+같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.
 
 확인할 것: 두부는 예시. 실제 경험으로 바꿔도 됨
 
@@ -86,13 +86,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-feature
 
-카드: 레시피 하나 vs / *다음 끼니*까지  |  그 재료로 이어서 해 먹을 메뉴를 찾아 줌
+카드: [팔레트키친이 하는 일] 레시피 앱과는 / 조금 *다릅니다*  |  한 끼를 고르면 그 재료로 이어 먹을 메뉴까지
 카드 사진: bibimbap in a single bowl with a fried egg, a small table by the window, evening -> photos/1205-feature.png
 
 인스타 캡션:
 
-처음 한 끼를 고르면 그 재료로 이어서 해 먹을 메뉴까지
-써 보는 건 프로필 링크에서
+레시피 하나 보고 끝나는 게 아니라, 그 재료로 이어서 해 먹을 메뉴까지 찾아 드려요.
+써 보는 건 프로필 링크에서.
 
 규칙 점검: 걸린 것 없음
 
@@ -108,13 +108,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1206-problem
 
-카드: 계란 한 판이 / *식단*을 정함  |  메뉴가 아니라 재료가 끼니를 정해 버림
+카드: [1인 가구 장보기의 흔한 결말] 계란 한 판 산 날부터 / *식단*은 정해져 있다  |  계란말이, 계란밥, 다시 계란말이
 카드 사진: gyeran-bap: rice with a soft fried egg, soy sauce and sesame oil, with kimchi on the side, a small table in a studio apartment, evening -> photos/1206-problem.png
 
 인스타 캡션:
 
-계란말이, 계란밥, 다시 계란말이
-같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+계란 한 판을 사면 그 주의 식단은 계란이 정해요.
+같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.
 
 규칙 점검: 걸린 것 없음
 
@@ -130,13 +130,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1207-feature
 
-카드: 다음 끼니 고민 / *앱한테* 넘김  |  그 재료가 다시 쓰이는 메뉴를 골라 줌
+카드: [팔레트키친이 하는 일] 다음 끼니 고민, / *이제는* 이렇게 합니다  |  먹고 싶은 메뉴 하나면 재료가 다시 쓰이는 메뉴까지
 카드 사진: yakgwa (Korean honey cookies) on a small plate with a cup of barley tea, a small table by the window, late evening -> photos/1207-feature.png
 
 인스타 캡션:
 
-먹고 싶은 거 하나 고르면 그 재료가 다시 쓰이는 메뉴를 골라 줘
-써 보는 건 프로필 링크에서
+먹고 싶은 메뉴 하나만 고르면 그 재료가 다시 쓰이는 메뉴를 골라 드려요.
+써 보는 건 프로필 링크에서.
 
 확인할 것: 이번 주 디저트 사진은 이 날 하나
 
@@ -154,13 +154,13 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1208-problem
 
-카드: 요리보다 힘든 건 / *질림*  |  맛없는 게 아니라 그냥 지겨운 거
+카드: [혼자 사는 집 냉장고 이야기] 애호박 반 개 남았을 때 / 다들 *뭐* 해 먹나요?  |  볶음, 전, 그리고 다시 볶음
 카드 사진: aehobak-bokkeum (stir-fried Korean zucchini) with a bowl of rice, a small table in a studio apartment, warm lamp light -> photos/1208-problem.png
 
 인스타 캡션:
 
-같은 애호박으로 볶음, 전, 다시 볶음
-같은 재료로 다른 끼니 찾는 건 프로필 링크에서
+같은 애호박으로 볶음, 전, 그리고 다시 볶음.
+같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.
 
 확인할 것: 12-08 글은 48시간 지표가 발표 뒤에 나옴. 발표에는 12-07까지
 

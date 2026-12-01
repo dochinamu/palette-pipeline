@@ -11,7 +11,7 @@ Output in the week folder:
     plan.md     the same for reading; the owner edits plan.json (or tells Claude) and re-runs --render
     cards.json  input for tools/render_cards.py (photo cards; photos/<id>.png must be generated first)
     photo_prompts.md  one filled photo prompt per post (prompts/card_photo_v1.md) for Higgsfield in Claude Code
-The prompt is prompts/week_plan_v1.md (English). Settings: config/experiment.yaml week_plan.
+The prompt file is set in config/experiment.yaml week_plan.prompt (English; v2 since 12-02). Settings: config/experiment.yaml week_plan.
 """
 import argparse
 import sys
@@ -32,6 +32,7 @@ class Post(BaseModel):
     condition: str
     first_line_pattern: str
     threads_text: str
+    card_kicker: str
     card_main: str
     card_sub: str
     ig_caption: str
@@ -74,8 +75,8 @@ def finish(week, plan: dict) -> dict:
         p.setdefault("card", {})
         p["card"].setdefault("photo", f"photos/{p['id']}.png")
         p["checks"] = {"threads_text": text_issues(p["threads_text"]),
-                       "card": text_issues(p["card"].get("main", "") + " " + p["card"].get("sub", "")),
-                       "ig_caption": text_issues(p.get("ig_caption", ""))}
+                       "card": text_issues(" ".join(p["card"].get(k, "") for k in ("kicker", "main", "sub")), card=True),
+                       "ig_caption": text_issues(p.get("ig_caption", ""), card=True)}
     write_json(week / "plan.json", plan)
     write_json(week / "cards.json", {"_source": f"{week.name}/plan.json",
                                      "cards": [{"type": "photo", "id": p["id"], **p["card"]} for p in plan["posts"]]})
@@ -105,7 +106,8 @@ def render_md(plan: dict) -> str:
         L += [f"## {p['date']} {p['id']} ({p['condition']}, {p.get('first_line_pattern', '-')})", "",
               "스레드:", "", p["threads_text"], "",
               f"링크(본문 마지막 줄에 붙여 올림): {p['link']}", "",
-              f"카드: {p['card'].get('main', '').replace(chr(10), ' / ')}  |  {p['card'].get('sub', '')}",
+              f"카드: [{p['card'].get('kicker', '')}] {p['card'].get('main', '').replace(chr(10), ' / ')}  |  "
+              f"{p['card'].get('sub', '')}",
               f"카드 사진: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}", "",
               "인스타 캡션:", "", p.get("ig_caption", ""), ""]
         if p.get("note"):
@@ -124,7 +126,7 @@ def from_model(week_obj: Week, start: date) -> dict:
             sys.exit(f"post {i + 1}: condition {p.condition!r}, expected {cond!r} (order is fixed by config)")
         posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond,
                       "first_line_pattern": p.first_line_pattern, "threads_text": p.threads_text.strip(),
-                      "card": {"main": p.card_main, "sub": p.card_sub}, "ig_caption": p.ig_caption.strip(),
+                      "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub}, "ig_caption": p.ig_caption.strip(),
                       "photo_dish": p.photo_dish, "photo_scene": p.photo_scene, "note": p.note})
     return {"week": start.isoformat(), "hypothesis": cfg()["hypothesis"]["id"], "posts": posts}
 

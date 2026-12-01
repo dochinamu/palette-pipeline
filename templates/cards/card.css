@@ -219,9 +219,21 @@ body { position: relative; }
   font-size: 36px;
   opacity: 0.9;
 }
+.photo .kicker {
+  font-size: 36px;
+  font-weight: 600;
+  opacity: 0.9;
+  letter-spacing: -0.01em;
+}
+.photo .logo.foot {
+  display: block;
+  margin-top: 40px;
+  font-size: 30px;
+  opacity: 0.75;
+}
 .photo .main {
   margin-top: 18px;
-  font-size: 96px;
+  font-size: 88px;
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.035em;

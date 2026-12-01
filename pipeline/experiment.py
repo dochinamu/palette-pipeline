@@ -87,9 +87,10 @@ def utm_content_of(text: str | None) -> str | None:
     return None
 
 
-def text_issues(text: str) -> list[dict]:
+def text_issues(text: str, card: bool = False) -> list[dict]:
     """Owner's banned characters and phrases (config/reels.yaml) plus the card lint list (config/card_lint.json).
-    level "block" means do not post as is; "warn" means a person should look at it."""
+    level "block" means do not post as is; "warn" means a person should look at it.
+    Words in card_lint "card_only" (casual words fine in a 반말 Threads post) are checked only when card=True."""
     reels = load_settings("reels")
     lint = read_json(ROOT / "config" / "card_lint.json")
     found = []
@@ -99,8 +100,11 @@ def text_issues(text: str) -> list[dict]:
     for ph in reels.get("banned_phrases", []):
         if ph in text:
             found.append({"level": "block", "what": ph})
+    skip = set() if card else set(lint.get("card_only", []))
     for level in ("block", "warn"):
         for w in lint.get(level, []):
+            if w in skip:
+                continue
             if w in text and not any(f["what"] == w for f in found):
                 found.append({"level": level, "what": w})
     return found

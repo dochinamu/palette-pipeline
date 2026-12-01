@@ -9,11 +9,11 @@ cards.json 형식:
         {"type": "step", "main": "...", "sub": "..."},
         {"type": "scene", "label": "...", "main": "...", "sub": "..."},
         {"type": "end", "main": "...", "sub": "..."},
-        {"type": "photo", "photo": "photos/a.png", "main": "...", "sub": "..."}
+        {"type": "photo", "photo": "photos/a.png", "kicker": "...", "main": "...", "sub": "..."}
     ]}
 줄바꿈은 \n, 강조는 *단어* 로 쓴다. 단계 번호와 쪽수는 자동으로 붙는다.
 scene은 번호 없이 장면 이름(label)을 다는 이야기형 카드다.
-photo는 사진을 꽉 채우고 아래쪽을 어둡게 깐 뒤 헤드라인 두 줄과 작은 한 줄을 올리는 단일 카드다
+photo는 사진을 꽉 채우고 아래쪽을 어둡게 깐 뒤 (작은 윗줄 kicker,) 헤드라인 두세 줄과 작은 한 줄을 올리는 단일 카드다
 (인스타 단독 게시용, 쪽수 없음). photo 경로는 cards.json 기준 상대 경로.
 카드에 id가 있으면 파일 이름이 <id>.png가 된다(v2 주간 폴더, pipeline/week_plan.py가 넣음).
 렌더 전에 config/card_lint.json으로 금지 표현을 검사하고, block에 걸리면 멈춘다.
@@ -118,13 +118,18 @@ def card_html(card, idx, total, style, base=None):
         </div>"""
     elif kind == "photo":
         src = (Path(base) / card["photo"]).resolve().as_uri() if base else card["photo"]
+        # kicker가 있으면 헤드라인 위 작은 줄은 kicker, 브랜드명은 맨 아래 작게 (잡지 카드형)
+        top = (f'<div class="kicker">{fmt(card["kicker"])}</div>' if card.get("kicker")
+               else f'<span class="logo">{html.escape(style["brand_name"])}</span>')
+        bottom = f'<span class="logo foot">{html.escape(style["brand_name"])}</span>' if card.get("kicker") else ""
         body = f"""
         <div class="card photo" style="background-image:url('{src}')">
           <div class="shade"></div>
           <div class="copy">
-            <span class="logo">{html.escape(style["brand_name"])}</span>
+            {top}
             <div class="main">{fmt(card['main'])}</div>
             {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
+            {bottom}
           </div>
         </div>"""
     else:
