@@ -16,7 +16,7 @@
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem
 
-카드: [1인 가구 장보기의 흔한 결말] 콩나물 한 봉지가 / *사흘치 식단*이 될 때  |  같은 재료, 다른 끼니가 필요한 순간
+카드: [1인 가구 장보기의 흔한 결말] 콩나물 한 봉지로 / 사흘을 *챙겨 먹는* 법  |  같은 재료, 다른 끼니가 필요한 순간
 카드 사진: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk, a small table by the window -> photos/1202-problem.png
 카드 2장: [콩나물 한 봉지면] 첫날은 *콩나물국*, / 둘째 날은 무침  |  셋째 날부터는 손이 잘 안 가요
 카드 3장: [다들 어떻게 하나요] 남은 콩나물로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간

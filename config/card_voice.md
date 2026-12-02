@@ -51,3 +51,8 @@ Rewritten because they sounded like Threads, not a card:
 - "같은 재료로 *사흘째*" (a fragment) -> a complete editorial line like "콩나물 한 봉지가 / *사흘치 식단*이 될 때"
 - "요리보다 힘든 건 *질림*" (slang) -> "애호박 반 개 남았을 때 / 다들 *뭐* 해 먹나요?"
 - "다음 끼니 고민 *앱한테* 넘김" (음슴체) -> "다음 끼니 고민, / *이제는* 이렇게 합니다"
+
+## Owner's wording (2026-12-02 19:06)
+- Say "오늘 고른 한 끼", not "고른 한 끼".
+- A cover that promises the result works: "콩나물 한 봉지로 / 사흘을 *챙겨 먹는* 법" (owner: good). A cover that stops at
+  the problem ("~가 사흘치 식단이 될 때") does not show what changes.

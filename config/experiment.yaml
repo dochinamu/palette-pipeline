@@ -57,7 +57,7 @@ week_plan:
   carousel:
     text_slides: 2
     end_slide:
-      main: "같은 재료로\n*다른 끼니*까지"
+      main: "오늘 고른 한 끼가\n*다음 끼니*까지"
       sub: "팔레트키친\n프로필 링크에서 써 볼 수 있어요"
   # Menus the app actually produced, so posts may name them. Leave empty unless the owner adds real ones.
   app_menus: []
