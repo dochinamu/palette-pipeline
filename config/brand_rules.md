@@ -25,6 +25,9 @@ App screens are shown as they are, including the YouTube thumbnails inside the a
 
 ## Value to convey
 "나를 위한 한 끼, 잘 해 먹자." Cooking for yourself is something you choose and enjoy. Show it; do not lecture.
+Owner's words (2026-12-02): "밥을 만족스럽고 즐겁게 잘 챙겨 먹는 경험을 드릴게요." The value is the experience of a
+satisfying, enjoyable meal, not variety for its own sake. Finding the next meal from the same ingredients is only the
+means. Posts end on that experience (an evening where eating is a pleasure), not on the feature.
 
 ## Never (owner's rules)
 - Making saving money or not wasting food the point of the reel ("돈 아끼자", "버리지 말자" as the message). A passing,

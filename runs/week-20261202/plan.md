@@ -11,7 +11,8 @@
 자취하면 같은 재료로 사흘 먹는 거 국룰 아님?
 콩나물 한 봉지 사면 첫날은 맛있고
 둘째 날부터는 그냥 숙제가 됨
-그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어
+버티는 저녁 말고, 먹는 게 즐거운 저녁
 다들 질릴 때 보통 뭐로 바꿔 먹어?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem
@@ -19,7 +20,7 @@
 카드: [1인 가구 장보기의 흔한 결말] 콩나물 한 봉지로 / 사흘을 *챙겨 먹는* 법  |  같은 재료, 다른 끼니가 필요한 순간
 카드 사진: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk, a small table by the window -> photos/1202-problem.png
 카드 2장: [콩나물 한 봉지면] 첫날은 *콩나물국*, / 둘째 날은 무침  |  셋째 날부터는 손이 잘 안 가요
-카드 3장: [다들 어떻게 하나요] 남은 콩나물로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
+카드 3장: [다들 어떻게 하나요] 남은 콩나물로 / *뭘* 해 먹을지  |  오늘 저녁도 즐겁게 잘 먹고 싶으니까
 
 인스타 캡션:
 
@@ -35,9 +36,10 @@
 스레드:
 
 먹고 싶은 메뉴 하나 고르면 다음 끼니까지 이어 주는 앱 만들었어
-고른 메뉴의 재료를 보고
+오늘 고른 메뉴의 재료를 보고
 같은 재료로 해 먹을 다음 메뉴를 찾아 줌
 메뉴마다 진짜 레시피 영상도 같이
+먹는 게 즐거운 저녁이었으면 해서
 이런 거 있으면 써 볼 것 같아?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1203-feature
@@ -61,7 +63,8 @@
 나만 냉장고 앞에서 또 이거냐 하는 줄 알았음
 두부 한 모 사면 찌개, 부침, 또 찌개
 재료는 남았는데 먹고 싶은 게 없음
-그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어
+버티는 저녁 말고, 먹는 게 즐거운 저녁
 너는 같은 재료 몇 끼째에 질려?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1204-problem
@@ -69,7 +72,7 @@
 카드: [혼자 사는 집 냉장고 이야기] 두부 한 모로 / *세 끼*를 먹는 사람들  |  찌개, 부침, 그리고 다시 찌개
 카드 사진: dubu-jorim (Korean braised tofu) with a bowl of rice and one side dish, a small table in a studio apartment, warm lamp light -> photos/1204-problem.png
 카드 2장: [두부 한 모면] 찌개, 부침, / 그리고 *다시 찌개*  |  재료는 남았는데 먹고 싶은 게 없어요
-카드 3장: [다들 어떻게 하나요] 남은 두부로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
+카드 3장: [다들 어떻게 하나요] 남은 두부로 / *뭘* 해 먹을지  |  오늘 저녁도 즐겁게 잘 먹고 싶으니까
 
 인스타 캡션:
 
@@ -88,6 +91,7 @@
 내가 만든 건 뒤쪽이야
 처음 한 끼를 고르면
 그 재료로 이어서 해 먹을 메뉴를 영상이랑 같이 찾아 줌
+먹는 게 즐거운 저녁이었으면 해서
 너라면 어느 쪽 써?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-feature
@@ -111,7 +115,8 @@
 계란 한 판 사면 그때부터 식단은 계란이 정함
 계란말이, 계란밥, 다시 계란말이
 메뉴가 아니라 재료가 끼니를 정해 버림
-그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
+그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어
+버티는 저녁 말고, 먹는 게 즐거운 저녁
 너는 어떤 재료 살 때 제일 망설여져?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1206-problem
@@ -119,7 +124,7 @@
 카드: [1인 가구 장보기의 흔한 결말] 계란 한 판 산 날부터 / *식단*은 정해져 있다  |  계란말이, 계란밥, 다시 계란말이
 카드 사진: gyeran-bap: rice with a soft fried egg, soy sauce and sesame oil, with kimchi on the side, a small table in a studio apartment, evening -> photos/1206-problem.png
 카드 2장: [계란 한 판을 사면] 계란말이, 계란밥, / *다시* 계란말이  |  메뉴가 아니라 재료가 끼니를 정해요
-카드 3장: [다들 어떻게 하나요] 남은 계란으로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
+카드 3장: [다들 어떻게 하나요] 남은 계란으로 / *뭘* 해 먹을지  |  오늘 저녁도 즐겁게 잘 먹고 싶으니까
 
 인스타 캡션:
 
@@ -136,6 +141,7 @@
 먹고 싶은 거 하나 고르면
 그 재료가 다시 쓰이는 메뉴를 골라 줌
 고른 메뉴들은 코스처럼 쌓임
+먹는 게 즐거운 저녁이었으면 해서
 끼니 고민할 때 제일 귀찮은 게 뭐야?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1207-feature
@@ -161,15 +167,16 @@
 자취 요리에서 제일 힘든 건 요리가 아니라 질림임
 같은 애호박으로 볶음, 전, 다시 볶음
 맛없는 게 아니라 그냥 지겨운 거
-그래서 같은 재료로 다른 끼니 찾아 주는 걸 만들었어
-너는 질리면 그냥 버티는 편이야, 바꾸는 편이야?
+그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어
+버티는 저녁 말고, 먹는 게 즐거운 저녁
+너는 질리면 그냥 먹는 편이야, 바꾸는 편이야?
 
 링크(본문 마지막 줄에 붙여 올림): https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1208-problem
 
 카드: [혼자 사는 집 냉장고 이야기] 애호박 반 개 남았을 때 / 다들 *뭐* 해 먹나요?  |  볶음, 전, 그리고 다시 볶음
 카드 사진: aehobak-bokkeum (stir-fried Korean zucchini) with a bowl of rice, a small table in a studio apartment, warm lamp light -> photos/1208-problem.png
 카드 2장: [애호박 반 개가 남으면] 볶음, 전, / 그리고 *다시 볶음*  |  맛없는 게 아니라 그냥 지겨운 거예요
-카드 3장: [다들 어떻게 하나요] 남은 애호박으로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
+카드 3장: [다들 어떻게 하나요] 남은 애호박으로 / *뭘* 해 먹을지  |  오늘 저녁도 즐겁게 잘 먹고 싶으니까
 
 인스타 캡션:
 
