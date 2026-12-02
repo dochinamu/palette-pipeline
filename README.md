@@ -14,7 +14,7 @@
 
 ```
 지난주 모으기 (앱 메뉴, 댓글, 숫자) → 주간 글 초안 (Claude) → [사람: 고르고 고침] → 카드 사진 생성 (Higgsfield) → [사람: 사진 검수] → 카드 렌더
-→ 매일 21시 [사람: yes] 스레드 글 + 인스타 카드 게시 → 48시간 뒤 리뷰 (스레드 조회 + 앱 방문) → 주간 판정
+→ 매일 20시 [사람: yes] 스레드 글 + 인스타 카드 게시 → 48시간 뒤 리뷰 (스레드 조회 + 앱 방문) → 주간 판정
 ```
 
 한 주는 `runs/week-<첫 게시일>/` 폴더 하나입니다: `plan.json`(글), `plan.md`(읽는 용), `photo_prompts.md`, `photos/`, `cards/`, `run.json`(게시, 리뷰, 48시간 시점값), `report.md`.
@@ -51,8 +51,8 @@
 | 주 끝 (5분) | `python -m pipeline.collect runs/week-20261202` | collect.md (유튜브에서 여러 채널에 같이 뜬 메뉴와 재료, 앱에서 사람들이 찾은 메뉴, 글별 숫자) | 읽어 보기 |
 | 주 시작 (30분) | `python -m pipeline.week_plan --start 2026-12-09 --from runs/week-20261202` | plan.json, plan.md, cards.json, photo_prompts.md | 글 고르고 고치기. 고친 뒤 `--render <폴더>`로 링크와 규칙 점검 다시 |
 | 주 시작 | Claude Code에서 `/card-photos runs/week-<날짜>` | photos/, cards/<글 id>.png | 사진 크레딧 승인, 사진 검수 |
-| 매일 21시 (5분) | `python -m tools.threads_post <주> --post 1202-problem` | run.json publish | 글 확인하고 yes |
-| 매일 21시 | `python -m tools.publish <주> --carousel-post 1202-problem` | run.json publish | 캐러셀(표지, 글자 카드 2장, 마지막 장) 확인하고 yes |
+| 매일 20시 (5분) | `python -m tools.threads_post <주> --post 1202-problem` | run.json publish | 글 확인하고 yes |
+| 매일 20시 | `python -m tools.publish <주> --carousel-post 1202-problem` | run.json publish | 캐러셀(표지, 글자 카드 2장, 마지막 장) 확인하고 yes |
 | 게시 48~60시간 뒤 | `python -m pipeline.reviewer <주>` | report.md, run.json checkpoints | 판정 읽기, 다음 주 글 정하기 |
 
 - 명령은 `.venv/bin/python -m ...`으로 실행합니다. `week_plan`은 `--show-prompt`로 API를 부르지 않고 프롬프트만 볼 수 있습니다.

@@ -16,10 +16,10 @@ hypothesis:
   checkpoint_hours: 48                  # a post counts only once this many hours have passed since publishing
 
 schedule:
-  post_time: "21:00"                    # KST, fixed for every post (not a variable)
+  post_time: "20:00"                    # KST, fixed for every post (not a variable). 12-02 19:49 owner: 21:00 felt late
   # 12-02: a scheduled run asks the owner at 20:46 and posts the moment she says yes in chat (tools/*/--yes).
-  approval_request: "20:46"
-  late_after: "22:00"                   # if approval comes later than this, ask again whether to post that day
+  approval_request: "19:46"
+  late_after: "21:00"                   # if approval comes later than this, ask again whether to post that day
 
 app:
   url: https://palette-kitchen-app.vercel.app/
