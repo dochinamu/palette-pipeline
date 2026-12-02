@@ -18,6 +18,8 @@
 
 카드: [1인 가구 장보기의 흔한 결말] 콩나물 한 봉지가 / *사흘치 식단*이 될 때  |  같은 재료, 다른 끼니가 필요한 순간
 카드 사진: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk, a small table by the window -> photos/1202-problem.png
+카드 2장: [콩나물 한 봉지면] 첫날은 *콩나물국*, / 둘째 날은 무침  |  셋째 날부터는 손이 잘 안 가요
+카드 3장: [다들 어떻게 하나요] 남은 콩나물로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
 
 인스타 캡션:
 
@@ -42,6 +44,8 @@
 
 카드: [팔레트키친이 하는 일] 메뉴 하나만 고르면 / 다음 끼니는 *정해집니다*  |  같은 재료로 해 먹을 메뉴를 레시피 영상과 함께
 카드 사진: kimchi fried rice with a fried egg on top, a low folding table, evening -> photos/1203-feature.png
+카드 2장: [이렇게 써요] 먹고 싶은 메뉴 / *하나*를 고르면  |  레시피 영상에서 재료를 읽어 와요
+카드 3장: [그다음엔] 같은 재료로 / *다음 끼니*를 찾아요  |  메뉴마다 실제 레시피 영상과 함께
 
 인스타 캡션:
 
@@ -64,6 +68,8 @@
 
 카드: [혼자 사는 집 냉장고 이야기] 두부 한 모로 / *세 끼*를 먹는 사람들  |  찌개, 부침, 그리고 다시 찌개
 카드 사진: dubu-jorim (Korean braised tofu) with a bowl of rice and one side dish, a small table in a studio apartment, warm lamp light -> photos/1204-problem.png
+카드 2장: [두부 한 모면] 찌개, 부침, / 그리고 *다시 찌개*  |  재료는 남았는데 먹고 싶은 게 없어요
+카드 3장: [다들 어떻게 하나요] 남은 두부로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
 
 인스타 캡션:
 
@@ -88,6 +94,8 @@
 
 카드: [팔레트키친이 하는 일] 레시피 앱과는 / 조금 *다릅니다*  |  한 끼를 고르면 그 재료로 이어 먹을 메뉴까지
 카드 사진: bibimbap in a single bowl with a fried egg, a small table by the window, evening -> photos/1205-feature.png
+카드 2장: [레시피는 보통] 한 끼 보고 / *끝*나요  |  남은 재료는 다시 고민거리로
+카드 3장: [팔레트키친은] 그 재료로 / *이어 먹을* 메뉴까지  |  한 끼를 고르면 다음 끼니를 영상과 함께 찾아 드려요
 
 인스타 캡션:
 
@@ -110,6 +118,8 @@
 
 카드: [1인 가구 장보기의 흔한 결말] 계란 한 판 산 날부터 / *식단*은 정해져 있다  |  계란말이, 계란밥, 다시 계란말이
 카드 사진: gyeran-bap: rice with a soft fried egg, soy sauce and sesame oil, with kimchi on the side, a small table in a studio apartment, evening -> photos/1206-problem.png
+카드 2장: [계란 한 판을 사면] 계란말이, 계란밥, / *다시* 계란말이  |  메뉴가 아니라 재료가 끼니를 정해요
+카드 3장: [다들 어떻게 하나요] 남은 계란으로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
 
 인스타 캡션:
 
@@ -132,6 +142,8 @@
 
 카드: [팔레트키친이 하는 일] 다음 끼니 고민, / *이제는* 이렇게 합니다  |  먹고 싶은 메뉴 하나면 재료가 다시 쓰이는 메뉴까지
 카드 사진: yakgwa (Korean honey cookies) on a small plate with a cup of barley tea, a small table by the window, late evening -> photos/1207-feature.png
+카드 2장: [먹고 싶은 거 하나] 메뉴 하나만 / *고르면*  |  그 재료가 다시 쓰이는 메뉴를 골라 드려요
+카드 3장: [고른 메뉴는] *코스*처럼 / 쌓여요  |  다음 끼니 고민을 덜어 드려요
 
 인스타 캡션:
 
@@ -156,6 +168,8 @@
 
 카드: [혼자 사는 집 냉장고 이야기] 애호박 반 개 남았을 때 / 다들 *뭐* 해 먹나요?  |  볶음, 전, 그리고 다시 볶음
 카드 사진: aehobak-bokkeum (stir-fried Korean zucchini) with a bowl of rice, a small table in a studio apartment, warm lamp light -> photos/1208-problem.png
+카드 2장: [애호박 반 개가 남으면] 볶음, 전, / 그리고 *다시 볶음*  |  맛없는 게 아니라 그냥 지겨운 거예요
+카드 3장: [다들 어떻게 하나요] 남은 애호박으로 / *뭘* 해 먹을지  |  같은 재료, 다른 끼니가 필요한 순간
 
 인스타 캡션:
 

@@ -52,7 +52,7 @@
 | 주 시작 (30분) | `python -m pipeline.week_plan --start 2026-12-09 --from runs/week-20261202` | plan.json, plan.md, cards.json, photo_prompts.md | 글 고르고 고치기. 고친 뒤 `--render <폴더>`로 링크와 규칙 점검 다시 |
 | 주 시작 | Claude Code에서 `/card-photos runs/week-<날짜>` | photos/, cards/<글 id>.png | 사진 크레딧 승인, 사진 검수 |
 | 매일 21시 (5분) | `python -m tools.threads_post <주> --post 1202-problem` | run.json publish | 글 확인하고 yes |
-| 매일 21시 | `python -m tools.publish <주> --image cards/1202-problem.png --post-id 1202-problem` | run.json publish | 카드 확인하고 yes |
+| 매일 21시 | `python -m tools.publish <주> --carousel-post 1202-problem` | run.json publish | 캐러셀(표지, 글자 카드 2장, 마지막 장) 확인하고 yes |
 | 게시 48~60시간 뒤 | `python -m pipeline.reviewer <주>` | report.md, run.json checkpoints | 판정 읽기, 다음 주 글 정하기 |
 
 - 명령은 `.venv/bin/python -m ...`으로 실행합니다. `week_plan`은 `--show-prompt`로 API를 부르지 않고 프롬프트만 볼 수 있습니다.

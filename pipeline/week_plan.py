@@ -30,6 +30,12 @@ from pipeline.reels_common import brand_rules
 POST_SECTIONS = ("## Value to convey", "## Never (owner's rules)", "## Disclosure")
 
 
+class Slide(BaseModel):
+    label: str
+    main: str
+    sub: str
+
+
 class Post(BaseModel):
     condition: str
     pillar: str
@@ -38,6 +44,7 @@ class Post(BaseModel):
     card_kicker: str
     card_main: str
     card_sub: str
+    card_slides: list[Slide]
     ig_caption: str
     photo_dish: str
     photo_scene: str
@@ -93,6 +100,7 @@ def build_prompt(start: date, prev=None) -> str:
                       card_voice=(ROOT / wp["card_voice"]).read_text(encoding="utf-8").strip(),
                       avoid_words=", ".join(wp.get("avoid_words") or []) or "(none)",
                       last_week=last_week_text(prev),
+                      text_slides=wp["carousel"]["text_slides"],
                       schedule="\n".join(
                           f"- Day {i + 1} ({start + timedelta(days=i)}): {c}, pillar {p or 'free'}"
                           + (f": {wp['pillars'][p]}" if p else "")
@@ -112,11 +120,12 @@ def finish(week, plan: dict) -> dict:
         p.setdefault("card", {})
         p["card"].setdefault("photo", f"photos/{p['id']}.png")
         p["checks"] = {"threads_text": text_issues(p["threads_text"]),
-                       "card": text_issues(" ".join(p["card"].get(k, "") for k in ("kicker", "main", "sub")), card=True),
+                       "card": text_issues(" ".join([p["card"].get(k, "") for k in ("kicker", "main", "sub")]
+                                                    + [f"{s.get('label', '')} {s['main']} {s.get('sub', '')}"
+                                                       for s in p.get("card_slides") or []]), card=True),
                        "ig_caption": text_issues(p.get("ig_caption", ""), card=True)}
     write_json(week / "plan.json", plan)
-    write_json(week / "cards.json", {"_source": f"{week.name}/plan.json",
-                                     "cards": [{"type": "photo", "id": p["id"], **p["card"]} for p in plan["posts"]]})
+    write_json(week / "cards.json", {"_source": f"{week.name}/plan.json", "cards": carousel_cards(plan)})
     (week / "plan.md").write_text(render_md(plan), encoding="utf-8")
     (week / "photo_prompts.md").write_text(photo_prompts(plan), encoding="utf-8")
     return plan
@@ -134,6 +143,24 @@ def photo_prompts(plan: dict) -> str:
     return "\n".join(L)
 
 
+def carousel_cards(plan: dict) -> list[dict]:
+    """Per post: photo cover, its card_slides as text cards, then the fixed last card. Sets posts[].carousel."""
+    end = cfg()["week_plan"]["carousel"]["end_slide"]
+    cards = []
+    for p in plan["posts"]:
+        slides = p.get("card_slides") or []
+        n = 1 + len(slides) + 1
+        group = [{"type": "photo", "id": p["id"], **p["card"]}]
+        for i, sl in enumerate(slides, start=2):
+            group.append({"type": "scene", "id": f"{p['id']}_{i}", "label": sl.get("label", ""),
+                          "main": sl["main"], "sub": sl.get("sub", ""), "page": i, "pages": n})
+        group.append({"type": "end", "id": f"{p['id']}_{n}", "main": end["main"], "sub": end["sub"],
+                      "page": n, "pages": n})
+        p["carousel"] = [f"{c['id']}.png" for c in group]
+        cards += group
+    return cards
+
+
 def render_md(plan: dict) -> str:
     L = [f"# {plan['week']} 주간 글 ({plan['hypothesis']})", "",
          f"만든 방법: {plan.get('source', '-')}", "",
@@ -146,7 +173,10 @@ def render_md(plan: dict) -> str:
               f"링크(본문 마지막 줄에 붙여 올림): {p['link']}", "",
               f"카드: [{p['card'].get('kicker', '')}] {p['card'].get('main', '').replace(chr(10), ' / ')}  |  "
               f"{p['card'].get('sub', '')}",
-              f"카드 사진: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}", "",
+              f"카드 사진: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}"]
+        for i, sl in enumerate(p.get("card_slides") or [], start=2):
+            L.append(f"카드 {i}장: [{sl.get('label', '')}] {sl['main'].replace(chr(10), ' / ')}  |  {sl.get('sub', '')}")
+        L += ["",
               "인스타 캡션:", "", p.get("ig_caption", ""), ""]
         if p.get("note"):
             L += [f"확인할 것: {p['note']}", ""]
@@ -166,7 +196,8 @@ def from_model(week_obj: Week, start: date) -> dict:
             sys.exit(f"post {i + 1}: pillar {p.pillar!r}, expected {pillar!r} (rotation is fixed by config)")
         posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond, "pillar": pillar or p.pillar,
                       "first_line_pattern": p.first_line_pattern, "threads_text": p.threads_text.strip(),
-                      "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub}, "ig_caption": p.ig_caption.strip(),
+                      "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub},
+                      "card_slides": [s.model_dump() for s in p.card_slides], "ig_caption": p.ig_caption.strip(),
                       "photo_dish": p.photo_dish, "photo_scene": p.photo_scene, "note": p.note})
     return {"week": start.isoformat(), "hypothesis": cfg()["hypothesis"]["id"], "posts": posts}
 

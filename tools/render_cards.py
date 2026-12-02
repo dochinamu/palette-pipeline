@@ -1,7 +1,7 @@
 """팔레트키친 인스타 캐러셀 카드 렌더러.
 
 사용법:
-    python tools/render_cards.py <cards.json> <출력 폴더>
+    python tools/render_cards.py <cards.json> <출력 폴더> [--only <글 id>]   # --only: 그 글의 카드만
 
 cards.json 형식:
     {"cards": [
@@ -80,7 +80,8 @@ def card_html(card, idx, total, style, base=None):
         f"--line:{c['line']};--point:{c['point']};--point-light:{c['point_light']};"
         f"--font-body:'{f['body']}';--font-logo:'{f['logo']}';"
     )
-    pager = f'<span class="pager">{idx}/{total}</span>'
+    # v2 carousels: several posts share one cards.json, so each card can carry its own page number
+    pager = f'<span class="pager">{card.get("page", idx)}/{card.get("pages", total)}</span>'
     logo = f'<span class="logo">{html.escape(style["brand_name"])}</span>'
     kind = card["type"]
 
@@ -145,11 +146,16 @@ def main():
         print(__doc__)
         sys.exit(1)
     cards_path, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     out_dir.mkdir(parents=True, exist_ok=True)
 
     style = json.loads(STYLE_PATH.read_text(encoding="utf-8"))
     rules = json.loads(LINT_PATH.read_text(encoding="utf-8"))
     cards = json.loads(cards_path.read_text(encoding="utf-8"))["cards"]
+    if only:  # one post of a week: its cover and carousel cards (ids start with the post id)
+        cards = [c for c in cards if str(c.get("id", "")).startswith(only)]
+        if not cards:
+            sys.exit(f"no cards with id starting {only}")
 
     started = time.time()
     issues = lint(cards, rules)

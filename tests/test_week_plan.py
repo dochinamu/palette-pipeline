@@ -8,6 +8,7 @@ from pipeline.week_plan import Post, Week
 
 def post(cond, text="같은 재료로 사흘째\n둘째\n셋째\n그래서 만들었어\n너는?"):
     return Post(condition=cond, pillar="one_ingredient", first_line_pattern="x", threads_text=text, card_kicker="k", card_main="a\n*b*", card_sub="c",
+                card_slides=[{"label": "l", "main": "m\n*n*", "sub": "s"}, {"label": "l2", "main": "m2", "sub": "s2"}],
                 ig_caption="d", photo_dish="rice", photo_scene="table", note="")
 
 
@@ -61,3 +62,13 @@ def test_pillar_rotation_balances_conditions():
     for p in pillars:                                    # every pillar shows up in both conditions
         assert seen[("problem", p)] >= 3 and seen[("feature", p)] >= 3
     assert week_plan.pillar_schedule(date(2026, 12, 2))[0][1] is None   # before the rotation: no pillar
+
+
+def test_carousel_cards_per_post(tmp_path):
+    w = Week(posts=[post(c) for c in ORDER])
+    out = week_plan.finish(tmp_path, week_plan.from_model(w, date(2026, 12, 2)))
+    p = out["posts"][0]
+    assert p["carousel"] == ["1202-problem.png", "1202-problem_2.png", "1202-problem_3.png", "1202-problem_4.png"]
+    import json
+    cards = json.loads((tmp_path / "cards.json").read_text())["cards"]
+    assert len(cards) == 28 and cards[3]["type"] == "end" and cards[3]["pages"] == 4

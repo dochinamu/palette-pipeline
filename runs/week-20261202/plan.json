@@ -25,7 +25,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "콩나물 한 봉지면",
+          "main": "첫날은 *콩나물국*,\n둘째 날은 무침",
+          "sub": "셋째 날부터는 손이 잘 안 가요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "같은 재료, 다른 끼니가 필요한 순간",
+          "main": "남은 콩나물로\n*뭘* 해 먹을지"
+        }
+      ]
     },
     {
       "date": "2026-12-03",
@@ -49,7 +61,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "이렇게 써요",
+          "main": "먹고 싶은 메뉴\n*하나*를 고르면",
+          "sub": "레시피 영상에서 재료를 읽어 와요"
+        },
+        {
+          "label": "그다음엔",
+          "main": "같은 재료로\n*다음 끼니*를 찾아요",
+          "sub": "메뉴마다 실제 레시피 영상과 함께"
+        }
+      ]
     },
     {
       "date": "2026-12-04",
@@ -73,7 +97,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "두부 한 모면",
+          "main": "찌개, 부침,\n그리고 *다시 찌개*",
+          "sub": "재료는 남았는데 먹고 싶은 게 없어요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "같은 재료, 다른 끼니가 필요한 순간",
+          "main": "남은 두부로\n*뭘* 해 먹을지"
+        }
+      ]
     },
     {
       "date": "2026-12-05",
@@ -97,7 +133,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "레시피는 보통",
+          "main": "한 끼 보고\n*끝*나요",
+          "sub": "남은 재료는 다시 고민거리로"
+        },
+        {
+          "label": "팔레트키친은",
+          "main": "그 재료로\n*이어 먹을* 메뉴까지",
+          "sub": "한 끼를 고르면 다음 끼니를 영상과 함께 찾아 드려요"
+        }
+      ]
     },
     {
       "date": "2026-12-06",
@@ -121,7 +169,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "계란 한 판을 사면",
+          "main": "계란말이, 계란밥,\n*다시* 계란말이",
+          "sub": "메뉴가 아니라 재료가 끼니를 정해요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "같은 재료, 다른 끼니가 필요한 순간",
+          "main": "남은 계란으로\n*뭘* 해 먹을지"
+        }
+      ]
     },
     {
       "date": "2026-12-07",
@@ -145,7 +205,19 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "먹고 싶은 거 하나",
+          "main": "메뉴 하나만\n*고르면*",
+          "sub": "그 재료가 다시 쓰이는 메뉴를 골라 드려요"
+        },
+        {
+          "label": "고른 메뉴는",
+          "main": "*코스*처럼\n쌓여요",
+          "sub": "다음 끼니 고민을 덜어 드려요"
+        }
+      ]
     },
     {
       "date": "2026-12-08",
@@ -169,8 +241,21 @@
         "card": [],
         "ig_caption": []
       },
-      "pillar": "one_ingredient"
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "애호박 반 개가 남으면",
+          "main": "볶음, 전,\n그리고 *다시 볶음*",
+          "sub": "맛없는 게 아니라 그냥 지겨운 거예요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "같은 재료, 다른 끼니가 필요한 순간",
+          "main": "남은 애호박으로\n*뭘* 해 먹을지"
+        }
+      ]
     }
   ],
-  "card_voice": "인스타 카드와 캡션 말투는 config/card_voice.md (사용자 레퍼런스 12-02). 스레드 글은 반말 그대로"
+  "card_voice": "인스타 카드와 캡션 말투는 config/card_voice.md (사용자 레퍼런스 12-02). 스레드 글은 반말 그대로",
+  "carousel_note": "12-02 18:40 사용자 결정으로 캐러셀(표지 사진 + 글자 카드 2장 + 마지막 장). 글자 카드는 Claude가 대화에서 씀, 사람 검토 전"
 }

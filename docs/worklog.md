@@ -304,3 +304,7 @@
 - 사람 결정: 최종본에서는 릴스 이야기를 꺼내지 않음. 파이프라인 폴더의 릴스 관련 생성물은 지우고 코드는 남김.
 - 한 일: git에서 지움 runs/20261129-course-01, runs/20261129-course-02(대본, 클론 지시서, 샷 프롬프트, Hypit 편집 파일, 렌더 기록), docs/outliers-1129.md, docs/report_numbers.md, samples/cabbage_cards.json, samples/out/render_cards.json. git 기록에는 남아 있어 필요하면 되살릴 수 있음. README의 v1 설명을 "이전 코드" 한 문단으로 줄임. pipeline/ 코드, prompts, .claude/commands, config는 그대로.
 - 맥에만 있는 파일(커밋 안 된 영상, 이미지, 원본 다운로드, node_modules)은 사람이 지움.
+
+## 2026-12-02 18:45 · Claude (claude.ai) · 인스타 카드뉴스를 캐러셀로
+- 사람 결정(18:40): 카드 한 장이 아니라 캐러셀.
+- 한 일: 글마다 표지 사진 카드 + 글자 카드 2장(card_slides) + 고정 마지막 장(config week_plan.carousel.end_slide). week_plan이 cards.json에 글별 쪽수를 넣고 posts[].carousel에 파일 목록. render_cards.py --only <글 id>(그 글 카드만), 쪽수는 카드마다. publish.py --carousel-post <글 id>(카드를 한 장씩 Supabase Storage에 올려 캐러셀 게시, 캡션은 ig_caption). prompts/week_plan_v6.md(글자 카드 지침: 문제 글의 마지막 글자 카드는 앱 언급 없이 질문). 첫 주 7개 글의 글자 카드를 Claude가 대화에서 씀(사람 검토 전). /card-photos와 README를 캐러셀 기준으로. 테스트 26개. 사진은 표지 한 장만 필요해서 크레딧은 그대로.

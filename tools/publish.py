@@ -3,6 +3,9 @@
     python -m tools.publish runs/<run> --check                       # token, account, publishing limit; posts nothing
     python -m tools.publish runs/<run> --reel [render/x.mp4]         # default from config/instagram.yaml
     python -m tools.publish runs/<run> --carousel [cards] --image-base-url https://.../   # PNGs must be public
+    python -m tools.publish runs/week-20261202 --carousel-post 1202-problem
+                                          # v2: the post's card carousel (cover + text cards + last card, listed in
+                                          # plan.json posts[].carousel); each image hosted on Supabase Storage
     python -m tools.publish runs/week-20261202 --image cards/1202-problem.png --post-id 1202-problem
                                           # v2: one photo card; uploaded to Supabase Storage (tools/image_host.py)
                                           # for a public URL, caption from plan.json ig_caption
@@ -165,6 +168,8 @@ def main():
     g.add_argument("--check", action="store_true", help="account info and content_publishing_limit only")
     g.add_argument("--reel", nargs="?", const="", help="mp4 path relative to the run (default from config)")
     g.add_argument("--carousel", nargs="?", const="", help="folder with card_*.png (default from config)")
+    g.add_argument("--carousel-post", metavar="POST_ID",
+                   help="v2: post plan.json posts[id].carousel from cards/ as one carousel (images hosted on Supabase)")
     g.add_argument("--image", metavar="PNG", help="one photo card (path relative to the run); hosted on Supabase Storage")
     g.add_argument("--record", metavar="PERMALINK",
                    help="register a post made in the Instagram app (e.g. reel with music) so review.py tracks it")
@@ -196,6 +201,8 @@ def main():
         record_manual(ig, run, args)
         return
 
+    if args.carousel_post and not args.post_id:
+        args.post_id = args.carousel_post
     caption, cap_src = caption_for(run, cfg, args.caption_file, args.post_id)
     warns = caption_warnings(caption, cfg)
 
@@ -219,6 +226,23 @@ def main():
         files, preview, digest = [img], img, sha(img)
         file_lines = [f"  {img.relative_to(run)}  {img.stat().st_size / 1e6:.2f} MB",
                       f"  -> Supabase Storage 공개 버킷에 올린 뒤 그 주소로 게시 (tools/image_host.py)"]
+    elif args.carousel_post:
+        kind = "carousel"
+        plan = json.loads((run / "plan.json").read_text(encoding="utf-8"))
+        post = next((p for p in plan["posts"] if p["id"] == args.carousel_post), None)
+        if not post or not post.get("carousel"):
+            sys.exit(f"plan.json has no carousel for {args.carousel_post}; run pipeline.week_plan --render first")
+        files = [run / "cards" / name for name in post["carousel"]]
+        missing = [str(f.relative_to(run)) for f in files if not f.exists()]
+        if missing:
+            sys.exit("cards not rendered yet: " + ", ".join(missing))
+        lo, hi = cfg["carousel_items"]
+        if not lo <= len(files) <= hi:
+            sys.exit(f"{len(files)} cards for {args.carousel_post}; need {lo}-{hi}")
+        preview = files[0]
+        digest = hashlib.sha256("".join(sha(f) for f in files).encode()).hexdigest()[:16]
+        file_lines = [f"  {f.relative_to(run)}" for f in files] + \
+                     ["  -> 한 장씩 Supabase Storage 공개 버킷에 올린 뒤 그 주소로 게시 (tools/image_host.py)"]
     else:
         kind = "carousel"
         d = run / (args.carousel or cfg["default_cards_dir"])
@@ -285,10 +309,16 @@ def main():
             record(run, {**entry, "status": "upload_failed", "container_id": cid, "error": str(e), "at": now()})
             raise
     else:
-        base = args.image_base_url.rstrip("/")
+        if args.carousel_post:
+            from tools.image_host import upload
+            urls = [upload(f, f"{run.name}/{f.name}") for f in files]
+            entry["image_urls"] = urls
+        else:
+            base = args.image_base_url.rstrip("/")
+            urls = [f"{base}/{f.name}" for f in files]
         children = []
-        for f in files:  # AI label goes on the carousel container only; on children it is an error
-            ch = ig.post(f"carousel item {f.name}", f"{ig.user_id}/media", image_url=f"{base}/{f.name}",
+        for f, url in zip(files, urls):  # AI label goes on the carousel container only; on children it is an error
+            ch = ig.post(f"carousel item {f.name}", f"{ig.user_id}/media", image_url=url,
                          is_carousel_item="true")
             children.append(ch["id"])
         for ch in children:

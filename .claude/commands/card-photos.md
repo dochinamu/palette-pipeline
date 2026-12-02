@@ -16,8 +16,9 @@ Make card photos and cards for the week folder in `$ARGUMENTS` (first word). If 
 4. Look at every image yourself and apply the checks from prompts/card_photo_v1.md (odd chopsticks or bowls, restaurant
    plating, text or logos, bottom third busy). For each image say pass or fail and why. Regenerate a failed one only after
    the owner says so (it costs credits again).
-5. Render the cards: `.venv/bin/python tools/render_cards.py <week>/cards.json <week>/cards`
+5. Render the cards: `.venv/bin/python tools/render_cards.py <week>/cards.json <week>/cards --only <post id>` for each post
+   whose photo exists (each post is a carousel: cover, text cards, last card; files listed in plan.json posts[].carousel)
    The renderer stops if a card breaks the owner's text rules. Show the contact sheet or the cards.
 6. Append one line per generated image to `<week>/run.json` "stages" (post id, model, credits, pass/fail) and a short entry
-   to docs/worklog.md. Do not post anything. Posting is `python -m tools.publish <week> --image cards/<file> --post-id <id>`
+   to docs/worklog.md. Do not post anything. Posting is `python -m tools.publish <week> --carousel-post <id>`
    and `python -m tools.threads_post <week> --post <id>`, run by the owner.
