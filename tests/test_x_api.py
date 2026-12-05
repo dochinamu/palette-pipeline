@@ -72,3 +72,20 @@ def test_compose_and_check_blocks_long_and_banned():
     text, body, _ = compose(post, cfg)
     issues, _ = check(post, text, body, cfg)
     assert body == "오늘 저녁!" and any(i["what"] == "!" and i["level"] == "block" for i in issues)
+
+
+def test_prefix_picks_the_account(monkeypatch):
+    monkeypatch.setenv("X_DOCHI_OAUTH2_ACCESS_TOKEN", "DA")
+    monkeypatch.setenv("X_DOCHI_OAUTH2_REFRESH_TOKEN", "DR")
+    x = X(session=FakeSession([]), prefix="X_DOCHI_")
+    assert (x._access, x._refresh, x.k_refresh) == ("DA", "DR", "X_DOCHI_OAUTH2_REFRESH_TOKEN")
+
+
+def test_pkce_and_authorize_url():
+    import hashlib, base64
+    from urllib.parse import parse_qs, urlparse
+    from tools.x_auth import authorize_url, pkce_pair
+    v, c = pkce_pair()
+    assert c == base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode()
+    q = parse_qs(urlparse(authorize_url("CID", "http://127.0.0.1:8000/callback", ["tweet.read", "media.write"], "S", c)).query)
+    assert q["scope"] == ["tweet.read media.write"] and q["code_challenge_method"] == ["S256"] and q["state"] == ["S"]

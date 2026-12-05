@@ -11,6 +11,11 @@
 host: https://api.x.com
 token_url: https://api.x.com/2/oauth2/token
 
+# tools/x_auth.py (browser login, PKCE). The callback must match the app's settings in the developer console.
+auth:
+  redirect_uri: http://127.0.0.1:8000/callback
+  scopes: [tweet.read, tweet.write, users.read, offline.access, media.write]
+
 publish:
   # X counts most CJK characters as 2 and any URL as 23 (weighted length). Korean posts fit about 125 characters
   # with a link. A post over the limit is blocked; write a shorter `x_text` for that post in plan.json.

@@ -514,3 +514,10 @@
   정찰, 팀 회의(meeting.md 374줄, 7일치 모두 고름), 결과 커밋 7dba390. 사람 "올려" 뒤 x-daily 수동 실행으로 1205-x 게시 https://x.com/palettekitchen_/status/2129228111715729465 .
   이때 Actions가 X 토큰을 갱신하고 GH_PAT으로 Secrets에 저장함(오류 없음). 맥 .env의 X 토큰은 이제 안 맞음, X 명령은 Actions로만.
   남은 것: 텔레그램 키(알림이 지금은 로그에만), 맥 레포 git pull.
+
+## 2026-12-06 00:10 · Claude (대화) · Dochi & Co. X 계정 준비
+- 사람: Dochi & Co.(dochi-and-co.vercel.app) 앱들도 같은 파이프라인으로 다른 X 계정에, 화면 녹화(기획상 중요한 부분, 끌리는 부분)와 함께. 한국어/영어 번갈아, 매일 1개.
+- 한 일: docs/tasks/dochi_x.md(제품 설정 분리, 디렉터 에이전트의 촬영 순서, Playwright 세로 녹화, 영상 점검 에이전트, X 동영상 업로드).
+  tools/x_auth.py(브라우저 로그인 PKCE로 계정 토큰 받기, media.write 포함; 콘솔 토큰 버튼엔 media.write가 없고 개발자 본인 계정만 됨),
+  tools/x_api.X(prefix=) 계정 선택(X_ / X_DOCHI_). 테스트 45개 통과.
+- 남은 것: 사람이 Dochi X 계정 만들고 x_auth 실행 → 녹화, 연출, 업로드, 제품 설정 구현.

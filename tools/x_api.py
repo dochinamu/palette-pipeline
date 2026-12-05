@@ -53,11 +53,15 @@ def weighted_length(text: str, url_weight: int = 23) -> int:
 
 
 class X:
-    def __init__(self, session=None):
+    def __init__(self, session=None, prefix: str = "X_"):
+        """prefix picks the account: "X_" = @palettekitchen_, "X_DOCHI_" = the Dochi & Co. account (docs/tasks/dochi_x.md).
+        The developer app (X_CLIENT_ID, X_CLIENT_SECRET) is shared."""
         self.cfg = load_settings("x")
-        env = require("X_OAUTH2_ACCESS_TOKEN", "X_OAUTH2_REFRESH_TOKEN", "X_CLIENT_ID", "X_CLIENT_SECRET")
-        self._access = env["X_OAUTH2_ACCESS_TOKEN"].strip()
-        self._refresh = env["X_OAUTH2_REFRESH_TOKEN"].strip()
+        self.prefix = prefix
+        self.k_access, self.k_refresh = f"{prefix}OAUTH2_ACCESS_TOKEN", f"{prefix}OAUTH2_REFRESH_TOKEN"
+        env = require(self.k_access, self.k_refresh, "X_CLIENT_ID", "X_CLIENT_SECRET")
+        self._access = env[self.k_access].strip()
+        self._refresh = env[self.k_refresh].strip()
         self._client_id = env["X_CLIENT_ID"].strip()
         self._client_secret = env["X_CLIENT_SECRET"].strip()
         self.http = session or requests
@@ -107,10 +111,10 @@ class X:
                          "(if the refresh token was already used or revoked, make a new token in the console)")
         self._access = body["access_token"]
         self._refresh = body.get("refresh_token", self._refresh)
-        set_env("X_OAUTH2_ACCESS_TOKEN", self._access)
-        set_env("X_OAUTH2_REFRESH_TOKEN", self._refresh)
-        os.environ["X_OAUTH2_ACCESS_TOKEN"], os.environ["X_OAUTH2_REFRESH_TOKEN"] = self._access, self._refresh
-        persist_github_secrets({"X_OAUTH2_ACCESS_TOKEN": self._access, "X_OAUTH2_REFRESH_TOKEN": self._refresh})
+        set_env(self.k_access, self._access)
+        set_env(self.k_refresh, self._refresh)
+        os.environ[self.k_access], os.environ[self.k_refresh] = self._access, self._refresh
+        persist_github_secrets({self.k_access: self._access, self.k_refresh: self._refresh})
         print("  X 토큰을 갱신해서 .env에 저장했어요 (값은 표시 안 함)")
 
     # -- helpers ---------------------------------------------------------------------------------
