@@ -111,5 +111,22 @@
         "2026-12-11": "a13"
       }
     }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-05T23:55:15+09:00",
+      "channel": "x",
+      "post_id": "1205-x",
+      "condition": "괄호 제목 머리말",
+      "via": "api",
+      "text": "[저장만 해둔 레시피]\n\n먹고 싶어서 저장한 영상, 몇 개나 해 드셨나요\n팔레트키친에 다 넣어두고\n오늘 제일 당기는 한 끼부터 골라보세요\n\n매일 해 먹는 밥에도 고르는 재미를\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1205",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1205",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "괄호 제목 머리말",
+      "status": "published",
+      "tweet_id": "2129228111715729465",
+      "url": "https://x.com/palettekitchen_/status/2129228111715729465"
+    }
   ]
 }
