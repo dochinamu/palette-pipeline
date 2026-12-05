@@ -528,3 +528,4 @@
   테스트 53개 통과. 클라우드에서는 vercel.app에 못 붙어서 실제 앱 녹화는 Actions에서 처음 확인.
 - 00:48(12-06) 사람: 첫 주는 팀 전원 Opus 5.5 그대로(패널 포함). 회의록 보고 패널을 Sonnet으로 내릴지 정함. 비용 정리: 오늘 Anthropic 약 3.3달러(팔레트키친 회의 2.0, Dochi 회의 중단분 1.0, 맥 x_week 0.3), v1 produce 하루 약 6센트(오늘 끔). Anthropic 크레딧 소진으로 Dochi 회의 패널 2차에서 멈춤.
 - 00:50(12-06) 사람: Anthropic 5달러 충전. Dochi X는 이번 주(12-06~12-12)만 시험 → dochi-weekly 예약 끔(수동만), dochi-daily는 plan이 있는 날만 올리므로 12-12 뒤엔 저절로 건너뜀.
+- 01:00(12-06) 사람: Max 구독 사용량으로 돌리기. pipeline/llm.py: CLAUDE_CODE_OAUTH_TOKEN(claude setup-token)이 있으면 claude -p(--json-schema, 빈 임시 폴더, Read만, 우리 시스템 프롬프트, API 키는 넘기지 않음)로 부르고, 실패하면 API 키로. x_team, x_week, x_director, 영상 점검이 이걸 씀. 워크플로 3개에 Claude Code 설치와 토큰. run.json usage에 via(구독/API) 남김. 테스트 55개.

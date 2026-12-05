@@ -359,8 +359,8 @@ def main():
     week = prod.week_dir(product, start)
     if (week / "plan.json").exists():
         sys.exit(f"{week.name}/plan.json 이 이미 있어요. 다시 만들려면 plan.json과 team_state.json 이름을 바꾼 뒤 실행하세요.")
-    from pipeline.reels_common import call_claude
-    plan = run(week, start, a.days, call_claude, max_stages=1 if a.step else None, product=product)
+    from pipeline.llm import call   # Claude subscription (CLAUDE_CODE_OAUTH_TOKEN) first, else the API key
+    plan = run(week, start, a.days, call, max_stages=1 if a.step else None, product=product)
     if plan is None:
         st = read_json(week / "team_state.json")
         left = [s for s in STAGES if s not in st["done"]]

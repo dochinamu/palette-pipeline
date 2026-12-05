@@ -315,8 +315,8 @@ def main():
         return
     if (week / "plan.json").exists():
         sys.exit(f"{week.name}/plan.json 이 이미 있어요. 다시 만들려면 그 파일을 옮긴 뒤 실행하세요.")
-    from pipeline.reels_common import call_claude
-    run(week, start, a.days, call_claude)
+    from pipeline.llm import call
+    run(week, start, a.days, call)
     print((week / "plan.md").read_text(encoding="utf-8"))
 
 

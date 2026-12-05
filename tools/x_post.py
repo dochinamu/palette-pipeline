@@ -71,7 +71,7 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
     from tools import screen_record as sr
     record, frames = record or sr.record, frames or sr.frames
     if check_call is None:
-        from tools.claude_vision import call_with_images as check_call
+        from pipeline.llm import call_with_images as check_call
     d = product["director"]
     team = load_settings("x")["team"]
     lcfg = {"model": team["model"], "effort": team["effort"], "max_tokens": 4000}

@@ -130,7 +130,7 @@ def main():
     week = prod.week_dir(product, date.fromisoformat(a.start))
     if not (week / "plan.json").exists():
         sys.exit(f"{week}/plan.json 이 없어요. 먼저 pipeline.x_team --product {a.product}")
-    from tools.claude_vision import call_with_images
+    from pipeline.llm import call_with_images
     plan = run(week, product, call_with_images)
     for p in plan["posts"]:
         s = p.get("shots") or {}

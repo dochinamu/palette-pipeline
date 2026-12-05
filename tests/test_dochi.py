@@ -156,3 +156,36 @@ def test_x_team_finish_adds_app_language_and_link(tmp_path, monkeypatch):
     post = plan["posts"][0]
     assert post["app"] == meta[0]["slug"] and post["lang"] == meta[0]["lang"] and post["link"].endswith("utm_content=d1207")
     assert "### Dochi X 패턴 주간 2026-12-07" in (tmp_path / "docs" / "hypotheses.md").read_text(encoding="utf-8")
+
+
+def test_llm_cli_call_parses_structured_output(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from pipeline import llm
+    from tools.x_post import VideoCheck
+    img = tmp_path / "f.jpg"
+    img.write_bytes(b"jpg")
+    seen = {}
+
+    def runner(cmd, input, capture_output, text, cwd, timeout, env):
+        seen.update(cmd=cmd, prompt=input, files=sorted(p.name for p in Path(cwd).iterdir()), env=env)
+        return SimpleNamespace(returncode=0, stderr="", stdout=json.dumps({
+            "is_error": False, "subtype": "success", "structured_output": {"verdict": "pass", "reasons": "ok"},
+            "usage": {"input_tokens": 10, "cache_read_input_tokens": 5, "output_tokens": 7}, "total_cost_usd": 0.01}))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-should-not-leak")
+    parsed, usage = llm.cli_call({"model": "claude-opus-5-5", "effort": "medium"}, "check", VideoCheck, [img], runner=runner)
+    assert parsed.verdict == "pass" and usage == {"input_tokens": 15, "output_tokens": 7,
+                                                  "via": "claude_code_subscription", "est_cost_usd": 0.01}
+    c = seen["cmd"]
+    assert c[c.index("--model") + 1] == "opus" and "--json-schema" in c and c[c.index("--tools") + 1] == "Read"
+    assert seen["files"] == ["image_1.jpg"] and "image_1.jpg" in seen["prompt"]
+    assert "ANTHROPIC_API_KEY" not in seen["env"]
+
+
+def test_llm_falls_back_to_api_when_cli_fails(monkeypatch):
+    from pipeline import llm
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "t")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setattr(llm.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setattr(llm, "cli_call", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("limit")))
+    monkeypatch.setattr(llm, "_api", lambda cfg, prompt, schema, images: ("API", {"via": "api_key"}))
+    assert llm.call({"model": "m"}, "p", object) == ("API", {"via": "api_key"})
