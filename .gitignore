@@ -29,3 +29,5 @@ samples/out/*.png
 runs/**/collect.json
 runs/**/collect.md
 runs/**/trends.json
+runs/**/x_refs.json
+runs/**/*.log

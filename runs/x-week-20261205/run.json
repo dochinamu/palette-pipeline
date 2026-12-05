@@ -1,0 +1,47 @@
+{
+  "run": "x-week-20261205",
+  "stages": [
+    {
+      "at": "2026-12-05T21:49:50+09:00",
+      "stage": "x_week",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 5442,
+          "output_tokens": 2558
+        },
+        "write": {
+          "input_tokens": 3263,
+          "output_tokens": 6574
+        },
+        "review": {
+          "input_tokens": 8918,
+          "output_tokens": 2593
+        }
+      },
+      "verdicts": {
+        "c1": "pass",
+        "c2": "pass",
+        "c3": "pass",
+        "c4": "pass",
+        "c5": "pass",
+        "c6": "pass",
+        "c7": "pass",
+        "c8": "pass",
+        "c9": "pass",
+        "c10": "pass",
+        "c11": "fix",
+        "c12": "pass",
+        "c13": "fix",
+        "c14": "pass",
+        "c15": "pass",
+        "c16": "fix",
+        "c17": "pass",
+        "c18": "pass",
+        "c19": "fix",
+        "c20": "fix",
+        "c21": "pass"
+      }
+    }
+  ]
+}

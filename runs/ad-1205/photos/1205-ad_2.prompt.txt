@@ -1,0 +1,13 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: a38fa3e3-9e2a-4eca-8cdc-a81a880eec87
+credits: 1 (quote)
+generated: 2026-12-05
+
+A candid phone photo of simple Korean home food for one person: dubu-kimchi: thick slices of warm firm tofu fanned out on one side of a plate, stir-fried kimchi with a little pork on the other side, sprinkled with sesame seeds and a little chopped green onion, a bowl of rice beside it.
+Setting: a close-up on a wooden table at home, shot from slightly above at about 45 degrees, the dish and the rice bowl filling most of the frame with only the table surface around them, no window, no wall and no room in the frame, at home in a studio apartment in Seoul, warm indoor light.
+Frame it close: shot from slightly above at about 45 degrees, the food and the rice bowl fill most of the frame with only the table surface around them. No window, no wall and no room in the frame.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.

@@ -60,6 +60,21 @@
 - 인스타 카드에는 링크를 걸 수 없어서, 인스타 유입은 프로필 링크(`utm_content=link_in_bio`)로 채널 단위로만 봅니다.
 - 리뷰는 글마다 48시간 시점 값을 한 번만 저장하고 다시 덮어쓰지 않습니다. 판정은 그 값으로만 합니다.
 
+## X 마케팅 팀 (2026-12-05~, @palettekitchen_)
+
+X 참고 글 정찰 → 마케팅 팀 회의(카피라이터 2, 패널 4: 브랜드 담당, 독자, 그로스, 표절 감시 → 작가 답변과 수정 → 패널 2차 → 편집장) → 매일 20시 자동 게시 → 알림.
+명세 docs/tasks/x_pipeline.md, 설정 config/x.yaml, 패턴 config/x_voice.md("사람" 부분에 원하는 걸 적으면 작가에게 감), 사람이 고른 참고 글 docs/references/x/manual.md.
+
+| 언제 | 어디서 | 명령 |
+|---|---|---|
+| 일요일 18:17 | GitHub Actions `x-weekly` (main에 있고 이 브랜치에서 돎) | `python -m pipeline.x_scout --week <시작일>` → `python -m pipeline.x_team --start <시작일> --days 7` |
+| 매일 20:03 | GitHub Actions `x-daily` | `python -m tools.x_post runs/x-week-<날짜> --today --auto` |
+| 손으로 | 로컬 | `--step`으로 한 단계씩, `tools.x_post ... --delete <id>`로 지우기 |
+
+결과: runs/x-week-<날짜>/plan.md(고른 글과 편집장 이유), meeting.md(회의록). x_refs.json(남의 글 원문)은 커밋 안 함.
+Secrets: ANTHROPIC_API_KEY, X_OAUTH2_ACCESS_TOKEN, X_OAUTH2_REFRESH_TOKEN, X_CLIENT_ID, X_CLIENT_SECRET, GH_PAT(이 레포 Secrets 쓰기, X가 갱신 토큰을 바꿀 때마다 새 값을 저장),
+TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID(없으면 알림은 로그에만). Actions가 X 토큰을 갱신하면 로컬 .env의 X 토큰은 더 이상 안 맞는다.
+
 ## 설정과 규칙
 
 | 파일 | 내용 |
@@ -68,12 +83,13 @@
 | `config/experiment.yaml` | 가설과 판정 규칙, 게시 시간, UTM, 주간 글 순서, 앱 설명 |
 | `config/exclusions.json` | 셀 때 빼는 기록 (본인 익명 id, 봇 리퍼러). 기록은 지우지 않습니다 |
 | `config/threads.yaml` | 스레드 API, 링크 위치(미리보기 카드로 고정), 수집 지표 |
+| `config/x.yaml` | X(@palettekitchen_) 게시 설정. 한국어는 글자당 2, 링크는 23으로 세서 280 넘으면 막음(긴 글은 plan.json에 `x_text`). 게시 `python -m tools.x_post <주> --post <id>`, 연결 확인 `python -m tools.x_api --check`, 삭제 `--delete <id>` |
 | `config/instagram.yaml` | 인스타 게시 기본값, AI 표시, 카드 이미지 버킷 |
 | `config/brand_rules.md` | 브랜드 규칙. 글에는 "가치", "하지 않는 것", "표시" 부분만 들어감 |
 | `config/card_lint.json`, `config/reels.yaml` | 기계적으로 막는 문자와 표현 (block은 게시 안 함, warn은 사람이 봄) |
 | `config/card_voice.md` | 인스타 카드와 캡션 말투. 사용자가 고른 레퍼런스(`docs/references/card_voice/`)와 패턴, 하지 말 것, 우리 예시. 주간 글 프롬프트에 통째로 들어감. 말투를 바꾸려면 이 파일을 고침 |
 | `config/experiment.yaml` week_plan.avoid_words | 당분간 쓰지 않을 말 (지금: 양배추). 프롬프트에 들어가고, 모든 글에서 warn으로 걸림 |
-| `prompts/week_plan_v5.md`, `prompts/trend_extract_v1.md`, `prompts/card_photo_v1.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 (week_plan v1~v4는 기록) |
+| `prompts/week_plan_v5.md`, `prompts/trend_extract_v1.md`, `prompts/card_photo_v2.md` | 파이프라인 안의 프롬프트 (영어). 고칠 때는 새 버전 파일로 (week_plan v1~v4, card_photo_v1은 기록) |
 | `.claude/skills/palette-card-copy/` | Claude Code에서 카드 문구를 쓰거나 고칠 때 쓰는 스킬. 사용자가 말투를 고치면 card_voice.md 예시에 쌓음 |
 | `.claude/commands/card-photos.md` | 카드 사진 생성 지시문. 크레딧 승인과 사진 검수 지점이 적혀 있음 |
 | `pipeline/trends.py` | Collector의 트렌드 부분. 최근 7일 유튜브 쇼츠 제목에서 메뉴와 재료 이름만 뽑아(Claude, `prompts/trend_extract_v1.md`) 서로 다른 채널 3곳 이상에서 보인 것만 트렌드로 침. 제목, 첫 문장, 순서는 가져오지 않음 |

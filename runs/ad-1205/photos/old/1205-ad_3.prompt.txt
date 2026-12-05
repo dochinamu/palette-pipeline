@@ -1,0 +1,18 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: cc2b0a9b-9464-48b4-807f-829bd0297c17
+credits: 1 (quote)
+generated: 2026-12-05
+
+A candid phone photo of simple Korean home food for one person: shio kombu cheese tofu: half a block of soft silken tofu, cut into thick slices but kept together in one row, covered with melted mozzarella that pools around the base with a few lightly browned edges, thin dark-brown strands of shio kombu (salted kelp) scattered over the top, a little clear liquid on the dish, served in a simple heat-proof home dish, a bowl of rice beside it.
+Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.
+
+sources (web reference, text features only; no web photo used):
+- https://delishkitchen.tv/recipes/395307701485175914
+- https://cookpad.com/jp/recipes/17568483
+- https://cookpad.com/recipe/3225710
+- https://www.10000recipe.com/recipe/6891643

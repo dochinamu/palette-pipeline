@@ -72,3 +72,31 @@ def test_carousel_cards_per_post(tmp_path):
     import json
     cards = json.loads((tmp_path / "cards.json").read_text())["cards"]
     assert len(cards) == 28 and cards[3]["type"] == "end" and cards[3]["pages"] == 4
+    saved = json.loads((tmp_path / "plan.json").read_text())
+    assert saved["posts"][0]["carousel"] == p["carousel"]       # plan.json keeps the carousel list
+
+
+def test_v8_fields(tmp_path):
+    p = post("problem")
+    p.card_photo_prompt = "raw sprouts, full frame"
+    p.card_slides = [week_plan.Slide(label="둘째 끼니", main="콩나물국", sub="s", photo_dish="soup")]
+    w = Week(posts=[p] + [post(c) for c in ORDER[1:]])
+    out = week_plan.finish(tmp_path, week_plan.from_model(w, date(2026, 12, 2)))
+    first = out["posts"][0]
+    assert first["card"]["photo"] == "photos/1202-problem_cover.png"
+    assert first["card_slides"][0]["photo"] == "photos/1202-problem_2.png"
+    text = (tmp_path / "photo_prompts.md").read_text()
+    assert "raw sprouts, full frame" in text and "## photos/1202-problem_2.png" in text
+    assert "photo_dish" not in out["posts"][1]["card_slides"][0]      # text slides stay text slides
+
+
+def test_meal_cards(tmp_path):
+    w = Week(posts=[post(c) for c in ORDER])
+    plan = week_plan.from_model(w, date(2026, 12, 2))
+    plan["posts"][0]["card_slides"] = [{"label": "둘째 끼니", "main": "콩나물국", "sub": "s",
+                                        "photo": "photos/1202-problem_2.png", "photo_dish": "soup"}]
+    week_plan.finish(tmp_path, plan)
+    import json
+    cards = json.loads((tmp_path / "cards.json").read_text())["cards"]
+    assert cards[1]["type"] == "meal" and cards[1]["photo"] == "photos/1202-problem_2.png" and cards[1]["pages"] == 3
+    assert "## photos/1202-problem_2.png" in (tmp_path / "photo_prompts.md").read_text()

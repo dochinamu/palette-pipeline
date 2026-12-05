@@ -25,6 +25,8 @@ def compose(post: dict, link_position: str) -> tuple[str, str | None]:
     text = post["threads_text"].strip()
     if link_position == "text":
         return f"{text}\n\n{post['link']}", None
+    if link_position == "reply":   # link goes in a reply under the post (see config/threads.yaml)
+        return text, None
     return text, post["link"]
 
 
@@ -76,7 +78,10 @@ def main():
     text, attachment = compose(post, pub["link_position"])
     issues = text_issues(post["threads_text"])
     lines = [f"=== Threads 게시 확인: {post['id']} ({post['condition']}) ===", "-" * 40, text, "-" * 40,
-             f"링크: {post['link']} ({'미리보기 카드' if attachment else '본문 끝'})",
+             f"링크: {post['link']} ({'미리보기 카드' if attachment else '바로 아래 답글' if pub['link_position'] == 'reply' else '본문 끝'})",
+             f"주제: {pub.get('topic_tag') or '없음'}",
+             *(["답글: " + pub["reply_text"].format(link=post["link"]).replace("\n", " / ")]
+               if pub["link_position"] == "reply" else []),
              f"글자 수: {len(text)} / {pub['max_chars']}"]
     if issues:
         lines.append("규칙 점검: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
@@ -104,12 +109,15 @@ def main():
         return
     review_s = round(time.time() - t0, 1)
 
-    cid = th.create_text(text, link_attachment=attachment)
+    topic = pub.get("topic_tag")
+    if topic and (len(topic) > 50 or "." in topic or "&" in topic):
+        sys.exit(f"config/threads.yaml topic_tag '{topic}': 1-50자, 마침표와 & 없이")
+    cid = th.create_text(text, link_attachment=attachment, topic_tag=topic)
     wait = pub["wait_before_publish_seconds"]
     print(f"  container {cid} 만듦, {wait}초 기다린 뒤 게시")
     time.sleep(wait)
     entry = {"channel": "threads", "post_id": post["id"], "condition": post["condition"], "via": "api",
-             "text": text, "link": post["link"], "container_id": cid, "human_review_s": review_s,
+             "text": text, "link": post["link"], "topic_tag": topic, "container_id": cid, "human_review_s": review_s,
              "approved_via": "chat" if args.approved_in_chat else "terminal"}
     try:
         mid = th.publish(cid)
@@ -117,9 +125,21 @@ def main():
         log(week, "publish", {**entry, "status": "publish_failed", "error": str(e)})
         raise
     info = th.media(mid)
+    reply = {}
+    if pub["link_position"] == "reply":
+        rcid = th.create_text(pub["reply_text"].format(link=post["link"]), reply_to_id=mid)
+        print(f"  답글 container {rcid} 만듦, {wait}초 기다린 뒤 게시")
+        time.sleep(wait)
+        try:
+            reply = {"reply_media_id": th.publish(rcid)}
+        except SystemExit as e:
+            reply = {"reply_error": str(e)}
+            print(f"  답글 게시 실패(본문은 올라감): {e}")
     log(week, "publish", {**entry, "status": "published", "media_id": mid, "permalink": info.get("permalink"),
-                          "published_at": info.get("timestamp")})
+                          "published_at": info.get("timestamp"), **reply})
     print(f"\n게시됨: {mid}\n  시각 {info.get('timestamp')}\n  링크 {info.get('permalink')}")
+    if reply.get("reply_media_id"):
+        print(f"  링크 답글: {reply['reply_media_id']}")
 
 
 if __name__ == "__main__":

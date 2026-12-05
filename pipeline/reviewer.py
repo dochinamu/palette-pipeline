@@ -68,6 +68,11 @@ def collect(week, plan, threads, rows: list[dict], now: datetime) -> dict:
     checkpoints = run.setdefault("checkpoints", {})
 
     matched = match_threads(plan, threads.my_posts(tcfg["list_limit"])) if threads else {}
+    if threads:  # link in a reply (config/threads.yaml link_position: reply): the post itself has no UTM link
+        for rec in run.get("publish", []):
+            if rec.get("channel") == "threads" and rec.get("status") == "published" and rec.get("media_id") \
+                    and rec["post_id"] not in matched:
+                matched[rec["post_id"]] = threads.media(rec["media_id"])
     posts = []
     for p in plan["posts"]:
         row = {"id": p["id"], "condition": p["condition"], "date": p["date"], "status": "not_posted"}

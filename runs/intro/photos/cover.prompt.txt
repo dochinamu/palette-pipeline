@@ -1,0 +1,6 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: 0166cfa6-a0a7-4356-bd3e-50ebf08de14d
+credits: 1 (quote)
+generated: 2026-12-02
+
+A candid phone photo of a simple Korean home dinner for one: a small pot of kimchi-jjigae, a bowl of rice and two small side dishes, on a small table by the window in a studio apartment in Seoul at night, warm lamp light. One portion, food a real person would make after work. Food in the upper two thirds; the bottom third calm (table surface) so text can sit on it. Slightly imperfect, lived-in, not a restaurant or studio shoot. No people, no hands, no text, no logos. Portrait 4:5.

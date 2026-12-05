@@ -1,0 +1,888 @@
+{
+  "run": "week-20261202",
+  "stages": [
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T18:38:40+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "bf924248-b55f-49ac-8115-af66ea571dba",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "수저와 그릇 정상, 1인분, 글자와 로고 없음, 아래 1/3 빈 식탁. 숟가락 머리가 kicker 줄 끝에 살짝 겹침",
+      "photo": "photos/1202-problem.png",
+      "card": "cards/1202-problem.png",
+      "owner_choice": "low(0.75) 대신 medium(1)"
+    },
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T22:19:00+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "1aba507e-daf4-4570-a8b2-083dc4f32c99",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "콩나물국. 수저 정상, 1인분 집밥, 글자·로고 없음, 아래 1/3 빈 식탁",
+      "photo": "photos/1202-problem_2.png",
+      "card": "cards/1202-problem_2.png"
+    },
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T22:19:00+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "4959b95a-9834-4342-9903-8cc40f476a1c",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "콩나물 무침. 수저 없음, 그릇 정상, 1인분, 글자·로고 없음, 아래 빈 식탁",
+      "photo": "photos/1202-problem_3.png",
+      "card": "cards/1202-problem_3.png"
+    },
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T22:19:00+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "c641844a-25a3-466a-9a55-b04a2aa81cd3",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "콩나물 불고기. 접시가 조금 크지만 집 접시, 1인분으로 보임, 글자·로고 없음",
+      "photo": "photos/1202-problem_4.png",
+      "card": "cards/1202-problem_4.png"
+    },
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T22:19:00+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "58fc9419-385c-434e-95bc-8a565d505467",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "초간단 콩나물밥(다진 소고기, 양념장 곁들임). 그릇 정상, 1인분, 글자·로고 없음",
+      "photo": "photos/1202-problem_5.png",
+      "card": "cards/1202-problem_5.png"
+    },
+    {
+      "stage": "card_photo",
+      "at": "2026-12-02T23:15:00+09:00",
+      "post_id": "1202-problem",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "tool": "higgsfield_mcp",
+      "job_id": "c9e56bcd-b5a6-4f33-902b-e9590cce38fa",
+      "credits": 1,
+      "check": "pass",
+      "check_note": "표지 콩나물만 가득. 그릇·수저·글자·로고 없음. 아래 1/3이 비어 있진 않지만(프롬프트가 의도한 가득 찬 구도) 어둡게 깐 덕에 흰 글씨 잘 읽힘",
+      "photo": "photos/1202-problem_cover.png",
+      "card": "cards/1202-problem.png"
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-02T20:50:53+09:00",
+      "channel": "threads",
+      "post_id": "1202-problem",
+      "condition": "problem",
+      "via": "api",
+      "text": "자취하면 같은 재료로 사흘 먹는 거 국룰 아님?\n콩나물 한 봉지 사면 첫날은 맛있고\n둘째 날부터는 그냥 숙제가 됨\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n다들 질릴 때 보통 뭐로 바꿔 먹어?\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem",
+      "container_id": "18000150303103531",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "status": "published",
+      "media_id": "18325702006304187",
+      "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+      "published_at": "2026-12-02T11:50:47+0000"
+    },
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/1202-problem.png",
+        "cards/1202-problem_2.png",
+        "cards/1202-problem_3.png",
+        "cards/1202-problem_4.png",
+        "cards/1202-problem_5.png",
+        "cards/1202-problem_6.png"
+      ],
+      "sha": "cfd86c6c60380595",
+      "caption_source": "plan.json:1202-problem.ig_caption",
+      "caption": "콩나물 한 봉지를 사면 사흘은 콩나물과 함께예요.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
+      "is_ai_generated": false,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-02T23:03:02+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "1202-problem",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_5.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_6.jpg"
+      ],
+      "children": [
+        "17925911892241560",
+        "17925911937241560",
+        "17925911961241560",
+        "17925911991241560",
+        "17925912033241560",
+        "17925912060241560"
+      ],
+      "status": "published",
+      "container_id": "17925912102241560",
+      "media_id": "18135733849878307",
+      "permalink": "https://www.instagram.com/p/DgcudkbD_ey/",
+      "published_at": "2026-12-02T14:04:22+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-02T23:04:27+09:00"
+    },
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/1202-problem.png",
+        "cards/1202-problem_2.png",
+        "cards/1202-problem_3.png",
+        "cards/1202-problem_4.png",
+        "cards/1202-problem_5.png",
+        "cards/1202-problem_6.png"
+      ],
+      "sha": "3e48bd75c0308af9",
+      "caption_source": "plan.json:1202-problem.ig_caption",
+      "caption": "혼자 사는 집 냉장고에는 콩나물 한 봉지가 자주 남아요.\n같은 콩나물이어도 끓이고, 무치고, 볶고, 밥에 올리면 저녁마다 다른 한 끼가 되죠. 🥢\n\n속을 풀어 주는 콩나물국부터 매콤한 콩나물 불고기, 참기름 향 고소한 콩나물밥까지 슬라이드에서 하나씩 만나 보세요.\n\n오늘 먹고 싶은 한 끼는 프로필 링크에서 골라 보세요.\n카드 속 사진은 AI로 만들었어요.",
+      "is_ai_generated": true,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-02T23:29:03+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "1202-problem",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_5.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_6.jpg"
+      ],
+      "children": [
+        "17925916617241560",
+        "17925916662241560",
+        "17925916683241560",
+        "17925916710241560",
+        "17925916734241560",
+        "17925916806241560"
+      ],
+      "status": "published",
+      "container_id": "17925916866241560",
+      "media_id": "18122527325015005",
+      "permalink": "https://www.instagram.com/p/DgcxcPHD4aj/",
+      "published_at": "2026-12-02T14:30:11+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-02T23:30:16+09:00"
+    },
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/1202-problem.png",
+        "cards/1202-problem_2.png",
+        "cards/1202-problem_3.png",
+        "cards/1202-problem_4.png",
+        "cards/1202-problem_5.png",
+        "cards/1202-problem_6.png"
+      ],
+      "sha": "66cbac99b866913a",
+      "caption_source": "plan.json:1202-problem.ig_caption",
+      "caption": "혼자 사는 집 냉장고에는 콩나물 한 봉지가 자주 남아요. 같은 콩나물이어도 끓이고, 무치고, 볶고, 밥에 올리면 저녁마다 다른 한 끼가 되죠. 🥢\n\n속을 풀어 주는 콩나물국부터 매콤한 콩나물 불고기, 참기름 향 고소한 콩나물밥까지 슬라이드에서 하나씩 만나 보세요.\n\n오늘 먹고 싶은 한 끼는 프로필 링크에서 골라 보세요.",
+      "is_ai_generated": true,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-03T01:02:07+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "1202-problem",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_5.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261202/1202-problem_6.jpg"
+      ],
+      "children": [
+        "17925934731241560",
+        "17925934776241560",
+        "17925934800241560",
+        "17925934818241560",
+        "17925934848241560",
+        "17925934878241560"
+      ],
+      "status": "published",
+      "container_id": "17925934902241560",
+      "media_id": "18178401709483267",
+      "permalink": "https://www.instagram.com/p/Dgc8FjMD-JP/",
+      "published_at": "2026-12-02T16:03:12+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-03T01:03:18+09:00"
+    },
+    {
+      "at": "2026-12-03T19:54:24+09:00",
+      "channel": "threads",
+      "post_id": "1203-feature",
+      "condition": "feature",
+      "via": "api",
+      "text": "먹고 싶은 메뉴 하나만 고르면\n같은 재료로 해 먹을 다음 메뉴까지 골라 볼 수 있게 만들었어\n오늘 제육볶음 해 먹으면 내일은 같은 앞다리살로 김치찌개, 이런 식\n메뉴마다 진짜 레시피 영상도 같이 떠\n먹는 게 즐거운 저녁이었으면 해서\n너는 요즘 뭐 제일 자주 해 먹어?",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1203-feature",
+      "topic_tag": "집밥",
+      "container_id": "18000270942103531",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "status": "published",
+      "media_id": "18027632663947770",
+      "permalink": "https://www.threads.com/@superdochii/post/Dge9aOvo4vI",
+      "published_at": "2026-12-03T10:53:41+0000",
+      "reply_media_id": "18104144108558806"
+    },
+    {
+      "at": "2026-12-04T20:22:24+09:00",
+      "channel": "threads",
+      "post_id": "1204-problem",
+      "condition": "problem",
+      "via": "api",
+      "text": "나만 냉장고 앞에서 또 이거냐 하는 줄 알았음\n두부 한 모 사면 찌개, 부침, 또 찌개\n재료는 남았는데 먹고 싶은 게 없음\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 같은 재료 몇 끼째에 질려?",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1204-problem",
+      "topic_tag": "집밥",
+      "container_id": "18000397632103531",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "status": "published",
+      "media_id": "18022663631974814",
+      "permalink": "https://www.threads.com/@superdochii/post/DghlaB9o2M7",
+      "published_at": "2026-12-04T11:21:40+0000",
+      "reply_media_id": "18095955833211965"
+    },
+    {
+      "at": "2026-12-05T22:35:53+09:00",
+      "channel": "threads",
+      "post_id": "1205-feature",
+      "condition": "feature",
+      "via": "api",
+      "text": "레시피 하나 보고 끝나는 앱 vs 다음 끼니까지 알려 주는 앱\n내가 만든 건 뒤쪽이야\n처음 한 끼를 고르면\n그 재료로 이어서 해 먹을 메뉴를 영상이랑 같이 찾아 줌\n먹는 게 즐거운 저녁이었으면 해서\n너라면 어느 쪽 써?",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-feature",
+      "topic_tag": "집밥",
+      "container_id": "18000520266103531",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "status": "published",
+      "media_id": "17959451124295111",
+      "permalink": "https://www.threads.com/@superdochii/post/DgkZetRI4Or",
+      "published_at": "2026-12-05T13:35:10+0000",
+      "reply_media_id": "18088334729360811"
+    }
+  ],
+  "checkpoints": {
+    "1202-problem": {
+      "condition": "problem",
+      "frozen_at": "2026-12-05T12:04+09:00",
+      "views": 18,
+      "views_age_h": 63.2,
+      "people": 0,
+      "visits": 0,
+      "bounced": 0,
+      "no_time": 0,
+      "per_1k": 0.0
+    },
+    "1203-feature": {
+      "condition": "feature",
+      "frozen_at": "2026-12-05T22:35+09:00",
+      "views": 34,
+      "views_age_h": 50.7,
+      "people": 0,
+      "visits": 0,
+      "bounced": 0,
+      "no_time": 0,
+      "per_1k": 0.0
+    }
+  },
+  "review": [
+    {
+      "at": "2026-12-02T20:51:01+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 0.0,
+          "views": 0,
+          "replies": 0,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": null,
+          "checkpoint": null
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "not_posted"
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "not_posted"
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "not_posted"
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 0,
+          "feature": 0
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 0, feature 0)"
+      }
+    },
+    {
+      "at": "2026-12-03T01:08:45+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 4.3,
+          "views": 14,
+          "replies": 0,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "not_posted"
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "not_posted"
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "not_posted"
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 0,
+          "feature": 0
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 0, feature 0)"
+      }
+    },
+    {
+      "at": "2026-12-03T19:54:31+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 23.1,
+          "views": 18,
+          "replies": 0,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "posted",
+          "media_id": "18027632663947770",
+          "permalink": "https://www.threads.com/@superdochii/post/Dge9aOvo4vI",
+          "published_at": "2026-12-03T19:53+09:00",
+          "age_h": 0.0,
+          "views": 0,
+          "replies": 1,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": null,
+          "checkpoint": null
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "not_posted"
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "not_posted"
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 0,
+          "feature": 0
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 0, feature 0)"
+      }
+    },
+    {
+      "at": "2026-12-04T20:22:33+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 47.5,
+          "views": 18,
+          "replies": 0,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "posted",
+          "media_id": "18027632663947770",
+          "permalink": "https://www.threads.com/@superdochii/post/Dge9aOvo4vI",
+          "published_at": "2026-12-03T19:53+09:00",
+          "age_h": 24.5,
+          "views": 33,
+          "replies": 1,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "posted",
+          "media_id": "18022663631974814",
+          "permalink": "https://www.threads.com/@superdochii/post/DghlaB9o2M7",
+          "published_at": "2026-12-04T20:21+09:00",
+          "age_h": 0.0,
+          "views": 0,
+          "replies": 1,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": null,
+          "checkpoint": null
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "not_posted"
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 0,
+          "feature": 0
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 0, feature 0)"
+      }
+    },
+    {
+      "at": "2026-12-05T12:04:04+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 63.2,
+          "views": 18,
+          "replies": 0,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": {
+            "condition": "problem",
+            "frozen_at": "2026-12-05T12:04+09:00",
+            "views": 18,
+            "views_age_h": 63.2,
+            "people": 0,
+            "visits": 0,
+            "bounced": 0,
+            "no_time": 0,
+            "per_1k": 0.0
+          }
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "posted",
+          "media_id": "18027632663947770",
+          "permalink": "https://www.threads.com/@superdochii/post/Dge9aOvo4vI",
+          "published_at": "2026-12-03T19:53+09:00",
+          "age_h": 40.2,
+          "views": 33,
+          "replies": 1,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "posted",
+          "media_id": "18022663631974814",
+          "permalink": "https://www.threads.com/@superdochii/post/DghlaB9o2M7",
+          "published_at": "2026-12-04T20:21+09:00",
+          "age_h": 15.7,
+          "views": 72,
+          "replies": 2,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "not_posted"
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 1,
+          "feature": 0
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 1, feature 0)"
+      }
+    },
+    {
+      "at": "2026-12-05T22:36:00+09:00",
+      "posts": [
+        {
+          "id": "1202-problem",
+          "condition": "problem",
+          "date": "2026-12-02",
+          "status": "posted",
+          "media_id": "18325702006304187",
+          "permalink": "https://www.threads.com/@superdochii/post/DgcfJiiI1jB",
+          "published_at": "2026-12-02T20:50+09:00",
+          "age_h": 73.8,
+          "views": 19,
+          "replies": 0,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": {
+            "condition": "problem",
+            "frozen_at": "2026-12-05T12:04+09:00",
+            "views": 18,
+            "views_age_h": 63.2,
+            "people": 0,
+            "visits": 0,
+            "bounced": 0,
+            "no_time": 0,
+            "per_1k": 0.0
+          }
+        },
+        {
+          "id": "1203-feature",
+          "condition": "feature",
+          "date": "2026-12-03",
+          "status": "posted",
+          "media_id": "18027632663947770",
+          "permalink": "https://www.threads.com/@superdochii/post/Dge9aOvo4vI",
+          "published_at": "2026-12-03T19:53+09:00",
+          "age_h": 50.7,
+          "views": 34,
+          "replies": 1,
+          "likes": 1,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": {
+            "condition": "feature",
+            "frozen_at": "2026-12-05T22:35+09:00",
+            "views": 34,
+            "views_age_h": 50.7,
+            "people": 0,
+            "visits": 0,
+            "bounced": 0,
+            "no_time": 0,
+            "per_1k": 0.0
+          }
+        },
+        {
+          "id": "1204-problem",
+          "condition": "problem",
+          "date": "2026-12-04",
+          "status": "posted",
+          "media_id": "18022663631974814",
+          "permalink": "https://www.threads.com/@superdochii/post/DghlaB9o2M7",
+          "published_at": "2026-12-04T20:21+09:00",
+          "age_h": 26.2,
+          "views": 81,
+          "replies": 2,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": 0.0,
+          "checkpoint": null
+        },
+        {
+          "id": "1205-feature",
+          "condition": "feature",
+          "date": "2026-12-05",
+          "status": "posted",
+          "media_id": "17959451124295111",
+          "permalink": "https://www.threads.com/@superdochii/post/DgkZetRI4Or",
+          "published_at": "2026-12-05T22:35+09:00",
+          "age_h": 0.0,
+          "views": 0,
+          "replies": 1,
+          "likes": 0,
+          "insights_skipped": [],
+          "people": 0,
+          "visits": 0,
+          "bounced": 0,
+          "no_time": 0,
+          "per_1k": null,
+          "checkpoint": null
+        },
+        {
+          "id": "1206-problem",
+          "condition": "problem",
+          "date": "2026-12-06",
+          "status": "not_posted"
+        },
+        {
+          "id": "1207-feature",
+          "condition": "feature",
+          "date": "2026-12-07",
+          "status": "not_posted"
+        },
+        {
+          "id": "1208-problem",
+          "condition": "problem",
+          "date": "2026-12-08",
+          "status": "not_posted"
+        }
+      ],
+      "verdict": {
+        "favoured": "problem",
+        "other": "feature",
+        "n": {
+          "problem": 1,
+          "feature": 1
+        },
+        "min_ratio": 1.5,
+        "result": "not_enough",
+        "text": "판정 보류: 조건마다 3개 이상 필요 (지금 problem 1, feature 1)"
+      }
+    }
+  ]
+}

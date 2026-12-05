@@ -66,8 +66,11 @@ class Threads:
         row = (d.get("data") or [{}])[0]
         return {"quota_usage": row.get("quota_usage"), "config": row.get("config")}
 
-    def create_text(self, text: str, link_attachment: str | None = None, reply_to_id: str | None = None) -> str:
+    def create_text(self, text: str, link_attachment: str | None = None, reply_to_id: str | None = None,
+                    topic_tag: str | None = None) -> str:
         data = {"media_type": "TEXT", "text": text}
+        if topic_tag:  # 1-50 chars, no "." or "&" (Threads docs, read 2026-12-02)
+            data["topic_tag"] = topic_tag
         if link_attachment:
             data["link_attachment"] = link_attachment
         if reply_to_id:

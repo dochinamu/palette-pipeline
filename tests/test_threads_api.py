@@ -20,6 +20,15 @@ def test_create_and_publish_text():
     assert s.calls[0][1].startswith("https://graph.threads.net/v1.0/")
 
 
+def test_create_text_topic_tag():
+    s = FakeSession([("POST", "/1234567/threads", 200, {"id": "C2"})])
+    th = Threads(session=s)
+    assert th.create_text("hello", topic_tag="집밥") == "C2"
+    assert s.calls[0][2]["data"]["topic_tag"] == "집밥"
+    th.create_text("hello")
+    assert "topic_tag" not in s.calls[1][2]["data"]
+
+
 def test_error_masks_token():
     s = FakeSession([("GET", "/me", 400, {"error": {"message": "bad token TESTTOKEN123", "code": 190}})])
     with pytest.raises(ThreadsError) as e:

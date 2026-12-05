@@ -41,7 +41,8 @@ def fmt(text: str) -> str:
 def lint(cards, rules):
     found = []
     for i, card in enumerate(cards, 1):
-        text = " ".join(str(v) for k, v in card.items() if k not in ("type", "art", "photo"))
+        text = " ".join(str(v) for k, v in card.items() if k not in ("type", "art", "photo", "box", "tiles")) + " " + " ".join(
+            str(v) for v in (card.get("box") or {}).values())
         for level in ("block", "warn"):
             for word in rules.get(level, []):
                 if word in text:
@@ -78,6 +79,7 @@ def card_html(card, idx, total, style, base=None):
         f"--w:{style['size']['width']}px;--h:{style['size']['height']}px;"
         f"--bg:{c['background']};--fg:{c['foreground']};--muted:{c['muted']};"
         f"--line:{c['line']};--point:{c['point']};--point-light:{c['point_light']};"
+        f"--point-ink:{c.get('point_ink', c['point'])};--surface:{c.get('surface', c['background'])};"
         f"--font-body:'{f['body']}';--font-logo:'{f['logo']}';"
     )
     # v2 carousels: several posts share one cards.json, so each card can carry its own page number
@@ -109,6 +111,29 @@ def card_html(card, idx, total, style, base=None):
           <div class="main">{fmt(card['main'])}</div>
           {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
         </div>"""
+    elif kind == "end" and card.get("photo"):  # app card on the post's blurred cover photo
+        src = (Path(base) / card["photo"]).resolve().as_uri() if base else card["photo"]
+        b = card.get("box") or {}
+        icon = (TEMPLATE_DIR / "app_icon.svg").read_text(encoding="utf-8")
+        tiles = card.get("tiles") or []
+        if len(tiles) == 4:  # the post's four meal photos as a 2x2 grid, not blurred
+            cells = "".join(f"<div style=\"background-image:url('{(Path(base) / t).resolve().as_uri() if base else t}')\"></div>"
+                            for t in tiles)
+            bg = f'<div class="grid">{cells}</div>'
+        else:
+            bg = f'<div class="bg" style="background-image:url(\'{src}\')"></div>'
+        body = f"""
+        <div class="card endphoto">
+          {bg}
+          <div class="shade"></div>
+          <div class="main">{fmt(card['main'])}</div>
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="box">
+            <div class="icon">{icon}</div>
+            <div class="who"><div class="name">{fmt(b.get('name', ''))}</div><div class="desc">{fmt(b.get('desc', ''))}</div></div>
+            <div class="btn">{fmt(b.get('button', ''))}</div>
+          </div>
+        </div>"""
     elif kind == "end":
         body = f"""
         <div class="card end">
@@ -117,12 +142,25 @@ def card_html(card, idx, total, style, base=None):
           <div class="handle">{html.escape(style.get('handle', ''))}</div>
           <div class="top bottom">{logo}{pager}</div>
         </div>"""
+    elif kind == "meal":  # one meal per card: full-bleed photo, label / menu name / one line on a dark fade at the bottom
+        src = (Path(base) / card["photo"]).resolve().as_uri() if base else card["photo"]
+        body = f"""
+        <div class="card meal" style="background-image:url('{src}')">
+          <div class="shade"></div>
+          <div class="copy">
+            {f'<div class="label">{fmt(card["label"])}</div>' if card.get('label') else ''}
+            <div class="main">{fmt(card['main'])}</div>
+            {f'<div class="sub">{fmt(card["sub"])}</div>' if card.get('sub') else ''}
+            <div class="top foot">{logo}{pager}</div>
+          </div>
+        </div>"""
     elif kind == "photo":
         src = (Path(base) / card["photo"]).resolve().as_uri() if base else card["photo"]
         # kicker가 있으면 헤드라인 위 작은 줄은 kicker, 브랜드명은 맨 아래 작게 (잡지 카드형)
-        top = (f'<div class="kicker">{fmt(card["kicker"])}</div>' if card.get("kicker")
-               else f'<span class="logo">{html.escape(style["brand_name"])}</span>')
-        bottom = f'<span class="logo foot">{html.escape(style["brand_name"])}</span>' if card.get("kicker") else ""
+        # 2026-12-03 owner: the title sits at the same height on every cover (feed row), like the owner's
+        # references (docs/references/card_voice): no logo on the cover, the kicker (optional) only adds a line above.
+        top = f'<div class="kicker">{fmt(card["kicker"])}</div>' if card.get("kicker") else ""
+        bottom = ""
         body = f"""
         <div class="card photo" style="background-image:url('{src}')">
           <div class="shade"></div>
@@ -169,7 +207,8 @@ def main():
         print("금지 표현이 있어 렌더하지 않았습니다.")
         sys.exit(2)
 
-    missing = [c["photo"] for c in cards if c["type"] == "photo" and not (cards_path.parent / c["photo"]).exists()]
+    missing = [c["photo"] for c in cards if (c["type"] in ("photo", "meal") or c.get("photo")) and not (cards_path.parent / c["photo"]).exists()]
+    missing += [t for c in cards for t in c.get("tiles") or [] if not (cards_path.parent / t).exists()]
     if missing:
         log["status"] = "missing_photos"
         log["missing"] = missing

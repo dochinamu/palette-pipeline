@@ -2,9 +2,43 @@
 
 Generate each with the Higgsfield MCP in Claude Code (one image, 4:5), save as the file named, then check it by eye (prompts/card_photo_v1.md, 'Checks before use').
 
-## photos/1202-problem.png
+## photos/1202-problem_cover.png
 
-A candid phone photo of simple Korean home food for one person: kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk.
+A close-up photo that fills the whole frame with a big pile of fresh raw soybean sprouts (kongnamul): pale yellow bean heads and long white stems tangled together, a few loose brown seed coats, slightly moist and crisp. Shot from above at a slight angle, soft natural daylight, gentle shadows between the stems, warm and calm tones. Only the sprouts, edge to edge: no bowl rim, no table, no packaging, no hands, no text, no logos. Looks like a real phone photo at a market or kitchen counter, not a studio shoot. Portrait 4:5.
+
+## photos/1202-problem_2.png
+
+A candid phone photo of simple Korean home food for one person: kongnamul-guk, a clear soybean sprout soup with sliced green onion and a few slices of red chili, a small bowl of rice beside it.
+Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.
+
+## photos/1202-problem_3.png
+
+A candid phone photo of simple Korean home food for one person: kongnamul-muchim, seasoned soybean sprouts with sesame seeds and chopped green onion in a small bowl, next to a bowl of rice.
+Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.
+
+## photos/1202-problem_4.png
+
+A candid phone photo of simple Korean home food for one person: kongnamul-bulgogi, spicy red stir-fried pork with plenty of soybean sprouts and green onion on a plate, a bowl of rice beside it.
+Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.
+
+## photos/1202-problem_5.png
+
+A candid phone photo of simple Korean home food for one person: a simple bowl of soybean sprout rice topped with a little seasoned minced beef and a drizzle of sesame oil, soy sauce seasoning on the side.
 Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
 Everyday dishes, one portion, food a real person would make for themselves after work.
 Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.

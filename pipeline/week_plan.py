@@ -12,7 +12,7 @@ Output in the week folder:
                 fields, link (the post's own UTM link) and checks (owner's rules, see pipeline/experiment.text_issues)
     plan.md     the same for reading; the owner edits plan.json (or tells Claude) and re-runs --render
     cards.json  input for tools/render_cards.py (photo cards; photos/<id>.png must be generated first)
-    photo_prompts.md  one filled photo prompt per post (prompts/card_photo_v1.md) for Higgsfield in Claude Code
+    photo_prompts.md  one filled photo prompt per post (prompts/card_photo_v2.md) for Higgsfield in Claude Code
 The prompt file is set in config/experiment.yaml week_plan.prompt (English; v2 since 12-02). Settings: config/experiment.yaml week_plan.
 """
 import argparse
@@ -34,6 +34,7 @@ class Slide(BaseModel):
     label: str
     main: str
     sub: str
+    photo_dish: str = ""   # v8: one meal per card; set -> the card gets its own photo
 
 
 class Post(BaseModel):
@@ -44,6 +45,7 @@ class Post(BaseModel):
     card_kicker: str
     card_main: str
     card_sub: str
+    card_photo_prompt: str = ""   # v8: cover photo prompt (the raw ingredient, full frame)
     card_slides: list[Slide]
     ig_caption: str
     photo_dish: str
@@ -118,28 +120,39 @@ def finish(week, plan: dict) -> dict:
         p["id"] = post_id(d, p["condition"])
         p["link"] = utm_link(p["id"])
         p.setdefault("card", {})
-        p["card"].setdefault("photo", f"photos/{p['id']}.png")
+        p["card"].setdefault("photo", f"photos/{p['id']}{'_cover' if p['card'].get('photo_prompt') else ''}.png")
+        for i, sl in enumerate(p.get("card_slides") or [], start=2):
+            if sl.get("photo_dish") or sl.get("photo_prompt"):  # photo_prompt: a slide photo that is not a meal (owner, 2026-12-05)
+                sl.setdefault("photo", f"photos/{p['id']}_{i}.png")
         p["checks"] = {"threads_text": text_issues(p["threads_text"]),
                        "card": text_issues(" ".join([p["card"].get(k, "") for k in ("kicker", "main", "sub")]
                                                     + [f"{s.get('label', '')} {s['main']} {s.get('sub', '')}"
                                                        for s in p.get("card_slides") or []]), card=True),
                        "ig_caption": text_issues(p.get("ig_caption", ""), card=True)}
+    cards = carousel_cards(plan)  # sets posts[].carousel, so plan.json is written after it
     write_json(week / "plan.json", plan)
-    write_json(week / "cards.json", {"_source": f"{week.name}/plan.json", "cards": carousel_cards(plan)})
+    write_json(week / "cards.json", {"_source": f"{week.name}/plan.json", "cards": cards})
     (week / "plan.md").write_text(render_md(plan), encoding="utf-8")
     (week / "photo_prompts.md").write_text(photo_prompts(plan), encoding="utf-8")
     return plan
 
 
 def photo_prompts(plan: dict) -> str:
-    tpl = (ROOT / "prompts" / "card_photo_v1.md").read_text(encoding="utf-8")
+    tpl = (ROOT / "prompts" / "card_photo_v2.md").read_text(encoding="utf-8")
     body = tpl.split("## Prompt", 1)[1].split("## Checks", 1)[0].strip()
     L = [f"# {plan['week']} card photos", "",
          "Generate each with the Higgsfield MCP in Claude Code (one image, 4:5), save as the file named, "
-         "then check it by eye (prompts/card_photo_v1.md, 'Checks before use').", ""]
+         "then check it by eye (prompts/card_photo_v2.md, 'Checks before use').", ""]
     for p in plan["posts"]:
+        own = p["card"].get("photo_prompt")  # a cover that is not a plated meal (e.g. the raw ingredient, owner 2026-12-02)
         L += [f"## {p['card']['photo']}", "",
-              body.replace("{dish}", p.get("photo_dish", "")).replace("{scene}", p.get("photo_scene", "")), ""]
+              own or body.replace("{dish}", p.get("photo_dish", "")).replace("{scene}", p.get("photo_scene", "")), ""]
+        for sl in p.get("card_slides") or []:  # meal cards carry their own photo
+            if sl.get("photo") and sl.get("photo_prompt"):  # own prompt, e.g. the inside of a fridge (owner, 2026-12-05)
+                L += [f"## {sl['photo']}", "", sl["photo_prompt"], ""]
+            elif sl.get("photo") and sl.get("photo_dish"):
+                L += [f"## {sl['photo']}", "", body.replace("{dish}", sl["photo_dish"])
+                      .replace("{scene}", sl.get("photo_scene") or p.get("photo_scene", "")), ""]
     return "\n".join(L)
 
 
@@ -150,12 +163,21 @@ def carousel_cards(plan: dict) -> list[dict]:
     for p in plan["posts"]:
         slides = p.get("card_slides") or []
         n = 1 + len(slides) + 1
-        group = [{"type": "photo", "id": p["id"], **p["card"]}]
+        group = [{"type": "photo", "id": p["id"], **{k: v for k, v in p["card"].items() if k != "photo_prompt"}}]
         for i, sl in enumerate(slides, start=2):
-            group.append({"type": "scene", "id": f"{p['id']}_{i}", "label": sl.get("label", ""),
-                          "main": sl["main"], "sub": sl.get("sub", ""), "page": i, "pages": n})
-        group.append({"type": "end", "id": f"{p['id']}_{n}", "main": end["main"], "sub": end["sub"],
-                      "page": n, "pages": n})
+            card = {"type": "scene", "id": f"{p['id']}_{i}", "label": sl.get("label", ""),
+                    "main": sl["main"], "sub": sl.get("sub", ""), "page": i, "pages": n}
+            if sl.get("photo"):  # one meal per card: photo on top, text below (owner, 2026-12-02 21:40)
+                card.update(type="meal", photo=sl["photo"])
+            group.append(card)
+        last = {"type": "end", "id": f"{p['id']}_{n}", "main": end["main"], "sub": end.get("sub", ""),
+                "page": n, "pages": n}
+        if end.get("box"):  # app card on the post's own cover photo (owner, 2026-12-02 22:50)
+            last.update(photo=p["card"]["photo"], box=end["box"])
+            meals = [sl["photo"] for sl in slides if sl.get("photo")]
+            if len(meals) == 4:  # four meal photos: 2x2 grid behind the app card (owner, 2026-12-02 23:05)
+                last["tiles"] = meals
+        group.append(last)
         p["carousel"] = [f"{c['id']}.png" for c in group]
         cards += group
     return cards
@@ -196,8 +218,10 @@ def from_model(week_obj: Week, start: date) -> dict:
             sys.exit(f"post {i + 1}: pillar {p.pillar!r}, expected {pillar!r} (rotation is fixed by config)")
         posts.append({"date": (start + timedelta(days=i)).isoformat(), "condition": cond, "pillar": pillar or p.pillar,
                       "first_line_pattern": p.first_line_pattern, "threads_text": p.threads_text.strip(),
-                      "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub},
-                      "card_slides": [s.model_dump() for s in p.card_slides], "ig_caption": p.ig_caption.strip(),
+                      "card": {"kicker": p.card_kicker, "main": p.card_main, "sub": p.card_sub,
+                               **({"photo_prompt": p.card_photo_prompt} if p.card_photo_prompt else {})},
+                      "card_slides": [{k: v for k, v in s.model_dump().items() if v != "" or k != "photo_dish"}
+                                      for s in p.card_slides], "ig_caption": p.ig_caption.strip(),
                       "photo_dish": p.photo_dish, "photo_scene": p.photo_scene, "note": p.note})
     return {"week": start.isoformat(), "hypothesis": cfg()["hypothesis"]["id"], "posts": posts}
 

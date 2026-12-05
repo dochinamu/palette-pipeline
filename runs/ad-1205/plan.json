@@ -1,0 +1,62 @@
+{
+  "week": "ad-1205",
+  "note": "Instagram carousel made to be boosted as an ad (owner, 2026-12-05). Not part of the h1 Threads experiment. Ad button link: https://palette-kitchen-app.vercel.app/?utm_source=ig_ad&utm_medium=paid&utm_campaign=h2&utm_content=1205-ad . Menus are the app's real output for 두부 (owner's screenshot 2026-12-05, config/experiment.yaml app_menus). Order: 두부김치 then 시오콘부치즈두부 (owner).",
+  "posts": [
+    {
+      "date": "2026-12-05",
+      "condition": "ad",
+      "threads_text": "",
+      "pillar": "one_ingredient",
+      "photo_scene": "a small table by the window",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "두부 반 모가 남은 날\n*오늘*은 뭘 먹을까요?",
+        "sub": "",
+        "photo_prompt": "A close-up photo of half a block of fresh firm white tofu (dubu) on a small wooden cutting board, the clean cut face toward the camera, a few drops of water on the surface, the other half of the block not shown. Shot slightly from above, soft natural daylight from a window, gentle shadows, warm and calm tones. Only the tofu and the board, filling most of the frame: no knife, no hands, no packaging, no text, no logos. Looks like a real phone photo on a home kitchen counter, not a studio shoot. Portrait 4:5.",
+        "photo": "photos/1205-ad_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "두부김치",
+          "sub": "볶은 김치에 따뜻한 두부를 곁들여서",
+          "photo_dish": "dubu-kimchi: thick slices of warm firm tofu fanned out on one side of a plate, stir-fried kimchi with a little pork on the other side, sprinkled with sesame seeds and a little chopped green onion, a bowl of rice beside it",
+          "photo": "photos/1205-ad_2.png",
+          "photo_scene": "a close-up on a wooden table at home, shot from slightly above at about 45 degrees, the dish and the rice bowl filling most of the frame with only the table surface around them, no window, no wall and no room in the frame"
+        },
+        {
+          "label": "",
+          "main": "시오콘부치즈두부",
+          "sub": "치즈를 올려 데우기만 하면 되는 한 그릇",
+          "photo_dish": "shio kombu cheese tofu: half a block of soft silken tofu, cut into thick slices but kept together in one row, covered with melted mozzarella that pools around the base with a few lightly browned edges, thin dark-brown strands of shio kombu (salted kelp) scattered over the top, a little clear liquid on the dish, served in a simple heat-proof home dish, a bowl of rice beside it",
+          "photo": "photos/1205-ad_3.png",
+          "photo_scene": "a close-up on a wooden table at home, shot from slightly above at about 45 degrees, the dish and the rice bowl filling most of the frame with only the table surface around them, no window, no wall and no room in the frame"
+        },
+        {
+          "label": "",
+          "main": "내 냉장고엔\n*다른 재료*가 있다면",
+          "sub": "남은 재료 하나로 오늘 먹고 싶은 한 끼를 골라 보세요",
+          "photo_prompt": "A candid phone photo looking into a small open refrigerator in a one-person studio apartment in Seoul, shot straight on from about chest height. The shelves are half empty and lived-in: half a block of white tofu in an open container, a few eggs, half an onion wrapped in plastic wrap, a small bunch of green onions, a glass jar of kimchi, two small containers of leftover side dishes. Soft cool light from inside the fridge mixed with warm room light, calm tones. Keep the items in the upper two thirds of the frame; the bottom third is the plain lower shelf or the drawer front, calm and uncluttered so text can sit on it. Slightly imperfect, a real home fridge, not a staged ad. No people, no hands, no text, no readable labels, no logos, no brand names. Portrait 4:5.",
+          "photo": "photos/1205-ad_4.png"
+        }
+      ],
+      "ig_caption": "혼자 살면 두부 한 모를 사도 반 모는 꼭 남는데요. 남은 반 모도 어떻게 먹느냐에 따라 오늘 저녁이 달라지죠. 🍚\n\n익숙한 두부김치부터 처음 들어 볼 수도 있는 시오콘부치즈두부까지 슬라이드에서 만나 보세요. 내 냉장고에 남은 재료로는 어떤 한 끼가 나올지도 직접 골라 볼 수 있어요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "id": "1205-ad",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-ad",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1205-ad.png",
+        "1205-ad_2.png",
+        "1205-ad_3.png",
+        "1205-ad_4.png",
+        "1205-ad_5.png"
+      ],
+      "note_scene": "2026-12-05 13:20 owner: meal photos showed the window and room; asked for closer shots without the window. Old photos moved to photos/old/."
+    }
+  ],
+  "hypothesis": "광고용 캐러셀, h1 스레드 실험 밖 (h2 기준은 아직 안 정함)"
+}

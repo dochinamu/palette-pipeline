@@ -1,0 +1,6 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: c9e56bcd-b5a6-4f33-902b-e9590cce38fa
+credits: 1 (quote)
+generated: 2026-12-02
+
+A close-up photo that fills the whole frame with a big pile of fresh raw soybean sprouts (kongnamul): pale yellow bean heads and long white stems tangled together, a few loose brown seed coats, slightly moist and crisp. Shot from above at a slight angle, soft natural daylight, gentle shadows between the stems, warm and calm tones. Only the sprouts, edge to edge: no bowl rim, no table, no packaging, no hands, no text, no logos. Looks like a real phone photo at a market or kitchen counter, not a studio shoot. Portrait 4:5.

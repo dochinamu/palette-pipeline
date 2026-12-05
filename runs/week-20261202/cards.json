@@ -4,36 +4,70 @@
     {
       "type": "photo",
       "id": "1202-problem",
-      "kicker": "1인 가구 장보기의 흔한 결말",
+      "kicker": "혼자 사는 집 냉장고 이야기",
       "main": "콩나물 한 봉지로\n사흘을 *챙겨 먹는* 법",
-      "sub": "같은 재료, 다른 끼니가 필요한 순간",
-      "photo": "photos/1202-problem.png"
+      "sub": "",
+      "photo": "photos/1202-problem_cover.png"
     },
     {
-      "type": "scene",
+      "type": "meal",
       "id": "1202-problem_2",
-      "label": "콩나물 한 봉지면",
-      "main": "첫날은 *콩나물국*,\n둘째 날은 무침",
-      "sub": "셋째 날부터는 손이 잘 안 가요",
+      "label": "",
+      "main": "콩나물국",
+      "sub": "속을 개운하게 풀어 주는 맑은 국",
       "page": 2,
-      "pages": 4
+      "pages": 6,
+      "photo": "photos/1202-problem_2.png"
     },
     {
-      "type": "scene",
+      "type": "meal",
       "id": "1202-problem_3",
-      "label": "다들 어떻게 하나요",
-      "main": "남은 콩나물로\n*뭘* 해 먹을지",
-      "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+      "label": "",
+      "main": "콩나물 무침",
+      "sub": "아삭한 식감 그대로, 곁에 두기 좋은 반찬",
       "page": 3,
-      "pages": 4
+      "pages": 6,
+      "photo": "photos/1202-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_4",
+      "label": "",
+      "main": "콩나물 불고기",
+      "sub": "매콤한 양념에 아삭함이 더해진 한 접시",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1202-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_5",
+      "label": "",
+      "main": "초간단 콩나물밥",
+      "sub": "참기름 향으로 고소하게 마무리하는 한 끼",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1202-problem_5.png"
     },
     {
       "type": "end",
-      "id": "1202-problem_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
-      "page": 4,
-      "pages": 4
+      "id": "1202-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1202-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1202-problem_2.png",
+        "photos/1202-problem_3.png",
+        "photos/1202-problem_4.png",
+        "photos/1202-problem_5.png"
+      ]
     },
     {
       "type": "photo",
@@ -64,10 +98,16 @@
     {
       "type": "end",
       "id": "1203-feature_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1203-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     },
     {
       "type": "photo",
@@ -98,10 +138,16 @@
     {
       "type": "end",
       "id": "1204-problem_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1204-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     },
     {
       "type": "photo",
@@ -132,10 +178,16 @@
     {
       "type": "end",
       "id": "1205-feature_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1205-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     },
     {
       "type": "photo",
@@ -166,10 +218,16 @@
     {
       "type": "end",
       "id": "1206-problem_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1206-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     },
     {
       "type": "photo",
@@ -200,10 +258,16 @@
     {
       "type": "end",
       "id": "1207-feature_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1207-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     },
     {
       "type": "photo",
@@ -234,10 +298,16 @@
     {
       "type": "end",
       "id": "1208-problem_4",
-      "main": "오늘 고른 한 끼가\n*다음 끼니*까지",
-      "sub": "즐겁게 잘 챙겨 먹는 저녁\n팔레트키친, 프로필 링크에서",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
       "page": 4,
-      "pages": 4
+      "pages": 4,
+      "photo": "photos/1208-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
     }
   ]
 }

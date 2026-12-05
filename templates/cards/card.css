@@ -251,3 +251,90 @@ body { position: relative; }
   opacity: 0.85;
   white-space: pre-line;
 }
+
+/* 한 장에 한 끼 (사진 전체, 아래쪽 어둡게 깔고 흰 글씨) */
+.meal {
+  padding: 0;
+  background-size: cover;
+  background-position: center top;
+  color: #fff;
+}
+.meal .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,0.38) 66%, rgba(0,0,0,0.72) 100%);
+}
+.meal .copy {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 72px;
+}
+.meal .label {
+  font-size: 34px;
+  font-weight: 600;
+  opacity: 0.85;
+  letter-spacing: -0.01em;
+}
+.meal .main {
+  margin-top: 14px;
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+.meal .main mark {
+  background: none;
+  color: var(--point-light);
+}
+.meal .sub {
+  margin-top: 22px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0.92;
+  white-space: pre-line;
+}
+.meal .foot { margin-top: 56px; }
+.meal .logo { font-size: 30px; opacity: 0.75; }
+.meal .pager { font-size: 28px; color: #fff; opacity: 0.6; }
+
+/* 마지막 장 (2026-12-02 23:05, 사람이 준 참고 카드의 크기와 배치를 따름):
+   사진은 흐리지 않고 어둡게만, 위쪽에 작은 두 줄, 점 세 개, 가운데 반투명 앱 카드. 로고와 쪽수 없음 */
+.endphoto { padding: 0; color: #fff; align-items: center; text-align: center; }
+.endphoto .bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.endphoto .grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.endphoto .grid div { background-size: cover; background-position: center; }
+.endphoto .shade { position: absolute; inset: 0; background: rgba(20, 16, 13, 0.64); }
+.endphoto .main {
+  position: relative; margin-top: 200px;
+  font-size: 44px; font-weight: 700; line-height: 1.42; letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+.endphoto .main mark { background: none; color: inherit; font-weight: 800; }
+.endphoto .dots { position: relative; margin-top: 64px; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+.endphoto .dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
+.endphoto .box {
+  position: relative; margin-top: 64px; width: 880px;
+  display: flex; align-items: center; gap: 30px;
+  padding: 34px 40px;
+  border-radius: 30px;
+  background: rgba(244, 241, 237, 0.9);
+  color: var(--fg); text-align: left;
+}
+.endphoto .icon { width: 138px; height: 138px; flex: none; }
+.endphoto .icon svg { width: 100%; height: 100%; display: block; }
+.endphoto .who { flex: 1; min-width: 0; }
+.endphoto .name { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; }
+.endphoto .desc { margin-top: 12px; font-size: 30px; font-weight: 500; color: #6f665f; }
+.endphoto .btn {
+  flex: none; width: 180px; padding: 18px 0; border-radius: 14px; text-align: center;
+  background: var(--point); color: #fff;
+  font-size: 30px; font-weight: 700;
+}
+
+/* 2026-12-02 23:55 사람: 쪽수(1/6)는 빼고, 로고는 표지에만 작게. 끼니 카드에서는 로고와 쪽수 줄을 숨김 */
+.pager { display: none; }
+.meal .foot { display: none; }

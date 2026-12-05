@@ -20,8 +20,15 @@ publish:
   # "text": link on its own line at the end of the text; Threads also shows it as a preview card. Same result whether
   #         the post is made by API or by hand in the app, so the experiment can mix both. (chosen 2026-12-02)
   # "attachment": clean text, link only as a preview card. API only, so hand-made posts would differ.
-  link_position: text
+  # "reply": the post itself has no link; the app link goes in a reply right under it (owner, 2026-12-03 19:15,
+  #          from 1203-feature on, both conditions). 1202-problem went out with the link in the text.
+  link_position: reply
+  reply_text: "써 보고 싶으면 여기서\n{link}"
   max_links: 5
+  # Topic (shown as a community chip on the post). Fixed for the whole experiment, same for both conditions
+  # (owner, 2026-12-02 20:58, before any numbers). Hand-made posts in the app must pick the same topic.
+  # 1202-problem went out without a topic (posted 20:50, before this was decided).
+  topic_tag: 집밥
 
 review:
   media_metrics: [views, likes, replies, reposts, quotes, shares]

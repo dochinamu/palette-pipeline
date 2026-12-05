@@ -1,0 +1,156 @@
+"""Post one post's text to X (@palettekitchen_) from a week's plan.json, after a typed yes. Or delete one.
+
+    python -m tools.x_post runs/week-20261209 --post 1209-problem --dry   # show what would be sent, send nothing
+    python -m tools.x_post runs/week-20261209 --post 1209-problem         # show, ask yes, post
+    python -m tools.x_post runs/week-20261209 --post 1209-problem --yes   # owner already approved this post in chat
+    python -m tools.x_post runs/week-20261209 --delete 1209-problem       # delete the X post made for this id
+    python -m tools.x_post runs/x-week-20261205 --today --auto            # scheduled run: today's post from
+                                                                          # pipeline.x_week, no typed yes (owner decision
+                                                                          # 2026-12-05 16:00), then a notification
+
+Text: the post's `x_text` if plan.json has one, else its `threads_text`. The app link is the post's own UTM link
+for X (utm_source=x, utm_content=x<MMDD><condition letter>, e.g. x1205f), on its own last line (config/x.yaml publish.link_position).
+X counts Korean as 2 per character and a URL as 23, so long Threads texts need a shorter `x_text`.
+The owner's rules (pipeline.experiment.text_issues) run first; a "block" finding or a text over the limit stops it.
+Result goes to run.json "publish" with channel "x".
+"""
+import argparse
+import sys
+import time
+
+from pipeline.config import load_settings
+from datetime import datetime
+
+from pipeline.experiment import KST, load_plan, log, read_json, text_issues, utm_link, week_dir
+from tools.threads_post import confirm, find_post
+from tools.notify import send as notify
+from tools.x_api import X, weighted_length
+
+AUTO = "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)"
+
+
+def x_content(post_id: str) -> str:
+    """Short utm_content for X: 1205-feature -> x1205f (owner wanted a short link; different from the Threads id)."""
+    day, _, cond = post_id.partition("-")
+    return f"x{day}" if cond == "x" else f"x{day}{cond[:1]}"   # pipeline.x_week posts are <MMDD>-x -> x1205
+
+
+def compose(post: dict, cfg: dict) -> tuple[str, str, str]:
+    """(text to send, body without link, link)."""
+    body = (post.get("x_text") or post.get("threads_text") or "").strip()
+    link = utm_link(x_content(post["id"]), "x")
+    if cfg["link_position"] == "text":
+        return f"{body}\n\n{link}", body, link
+    return body, body, link
+
+
+def check(post: dict, text: str, body: str, cfg: dict) -> tuple[list[dict], int]:
+    issues = text_issues(body)
+    n = weighted_length(text, cfg["url_weight"])
+    if not body:
+        issues.append({"level": "block", "what": "no x_text or threads_text"})
+    if post.get("verdict") == "block":
+        issues.append({"level": "block", "what": "reviewer verdict block (pipeline.x_week)"})
+    if n > cfg["max_weighted"]:
+        issues.append({"level": "block", "what": f"too long for X ({n}/{cfg['max_weighted']}); add a shorter x_text"})
+    return issues, n
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("week")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--post", metavar="POST_ID")
+    g.add_argument("--delete", metavar="POST_ID")
+    g.add_argument("--today", action="store_true", help="the post whose date is today (KST), or --date")
+    ap.add_argument("--dry", action="store_true", help="with --post: show what would be sent, send nothing")
+    ap.add_argument("--yes", dest="approved_in_chat", action="store_true",
+                    help="the owner approved this exact action in chat; skip the typed yes")
+    ap.add_argument("--date", help="with --today: use this YYYY-MM-DD instead of today (KST)")
+    ap.add_argument("--auto", action="store_true", help="scheduled run: no typed yes, notify after (with --today)")
+    args = ap.parse_args()
+
+    week = week_dir(args.week)
+    cfg = load_settings("x")["publish"]
+
+    if args.delete:
+        runlog = week / "run.json"
+        done = [e for e in (read_json(runlog).get("publish", []) if runlog.exists() else [])
+                if e.get("channel") == "x" and e.get("post_id") == args.delete]
+        live = [e for e in done if e.get("status") == "published"
+                and not any(d.get("status") == "deleted" and d.get("tweet_id") == e.get("tweet_id") for d in done)]
+        if not live:
+            sys.exit(f"run.json에 {args.delete}로 올린 X 글이 없어요")
+        e = live[-1]
+        lines = [f"=== X 글 삭제: {args.delete} ===", e.get("url", ""), e.get("text", "")[:200]]
+        if not args.approved_in_chat:
+            print("\n".join(lines))
+            print("\n지우려면 delete 를 입력하세요 (되돌릴 수 없어요): ", end="", flush=True)
+            try:
+                if input().strip() != "delete":
+                    print("취소함.")
+                    return
+            except EOFError:
+                print("취소함.")
+                return
+        ok = X().delete_post(e["tweet_id"])
+        log(week, "publish", {"channel": "x", "post_id": args.delete, "status": "deleted" if ok else "delete_failed",
+                              "tweet_id": e["tweet_id"]})
+        print("지웠어요." if ok else "X가 삭제를 확인해 주지 않았어요. 앱에서 확인해 주세요.")
+        return
+
+    plan = load_plan(week)
+    if args.today:
+        today = args.date or datetime.now(KST).date().isoformat()
+        post = next((p for p in plan["posts"] if p.get("date") == today), None)
+        if not post:
+            if args.auto:
+                notify(f"[X] 오늘({today}) 올릴 글이 {week.name}/plan.json에 없어서 건너뛰었어요.")
+            sys.exit(f"{today} 날짜 글이 plan.json에 없어요")
+    else:
+        post = find_post(plan, args.post)
+    text, body, link = compose(post, cfg)
+    issues, n = check(post, text, body, cfg)
+    lines = [f"=== X 게시 확인: {post['id']} ({post.get('condition', '-')}) ===", "-" * 40, text, "-" * 40,
+             f"링크: {link}", f"길이(X 기준): {n} / {cfg['max_weighted']}"]
+    if issues:
+        lines.append("규칙 점검: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
+    if args.dry:
+        print("\n".join(lines) + "\n\n(--dry: 아무것도 보내지 않았어요)")
+        return
+    if any(i["level"] == "block" for i in issues):
+        print("\n".join(lines))
+        if args.auto:
+            notify(f"[X] {post['id']} 은 점검에 걸려서 올리지 않았어요: "
+                   + ", ".join(i["what"] for i in issues if i["level"] == "block"))
+        sys.exit("block 항목이 있어 게시하지 않아요. plan.json을 고친 뒤 다시 실행하세요.")
+
+    x = X()
+    me = x.me()
+    lines.insert(1, f"계정: @{me.get('username')}")
+    t0 = time.time()
+    if args.auto:
+        print("\n".join(lines) + "\n(자동 게시: " + AUTO + ")")
+    elif args.approved_in_chat:
+        print("\n".join(lines) + "\n(채팅에서 받은 승인으로 게시)")
+    elif not confirm(lines):
+        print("취소함. 아무것도 보내지 않았어요.")
+        return
+    entry = {"channel": "x", "post_id": post["id"], "condition": post.get("condition"), "via": "api", "text": text,
+             "link": link, "human_review_s": round(time.time() - t0, 1),
+             "approved_via": AUTO if args.auto else "chat" if args.approved_in_chat else "terminal",
+             "pattern": post.get("condition")}
+    try:
+        tid = x.create_post(text)
+    except SystemExit as e:
+        log(week, "publish", {**entry, "status": "publish_failed", "error": str(e)})
+        raise
+    url = f"https://x.com/{me.get('username')}/status/{tid}"
+    log(week, "publish", {**entry, "status": "published", "tweet_id": tid, "url": url})
+    print(f"\n게시됨: {url}")
+    notify(f"[X] 올렸어요 ({post['id']}, 패턴 {post.get('condition', '-')})\n{url}\n\n{text}\n\n"
+           f"지우려면: python -m tools.x_post {week.relative_to(week.parents[1])} --delete {post['id']}")
+
+
+if __name__ == "__main__":
+    main()
