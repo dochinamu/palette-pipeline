@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       dry:
-        description: "true = show the post and shot list only (no recording, no posting)"
+        description: "true = record and check the video only, post nothing (see the dochi-video artifact)"
         required: false
         default: "false"
 
@@ -57,11 +57,11 @@ jobs:
             exit 0
           fi
           PID="$(date -d "$D" +%m%d)-x"
-          if python -c "import json,sys; r=json.load(open('$W/run.json')); sys.exit(0 if any(e.get('channel')=='x' and e.get('post_id')=='$PID' and e.get('status')=='published' for e in r.get('publish',[])) else 1)" 2>/dev/null; then
+          if [ "${{ inputs.dry }}" != "true" ] && python -c "import json,sys; r=json.load(open('$W/run.json')); sys.exit(0 if any(e.get('channel')=='x' and e.get('post_id')=='$PID' and e.get('status')=='published' for e in r.get('publish',[])) else 1)" 2>/dev/null; then
             echo "already posted"; exit 0
           fi
           if [ "${{ inputs.dry }}" = "true" ]; then
-            python -m tools.x_post "$W" --product dochi --today --date "$D" --dry
+            python -m tools.x_post "$W" --product dochi --today --date "$D" --video-only
           else
             python -m tools.x_post "$W" --product dochi --today --date "$D" --auto
           fi
