@@ -59,6 +59,7 @@ week:
 # Marketing team (pipeline/x_team.py; owner 2026-12-05 22:47: agents that discuss and check each other, not one line).
 # Calls per week: patterns 1 (skipped if patterns.json exists), writers 2, panel 4, revisions 2, panel 4, editor 1.
 team:
+  # owner 2026-12-06 00:48: first week all Opus (panel included); look at the meeting notes before moving the panel to Sonnet
   model: claude-opus-5-5
   effort: medium
   max_tokens: 16000
