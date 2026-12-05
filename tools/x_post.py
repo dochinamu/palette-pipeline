@@ -104,6 +104,8 @@ def main():
                     help="the owner approved this exact action in chat; skip the typed yes")
     ap.add_argument("--date", help="with --today: use this YYYY-MM-DD instead of today (KST)")
     ap.add_argument("--product", default="palette", help="palette (default) or a config/products/<name>.yaml")
+    ap.add_argument("--video-only", action="store_true",
+                    help="products with video: record and check the video, post nothing (to look at it first)")
     ap.add_argument("--auto", action="store_true", help="scheduled run: no typed yes, notify after (with --today)")
     args = ap.parse_args()
 
@@ -160,6 +162,14 @@ def main():
         lines.append(f"영상: {post.get('app_url')} 촬영 단계 {len(shots.get('steps', []))}개 (게시할 때 찍고 점검)")
         if not shots.get("steps"):
             issues.append({"level": "block", "what": "no shot list (pipeline.x_director)"})
+    if args.video_only and video and post.get("shots"):
+        mp4, checks = make_video(week, post, product)
+        log(week, "stages", {"stage": "x_video", "post_id": post["id"], "checks": checks, "video_only": True})
+        print("\n".join(lines))
+        for c in checks:
+            print(f"영상 {c['take']}차: {c['verdict']} - {c['reasons']}")
+        print(f"영상: {mp4 or '통과한 영상 없음'} (게시 안 함)")
+        return
     if args.dry:
         print("\n".join(lines) + "\n\n(--dry: 아무것도 보내지 않았어요)")
         return
