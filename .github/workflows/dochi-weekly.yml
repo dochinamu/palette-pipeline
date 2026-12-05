@@ -3,8 +3,8 @@
 name: dochi-weekly
 
 on:
-  schedule:
-    - cron: "47 9 * * 0"      # Sunday 09:47 UTC = 18:47 KST; the week starts the next day
+  # owner 2026-12-06 00:50: run Dochi & Co. on X for this one week only (12-06 to 12-12), so no weekly schedule.
+  # To keep it going, put back: schedule: - cron: "47 9 * * 0"  (Sunday 18:47 KST)
   workflow_dispatch:
     inputs:
       start:
