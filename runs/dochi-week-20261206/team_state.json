@@ -5,7 +5,9 @@
     "patterns",
     "write",
     "panel1",
-    "revise"
+    "revise",
+    "panel2",
+    "editor"
   ],
   "patterns": [
     {
@@ -88,7 +90,36 @@
         "common_chars": 3,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a1",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽만 골라 주워 오는 남자친구'라는 아이디어와 '제가 찍은 사진으로 바닥을 깔았어요'가 노트와 맞습니다. '밟으면 바스락해요'로 담백하게 끝나서 톤도 좋습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a1",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'남자친구를 생각하다가'에서 '그런 낙엽만 모아'로 이어지면서 흐름이 자연스러워졌어요. 마지막 '밟으면 바스락해요'도 짧아서 눌러 보고 싶게 만들어요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a1",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "첫 줄 '남자친구를 생각하다가'가 '~다가'로 끝나서, 피드에서 첫 줄만 보면 문장이 끊긴 채로 남아요. 둘째 줄 '그런 낙엽만 모아, 제가 찍은 사진으로'도 쉼표 때문에 조금 덜컹거려요.",
+          "suggestion": "첫 줄을 '100점짜리 낙엽만 골라 주워 오는 남자친구가 있었으면 해서요.'처럼 닫힌 문장으로 바꾸고, 둘째 줄은 '제가 찍은 낙엽 사진으로 그런 바닥을 깔았어요.'로 다듬어 주세요."
+        },
+        "copy": {
+          "cid": "a1",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽만 골라 주워 오는 남자친구'는 앱 고유의 발상입니다. 참고 글의 새벽 2시 서버 알림 장면과는 표현, 농담, 전개 순서 모두 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -141,7 +172,36 @@
         "common_chars": 3,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a2",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'당신을 위해 그런 낙엽만 모아 왔어요'는 태그라인 그대로이고, '제가 직접 찍은 사진으로 깐 낙엽 바닥'도 사실과 맞습니다. 과장이 없습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a2",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽은 어떻게 생겼을까요?'는 스크롤을 멈추게 해요. 다만 '당신을 위해 ~모아 왔어요'의 태그라인 말투와 '제가 직접 찍은 사진으로'의 1인칭이 한 글 안에 섞여서 살짝 덜컹거려요.",
+          "suggestion": "둘째 줄을 '그런 낙엽만 골라 모아 왔어요.'로 바꾸면 목소리가 하나로 맞춰져요."
+        },
+        "growth": {
+          "cid": "a2",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽은 어떻게 생겼을까요?'는 첫 줄만으로도 궁금증이 생기고, '밟아 보세요'로 앱을 열 이유까지 이어져요. 다만 무음 영상이라 바스락 소리는 글에서만 전달돼요.",
+          "suggestion": "원하면 마지막을 '밟아 보세요. 바스락 소리는 직접 밟아야 들려요.'로 바꿔 소리를 여는 이유로 써도 좋아요."
+        },
+        "copy": {
+          "cid": "a2",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽은 어떻게 생겼을까요?'로 여는 질문형은 흔한 형식일 뿐입니다. 참고 글의 'It's 2am. Your phone buzzes.'와 문장이나 소재가 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -194,7 +254,36 @@
         "common_chars": 8,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a3",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'each page with that city's local time', 'you just turn the pages'가 노트와 정확히 맞고, 소문자 위주의 담백한 톤도 잘 지켰습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a3",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'what is someone in another city eating right now?'에서 궁금증이 바로 생기고, 'you just turn the pages.'가 담백하게 끝나서 좋아요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a3",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'what is someone in another city eating right now?'가 첫 줄만으로 서고, 현지 시각 덕분에 '지금' 열어 볼 이유가 생겨요. 'you just turn the pages.'도 페이지 넘기는 영상과 잘 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a3",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'what is someone in another city eating right now?'는 참고 글의 혼자 일하다 AI와 만든 이야기와 표현도 흐름도 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -305,7 +394,36 @@
         "common_chars": 1,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a5",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'마음껏 망설여도 되는 가짜 소스바'는 쓸모를 내세우지 않는 실없는 표현으로 잘 바뀌었고, '그려 둔 소스통에서 하나씩 담아요'도 노트와 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a5",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'마음껏 망설여도 되는 가짜 소스바'가 첫 줄의 망설임을 실없게 받아쳐서 웃겨요. 무엇을 하는 앱인지도 한 번에 이해돼요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a5",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'늘 망설이게 되더라고요'가 공감되는 첫 줄이고, '마음껏 망설여도 되는 가짜 소스바'가 실없는 반전으로 잘 받아 줘요. 마지막 줄도 레시피 고르고 담는 영상과 그대로 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a5",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'마음껏 망설여도 되는 가짜 소스바'는 이 글만의 농담입니다. 참고 글의 '1인빌더 여러분 안녕하세요' 인사글과 닮은 부분이 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -358,7 +476,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'소스바만 따로 만들었어요', '레시피 옆에 두고 담아 보세요'가 앱 설명과 맞고, 반전도 과장 없이 가볍게 읽힙니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a6",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'저는 소스 만드는 시간이 제일 좋던데요'라는 건조한 고백이 공감을 불러요. 다만 첫 줄 '훠궈 먹으러 가는 곳'은 뒤집을 통념이라기보다 당연한 사실이라 반전이 조금 약해요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a6",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'훠궈 먹으러 가는 곳이라고들 하죠'는 반박할 통념으로는 약하지만, '소스 만드는 시간이 제일 좋던데요'로 건조하게 뒤집혀서 웃음 포인트가 살아요. '담아 보세요'로 앱을 열 이유도 분명해요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'소스 만드는 시간이 제일 좋던데요'라는 반전은 이 글만의 것입니다. 참고 글의 자기소개 해시태그 글과 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -411,7 +558,36 @@
         "common_chars": 6,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a7",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'a week later it shows up in your inbox, like a letter from someone across the sea'가 노트의 일주일, 이메일, 바다 건너 설정과 정확히 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a7",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'like a letter from someone across the sea'가 아이디어를 한 번에 그려 줘서 직접 써 보고 싶어져요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a7",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'what if your worry came back to you as someone else's?'가 첫 줄만으로 서요. 타이핑하는 영상과 'write it down'도 맞고, 일주일 뒤 이메일이라는 설정이 직접 써 볼 이유가 돼요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a7",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "질문으로 시작한다는 점만 참고 글의 'Why did AI labs...'와 같습니다. 'came back to you as someone else's' 같은 내용과 표현은 전혀 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -464,7 +640,36 @@
         "common_chars": 5,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a8",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'in a few days'는 태그라인 표현이라 문제없고, 'you get to be the one reading it'으로 닫혀서 고민 해결 앱처럼 읽히지 않습니다. 브랜드 기준으로 문제 될 부분은 없습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a8",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'you get to be the one reading it'으로 끝나서 고민을 해결해 주는 앱처럼 보이지 않는 점이 좋아요. 다만 첫 줄의 격언에서 병으로 넘어가는 부분이 한 박자 늦게 이해돼요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a8",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'advice is easier to give than to take.'는 혼자 읽어도 통하는 첫 줄이고, 'you get to be the one reading it'으로 가볍게 닫혀서 진지한 해결 앱처럼 읽히지 않아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a8",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'advice is easier to give than to take'는 널리 쓰이는 속담입니다. 참고 글의 인디 게임 회고와는 표현도 소재도 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -517,7 +722,36 @@
         "common_chars": 1,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'같이 듣고 싶은 노래', '받은 사람이 초를 불면 노래가 나와요'가 노트의 의도와 기능에 맞고, 생일 앱으로 오해될 여지도 없습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'링크만 툭 보내곤 했어요'가 누구나 해 본 일이라 공감되고, '초를 불면 노래가 나와요'로 아이디어가 바로 전달돼요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a9",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'링크만 툭 보내곤 했어요'가 첫 줄만으로 공감되고, '초를 불면 노래가 나와요'는 초를 부는 영상과 바로 맞물려요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'링크만 툭 보내곤 했어요'에서 케이크 초로 넘어가는 흐름은 이 글만의 것입니다. 참고 글과 문구나 예시가 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -570,7 +804,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a10",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'같은 플레이리스트인데 조금 더 다정해요'는 앱 소개 문구를 자연스럽게 살렸고, '초 하나 불면 노래 하나가 흘러나와요'도 사실과 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a10",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'플레이리스트 링크 하나 보내기'와 '케이크 건네기'의 대비가 첫 줄부터 바로 읽혀요. '초 하나 불면 노래 하나가 흘러나와요'로 끝나는 마무리도 좋아요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a10",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'플레이리스트 링크 하나 보내기.'와 '노래를 초로 꽂은 케이크 건네기.'의 대비가 첫 두 줄에서 바로 읽혀요. '초 하나 불면 노래 하나'도 영상과 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a10",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'같은 플레이리스트인데'가 참고 글의 '같은 연차인데'와 어미가 비슷합니다. 다만 흔한 일상 표현이고 대비 형식만 같을 뿐 내용과 소재는 전혀 달라 베꼈다고 느끼기 어렵습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -623,7 +886,36 @@
         "common_chars": 5,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a11",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'100-point leaves: picked just for you'와 'made from my own photos. step on them. they crunch.'가 태그라인과 노트에 충실하고 톤도 건조하게 좋습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a11",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'picked just for you'의 대비가 깔끔하고, 'step on them. they crunch.'의 짧은 마무리가 탭하고 싶게 만들어요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a11",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'ordinary leaves: you take what you get.'가 대비형으로 깔끔하게 서고, 'step on them. they crunch.'가 밟는 영상과 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a11",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'ordinary leaves / 100-point leaves' 대비는 앱 태그라인에서 나온 것입니다. 참고 글의 민팅 불만 글과 겹치는 데가 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -676,7 +968,36 @@
         "common_chars": 5,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a12",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "남자친구 아이디어와 'from my own photos'는 정확합니다. 'step anywhere'는 바닥 어디든 반응한다는 뜻으로 살짝 넓게 읽힐 수 있지만 큰 문제는 아닙니다.",
+          "suggestion": "더 정확하게 하려면 'step anywhere. it crunches.'를 'step on them. they crunch.'로 바꿔도 좋아요."
+        },
+        "reader": {
+          "cid": "a12",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'a boyfriend who only brings back the perfect leaves'가 바로 웃기고 귀여워요. 'step anywhere. it crunch.'까지 한 번에 읽히는 글이에요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a12",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'a boyfriend who only brings back the perfect leaves'가 첫 줄만으로 아이디어를 다 전해요. 'step anywhere. it crunch'도 짧고 직접 밟아 볼 이유가 돼요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a12",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'a boyfriend who only brings back the perfect leaves'는 앱 고유의 발상입니다. 참고 글의 인디 게임 이야기와 문구나 순서가 닮지 않았습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -729,7 +1050,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'책처럼 넘겨 보게 만들었어요', '그 도시의 지금 시각'이 노트와 맞고, '만들었어요' 말투도 브랜드 톤 그대로입니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'지금 지구 반대편 누군가는 뭘 먹고 있을까요?'가 궁금증을 만들고, '그 도시의 지금 시각'이 그 질문에 깔끔하게 답해 줘요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'지금 지구 반대편 누군가는 뭘 먹고 있을까요?'가 첫 줄로 강하고, '그 도시의 지금 시각'이 지금 열어 볼 이유와 바로 이어져요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'지금 지구 반대편 누군가는 뭘 먹고 있을까요?'는 참고 글의 연봉 차이 목록과 형식도 소재도 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -782,7 +1132,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "a14",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요'는 태그라인 그대로이고, '그 도시 시각과 함께요'도 사실과 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "a14",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요'로 뒤집는 흐름이 자연스러워요. 다만 b13과 도입이 거의 같아서 같은 날 둘 다 나가면 겹쳐 보여요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "a14",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'남의 밥 사진은 재미없다고들 하죠.'가 첫 줄만으로 서고, 태그라인으로 자연스럽게 뒤집혀요. 페이지 넘기는 영상과도 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "a14",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'남의 밥 사진은 재미없다고들 하죠'로 뒤집는 흐름은 이 글만의 것입니다. 참고 글의 'vs' 목록과 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -835,7 +1214,36 @@
         "common_chars": 3,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b1",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'제가 찍은 낙엽 사진 중에 100점만 골라 바닥에 깔았어요'가 노트와 맞습니다. '소리는 직접 밟아 봐야 들려요'는 무음 영상과도 자연스럽게 이어집니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b1",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'소리는 직접 밟아 봐야 들려요'가 무음 영상에서 탭할 이유를 잘 만들어 줘요. 다만 첫 줄 '따로 있을까요' 끝에 물음표가 없어서 살짝 어색하게 읽혀요.",
+          "suggestion": "첫 줄 끝에 물음표를 붙여 '따로 있을까요?'로 써 주세요."
+        },
+        "growth": {
+          "cid": "b1",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'낙엽에도 100점짜리가 따로 있을까요'가 첫 줄만으로 서요. '소리는 직접 밟아 봐야 들려요'는 무음 영상이 줄 수 없는 걸 앱을 열 이유로 바꿔 줘요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b1",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'낙엽에도 100점짜리가 따로 있을까요'의 숫자 100은 참고 글의 'CPU at 100%'와 우연히 같을 뿐입니다. 농담과 맥락은 전혀 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -888,7 +1296,36 @@
         "common_chars": 3,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b2",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'열자마자'를 빼서 노트에 없는 표현이 사라졌고, '그 마음 그대로, 제가 찍은 낙엽 사진으로 바닥을 만들었어요'가 아이디어와 사실을 함께 정확히 전합니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b2",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽만 골라 주워 오는 남자친구.'라는 한 줄로 바로 멈추게 돼요. '밟으면 바삭해요'로 담백하게 끝나는 것도 좋아요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b2",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'100점짜리 낙엽만 골라 주워 오는 남자친구.'는 명사로 끝나도 첫 줄만으로 장면이 그려지고, '밟으면 바삭해요'가 담백하게 닫혀요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b2",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'그 마음 그대로'로 남자친구 발상을 잇는 흐름은 이 글만의 것입니다. 참고 글의 서버 비용 이야기와 닮은 점이 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -963,7 +1400,36 @@
         "common_chars": 10,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b4",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'with each city's local time on the page'가 정확합니다. 'watch me flip through a few'는 업로드 기능을 암시하지 않아서 노트의 금지 사항과도 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b4",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "첫 질문은 좋은데, 'watch me flip through a few.'는 영상 설명에 가까워서 직접 눌러 볼 이유를 주지 못해요.",
+          "suggestion": "마지막 줄을 'turn a page and see what time it is there.'처럼 직접 넘겨 보고 싶게 만드는 말로 바꿔 주세요. 사진 업로드를 암시하는 말은 계속 피해 주세요."
+        },
+        "growth": {
+          "cid": "b4",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "첫 줄은 좋지만 마지막 'watch me flip through a few.'는 영상을 보라는 말이라 앱을 열 이유가 되지 못해요. 업로드 기능처럼 읽히지 않게 고치려는 판단은 맞아요.",
+          "suggestion": "마지막 줄을 'turn a page and see what time it is there.'처럼 업로드 없이 직접 넘겨 보게 하는 권유로 바꿔 주세요."
+        },
+        "copy": {
+          "cid": "b4",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'while you had breakfast'라는 질문과 'watch me flip through a few'는 참고 글의 AI 제작기와 표현이나 순서가 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1016,7 +1482,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b5",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'레시피를 옆에 두고 하나씩 담아 보고 싶었어요', '가짜 소스바'가 노트와 맞고, '레시피 하나 골라서 담아 보세요'도 실제 사용 흐름 그대로입니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b5",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'감으로 섞는 거라고들 하죠'와 '레시피를 옆에 두고'의 대비가 분명해서 앱이 무엇인지 바로 이해돼요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b5",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'감으로 섞는 거라고들 하죠'가 통념형 첫 줄로 서고, 마지막 '레시피 하나 골라서 담아 보세요'가 영상과 앱을 열 이유를 함께 줘요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b5",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'감으로 섞는 거라고들 하죠'라는 통념 제시는 이 글만의 것입니다. 참고 글의 자기소개 글과 관련이 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1069,7 +1564,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'뒷사람 눈치 보며'는 사용자를 놀리지 않는 공감형 농담이고, '먹을 수는 없어요'가 실없는 앱임을 건조하게 짚어 줘서 좋습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'뒷사람 눈치 보며'가 바로 공감되고, '먹을 수는 없어요.'의 건조한 마무리가 웃겨요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'매장에서: 뒷사람 눈치 보며'와 '여기서: 레시피 보면서 천천히'의 대비가 첫 두 줄에서 바로 읽혀요. '먹을 수는 없어요.'의 건조한 마무리도 좋아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b6",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'매장에서 / 여기서' 대비는 참고 글의 'vs' 목록과 형식만 비슷합니다. '뒷사람 눈치'와 '먹을 수는 없어요' 같은 내용은 완전히 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1122,7 +1646,36 @@
         "common_chars": 6,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b7",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'about a week later it comes back by email, as if someone across the sea wrote it'가 노트와 정확히 일치하고 과장이 없습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b7",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "설명은 정확하고 이해도 쉬워요. 다만 마지막 'so your worry returns as someone else's story.'가 바로 앞 문장을 한 번 더 말하는 느낌이에요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b7",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'i made a bottle for worries.'는 짧지만 첫 줄만으로 서요. 다만 마지막 'so your worry returns as someone else's story'는 둘째 줄 내용을 조금 되풀이해요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b7",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'i made a bottle for worries'는 참고 글의 'I wrote a 15-min... breakdown'과 'I made/wrote' 구조만 흔하게 같습니다. 소재와 문구는 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1197,7 +1750,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'받은 사람이 초를 불면 그 노래가 나와요'가 기능 그대로이고, '생일 케이크는 아니에요'가 노트의 의도를 건조하게 잘 살립니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'생일 케이크는 아니에요.'의 건조한 마무리가 웃기면서도 오해를 막아 줘요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'링크로만 보내기엔 좀 아쉬웠어요'가 공감되는 첫 줄이고, '생일 케이크는 아니에요.'가 건조하게 웃기면서 앱의 용도도 바로잡아 줘요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b9",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'생일 케이크는 아니에요'로 건조하게 끝내는 마무리는 이 글만의 것입니다. 참고 글과 겹치는 표현이 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1250,7 +1832,36 @@
         "common_chars": 1,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b10",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'노래 하나가 초 하나예요. 불어서 끄면 그 노래가 재생돼요'는 정확합니다. 다만 누군가에게 건네는 앱이라는 점이 '케이크로 받으면'에만 암시되어 있습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b10",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'노래는 직접 불어 봐야 들려요'가 무음 영상과 잘 맞아서 탭하게 만들어요. 다만 '재생돼요'는 조금 기계적으로 들려요.",
+          "suggestion": "'그 노래가 재생돼요'를 '그 노래가 흘러나와요'로 바꿔 보세요."
+        },
+        "growth": {
+          "cid": "b10",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'플레이리스트를 케이크로 받으면 어떤 기분일까요'가 첫 줄만으로 서고, '노래는 직접 불어 봐야 들려요'가 무음 영상을 앱을 열 이유로 바꿔 줘요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b10",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'플레이리스트를 케이크로 받으면 어떤 기분일까요'는 참고 글의 인사와 해시태그 글과 닮은 데가 없습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1303,7 +1914,36 @@
         "common_chars": 9,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b11",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'most leaves: 60 points, a bit soggy'는 아이디어 안의 가벼운 농담이고, 'my own photos', 'step on a few and they crunch'도 노트와 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b11",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'60 points, a bit soggy.'가 실없이 웃겨서 스크롤을 멈추게 해요. 마무리도 짧고 깔끔해요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b11",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'most leaves: 60 points, a bit soggy.'가 숫자 대비 패턴에 맞고 실없이 웃겨요. 'step on a few'도 여러 장 밟는 영상과 맞아요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b11",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'most leaves: 60 points, a bit soggy'는 이 글만의 농담입니다. 참고 글의 'Why everyone is panicking about Bitcoin'과 표현이 겹치지 않습니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1378,7 +2018,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'자꾸 다음 장을 넘기게 돼요'는 과장 없이 책 넘기기와 맞고, '현지 시각과 함께 책으로 묶었어요'도 사실과 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b13",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'자꾸 다음 장을 넘기게 돼요'가 페이지를 넘기는 영상과 잘 맞아요. 다만 a14와 도입이 겹치니 같은 날 하나만 고르는 게 좋겠어요.",
+          "suggestion": ""
+        },
+        "growth": {
+          "cid": "b13",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'별로 안 궁금하다고들 하죠'에서 '자꾸 다음 장을 넘기게 돼요'로 이어지는 흐름이 페이지 넘기는 영상과 잘 맞아요. 명시적인 권유는 없지만 넘겨 보고 싶은 마음은 충분히 생겨요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b13",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'자꾸 다음 장을 넘기게 돼요'로 뒤집는 흐름은 참고 글의 연봉 'vs' 목록과 표현도 순서도 다릅니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1431,7 +2100,36 @@
         "common_chars": 2,
         "block": false
       },
-      "reviews": {},
+      "reviews": {
+        "brand": {
+          "cid": "b14",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'여기는 밤 11시, 야식. 어딘가는 아침 8시'는 '어딘가'로 예시임이 드러나서 특정 페이지를 약속하지 않습니다. '다음 장은 몇 시일지 넘겨 보세요'도 기능과 맞습니다.",
+          "suggestion": ""
+        },
+        "reader": {
+          "cid": "b14",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'여기는 밤 11시, 야식.'의 대비가 아이디어를 바로 보여 줘요. 다만 '넘겨 보는 책'과 '넘겨 보세요'에서 '넘겨'가 반복돼요.",
+          "suggestion": "앞 문장을 '세계의 밥 사진을 현지 시각과 함께 책으로 묶었어요.'로 바꿔서 '넘겨' 반복을 줄여 주세요."
+        },
+        "growth": {
+          "cid": "b14",
+          "score": 4,
+          "verdict": "pass",
+          "comment": "'여기는 밤 11시, 야식.'과 '어딘가는 아침 8시'의 대비가 첫 두 줄만으로 서고, '다음 장은 몇 시일지 넘겨 보세요'가 앱을 열 이유가 돼요.",
+          "suggestion": ""
+        },
+        "copy": {
+          "cid": "b14",
+          "score": 5,
+          "verdict": "pass",
+          "comment": "'여기는 밤 11시, 야식 / 어딘가는 아침 8시' 대비는 앱의 현지 시각에서 나온 것입니다. 참고 글의 인사글과는 무관합니다.",
+          "suggestion": ""
+        }
+      },
       "history": [
         {
           "round": 1,
@@ -1647,6 +2345,112 @@
     "- b11 수정: 애매했던 영상 설명 줄을 빼고, 몇 장 밟아 보라는 짧은 권유로 끝냈어요.\n  -> most leaves: 60 points, a bit soggy. / these: 100 points, every one. /  / i made a floor out of my own photos of fallen leaves. step on a few and they crunch.",
     "- b13 유지: 모든 분이 통과를 주셨고 페이지 넘기는 영상과도 잘 맞아서 그대로 둘게요.",
     "- b14 수정: 촬영 메모 같던 마지막 줄을 지우고 현지 시각을 궁금하게 만드는 권유로 바꿨어요.\n  -> 여기는 밤 11시, 야식. / 어딘가는 아침 8시, 그 도시의 아침밥. /  / 세계의 밥 사진을 현지 시각과 함께 한 장씩 넘겨 보는 책을 만들었어요. 다음 장은 몇 시일지 넘겨 보세요.",
+    "",
+    "## 4. 패널 2차 평가",
+    "",
+    "### brand guardian for Dochi & Co.",
+    "- a1 5점 [pass] '100점짜리 낙엽만 골라 주워 오는 남자친구'라는 아이디어와 '제가 찍은 사진으로 바닥을 깔았어요'가 노트와 맞습니다. '밟으면 바스락해요'로 담백하게 끝나서 톤도 좋습니다.",
+    "- a2 5점 [pass] '당신을 위해 그런 낙엽만 모아 왔어요'는 태그라인 그대로이고, '제가 직접 찍은 사진으로 깐 낙엽 바닥'도 사실과 맞습니다. 과장이 없습니다.",
+    "- a3 5점 [pass] 'each page with that city's local time', 'you just turn the pages'가 노트와 정확히 맞고, 소문자 위주의 담백한 톤도 잘 지켰습니다.",
+    "- a5 5점 [pass] '마음껏 망설여도 되는 가짜 소스바'는 쓸모를 내세우지 않는 실없는 표현으로 잘 바뀌었고, '그려 둔 소스통에서 하나씩 담아요'도 노트와 맞습니다.",
+    "- a6 5점 [pass] '소스바만 따로 만들었어요', '레시피 옆에 두고 담아 보세요'가 앱 설명과 맞고, 반전도 과장 없이 가볍게 읽힙니다.",
+    "- a7 5점 [pass] 'a week later it shows up in your inbox, like a letter from someone across the sea'가 노트의 일주일, 이메일, 바다 건너 설정과 정확히 맞습니다.",
+    "- a8 4점 [pass] 'in a few days'는 태그라인 표현이라 문제없고, 'you get to be the one reading it'으로 닫혀서 고민 해결 앱처럼 읽히지 않습니다. 브랜드 기준으로 문제 될 부분은 없습니다.",
+    "- a9 5점 [pass] '같이 듣고 싶은 노래', '받은 사람이 초를 불면 노래가 나와요'가 노트의 의도와 기능에 맞고, 생일 앱으로 오해될 여지도 없습니다.",
+    "- a10 5점 [pass] '같은 플레이리스트인데 조금 더 다정해요'는 앱 소개 문구를 자연스럽게 살렸고, '초 하나 불면 노래 하나가 흘러나와요'도 사실과 맞습니다.",
+    "- a11 5점 [pass] '100-point leaves: picked just for you'와 'made from my own photos. step on them. they crunch.'가 태그라인과 노트에 충실하고 톤도 건조하게 좋습니다.",
+    "- a12 4점 [pass] 남자친구 아이디어와 'from my own photos'는 정확합니다. 'step anywhere'는 바닥 어디든 반응한다는 뜻으로 살짝 넓게 읽힐 수 있지만 큰 문제는 아닙니다. 제안: 더 정확하게 하려면 'step anywhere. it crunches.'를 'step on them. they crunch.'로 바꿔도 좋아요.",
+    "- a13 5점 [pass] '책처럼 넘겨 보게 만들었어요', '그 도시의 지금 시각'이 노트와 맞고, '만들었어요' 말투도 브랜드 톤 그대로입니다.",
+    "- a14 5점 [pass] '오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요'는 태그라인 그대로이고, '그 도시 시각과 함께요'도 사실과 맞습니다.",
+    "- b1 5점 [pass] '제가 찍은 낙엽 사진 중에 100점만 골라 바닥에 깔았어요'가 노트와 맞습니다. '소리는 직접 밟아 봐야 들려요'는 무음 영상과도 자연스럽게 이어집니다.",
+    "- b2 5점 [pass] '열자마자'를 빼서 노트에 없는 표현이 사라졌고, '그 마음 그대로, 제가 찍은 낙엽 사진으로 바닥을 만들었어요'가 아이디어와 사실을 함께 정확히 전합니다.",
+    "- b4 5점 [pass] 'with each city's local time on the page'가 정확합니다. 'watch me flip through a few'는 업로드 기능을 암시하지 않아서 노트의 금지 사항과도 맞습니다.",
+    "- b5 5점 [pass] '레시피를 옆에 두고 하나씩 담아 보고 싶었어요', '가짜 소스바'가 노트와 맞고, '레시피 하나 골라서 담아 보세요'도 실제 사용 흐름 그대로입니다.",
+    "- b6 5점 [pass] '뒷사람 눈치 보며'는 사용자를 놀리지 않는 공감형 농담이고, '먹을 수는 없어요'가 실없는 앱임을 건조하게 짚어 줘서 좋습니다.",
+    "- b7 5점 [pass] 'about a week later it comes back by email, as if someone across the sea wrote it'가 노트와 정확히 일치하고 과장이 없습니다.",
+    "- b9 5점 [pass] '받은 사람이 초를 불면 그 노래가 나와요'가 기능 그대로이고, '생일 케이크는 아니에요'가 노트의 의도를 건조하게 잘 살립니다.",
+    "- b10 4점 [pass] '노래 하나가 초 하나예요. 불어서 끄면 그 노래가 재생돼요'는 정확합니다. 다만 누군가에게 건네는 앱이라는 점이 '케이크로 받으면'에만 암시되어 있습니다.",
+    "- b11 5점 [pass] 'most leaves: 60 points, a bit soggy'는 아이디어 안의 가벼운 농담이고, 'my own photos', 'step on a few and they crunch'도 노트와 맞습니다.",
+    "- b13 5점 [pass] '자꾸 다음 장을 넘기게 돼요'는 과장 없이 책 넘기기와 맞고, '현지 시각과 함께 책으로 묶었어요'도 사실과 맞습니다.",
+    "- b14 4점 [pass] '여기는 밤 11시, 야식. 어딘가는 아침 8시'는 '어딘가'로 예시임이 드러나서 특정 페이지를 약속하지 않습니다. '다음 장은 몇 시일지 넘겨 보세요'도 기능과 맞습니다.",
+    "",
+    "### a reader on X who loves finding fun little websites (Korean or English, matching the post's language)",
+    "- a1 4점 [pass] '남자친구를 생각하다가'에서 '그런 낙엽만 모아'로 이어지면서 흐름이 자연스러워졌어요. 마지막 '밟으면 바스락해요'도 짧아서 눌러 보고 싶게 만들어요.",
+    "- a2 4점 [pass] '100점짜리 낙엽은 어떻게 생겼을까요?'는 스크롤을 멈추게 해요. 다만 '당신을 위해 ~모아 왔어요'의 태그라인 말투와 '제가 직접 찍은 사진으로'의 1인칭이 한 글 안에 섞여서 살짝 덜컹거려요. 제안: 둘째 줄을 '그런 낙엽만 골라 모아 왔어요.'로 바꾸면 목소리가 하나로 맞춰져요.",
+    "- a3 5점 [pass] 'what is someone in another city eating right now?'에서 궁금증이 바로 생기고, 'you just turn the pages.'가 담백하게 끝나서 좋아요.",
+    "- a5 5점 [pass] '마음껏 망설여도 되는 가짜 소스바'가 첫 줄의 망설임을 실없게 받아쳐서 웃겨요. 무엇을 하는 앱인지도 한 번에 이해돼요.",
+    "- a6 4점 [pass] '저는 소스 만드는 시간이 제일 좋던데요'라는 건조한 고백이 공감을 불러요. 다만 첫 줄 '훠궈 먹으러 가는 곳'은 뒤집을 통념이라기보다 당연한 사실이라 반전이 조금 약해요.",
+    "- a7 5점 [pass] 'like a letter from someone across the sea'가 아이디어를 한 번에 그려 줘서 직접 써 보고 싶어져요.",
+    "- a8 4점 [pass] 'you get to be the one reading it'으로 끝나서 고민을 해결해 주는 앱처럼 보이지 않는 점이 좋아요. 다만 첫 줄의 격언에서 병으로 넘어가는 부분이 한 박자 늦게 이해돼요.",
+    "- a9 5점 [pass] '링크만 툭 보내곤 했어요'가 누구나 해 본 일이라 공감되고, '초를 불면 노래가 나와요'로 아이디어가 바로 전달돼요.",
+    "- a10 4점 [pass] '플레이리스트 링크 하나 보내기'와 '케이크 건네기'의 대비가 첫 줄부터 바로 읽혀요. '초 하나 불면 노래 하나가 흘러나와요'로 끝나는 마무리도 좋아요.",
+    "- a11 4점 [pass] 'picked just for you'의 대비가 깔끔하고, 'step on them. they crunch.'의 짧은 마무리가 탭하고 싶게 만들어요.",
+    "- a12 5점 [pass] 'a boyfriend who only brings back the perfect leaves'가 바로 웃기고 귀여워요. 'step anywhere. it crunch.'까지 한 번에 읽히는 글이에요.",
+    "- a13 5점 [pass] '지금 지구 반대편 누군가는 뭘 먹고 있을까요?'가 궁금증을 만들고, '그 도시의 지금 시각'이 그 질문에 깔끔하게 답해 줘요.",
+    "- a14 4점 [pass] '오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요'로 뒤집는 흐름이 자연스러워요. 다만 b13과 도입이 거의 같아서 같은 날 둘 다 나가면 겹쳐 보여요.",
+    "- b1 4점 [pass] '소리는 직접 밟아 봐야 들려요'가 무음 영상에서 탭할 이유를 잘 만들어 줘요. 다만 첫 줄 '따로 있을까요' 끝에 물음표가 없어서 살짝 어색하게 읽혀요. 제안: 첫 줄 끝에 물음표를 붙여 '따로 있을까요?'로 써 주세요.",
+    "- b2 5점 [pass] '100점짜리 낙엽만 골라 주워 오는 남자친구.'라는 한 줄로 바로 멈추게 돼요. '밟으면 바삭해요'로 담백하게 끝나는 것도 좋아요.",
+    "- b4 3점 [fix] 첫 질문은 좋은데, 'watch me flip through a few.'는 영상 설명에 가까워서 직접 눌러 볼 이유를 주지 못해요. 제안: 마지막 줄을 'turn a page and see what time it is there.'처럼 직접 넘겨 보고 싶게 만드는 말로 바꿔 주세요. 사진 업로드를 암시하는 말은 계속 피해 주세요.",
+    "- b5 4점 [pass] '감으로 섞는 거라고들 하죠'와 '레시피를 옆에 두고'의 대비가 분명해서 앱이 무엇인지 바로 이해돼요.",
+    "- b6 5점 [pass] '뒷사람 눈치 보며'가 바로 공감되고, '먹을 수는 없어요.'의 건조한 마무리가 웃겨요.",
+    "- b7 4점 [pass] 설명은 정확하고 이해도 쉬워요. 다만 마지막 'so your worry returns as someone else's story.'가 바로 앞 문장을 한 번 더 말하는 느낌이에요.",
+    "- b9 5점 [pass] '생일 케이크는 아니에요.'의 건조한 마무리가 웃기면서도 오해를 막아 줘요.",
+    "- b10 4점 [pass] '노래는 직접 불어 봐야 들려요'가 무음 영상과 잘 맞아서 탭하게 만들어요. 다만 '재생돼요'는 조금 기계적으로 들려요. 제안: '그 노래가 재생돼요'를 '그 노래가 흘러나와요'로 바꿔 보세요.",
+    "- b11 5점 [pass] '60 points, a bit soggy.'가 실없이 웃겨서 스크롤을 멈추게 해요. 마무리도 짧고 깔끔해요.",
+    "- b13 4점 [pass] '자꾸 다음 장을 넘기게 돼요'가 페이지를 넘기는 영상과 잘 맞아요. 다만 a14와 도입이 겹치니 같은 날 하나만 고르는 게 좋겠어요.",
+    "- b14 4점 [pass] '여기는 밤 11시, 야식.'의 대비가 아이디어를 바로 보여 줘요. 다만 '넘겨 보는 책'과 '넘겨 보세요'에서 '넘겨'가 반복돼요. 제안: 앞 문장을 '세계의 밥 사진을 현지 시각과 함께 책으로 묶었어요.'로 바꿔서 '넘겨' 반복을 줄여 주세요.",
+    "",
+    "### growth marketer for a tiny new account",
+    "- a1 3점 [fix] 첫 줄 '남자친구를 생각하다가'가 '~다가'로 끝나서, 피드에서 첫 줄만 보면 문장이 끊긴 채로 남아요. 둘째 줄 '그런 낙엽만 모아, 제가 찍은 사진으로'도 쉼표 때문에 조금 덜컹거려요. 제안: 첫 줄을 '100점짜리 낙엽만 골라 주워 오는 남자친구가 있었으면 해서요.'처럼 닫힌 문장으로 바꾸고, 둘째 줄은 '제가 찍은 낙엽 사진으로 그런 바닥을 깔았어요.'로 다듬어 주세요.",
+    "- a2 4점 [pass] '100점짜리 낙엽은 어떻게 생겼을까요?'는 첫 줄만으로도 궁금증이 생기고, '밟아 보세요'로 앱을 열 이유까지 이어져요. 다만 무음 영상이라 바스락 소리는 글에서만 전달돼요. 제안: 원하면 마지막을 '밟아 보세요. 바스락 소리는 직접 밟아야 들려요.'로 바꿔 소리를 여는 이유로 써도 좋아요.",
+    "- a3 5점 [pass] 'what is someone in another city eating right now?'가 첫 줄만으로 서고, 현지 시각 덕분에 '지금' 열어 볼 이유가 생겨요. 'you just turn the pages.'도 페이지 넘기는 영상과 잘 맞아요.",
+    "- a5 4점 [pass] '늘 망설이게 되더라고요'가 공감되는 첫 줄이고, '마음껏 망설여도 되는 가짜 소스바'가 실없는 반전으로 잘 받아 줘요. 마지막 줄도 레시피 고르고 담는 영상과 그대로 맞아요.",
+    "- a6 4점 [pass] '훠궈 먹으러 가는 곳이라고들 하죠'는 반박할 통념으로는 약하지만, '소스 만드는 시간이 제일 좋던데요'로 건조하게 뒤집혀서 웃음 포인트가 살아요. '담아 보세요'로 앱을 열 이유도 분명해요.",
+    "- a7 4점 [pass] 'what if your worry came back to you as someone else's?'가 첫 줄만으로 서요. 타이핑하는 영상과 'write it down'도 맞고, 일주일 뒤 이메일이라는 설정이 직접 써 볼 이유가 돼요.",
+    "- a8 4점 [pass] 'advice is easier to give than to take.'는 혼자 읽어도 통하는 첫 줄이고, 'you get to be the one reading it'으로 가볍게 닫혀서 진지한 해결 앱처럼 읽히지 않아요.",
+    "- a9 4점 [pass] '링크만 툭 보내곤 했어요'가 첫 줄만으로 공감되고, '초를 불면 노래가 나와요'는 초를 부는 영상과 바로 맞물려요.",
+    "- a10 4점 [pass] '플레이리스트 링크 하나 보내기.'와 '노래를 초로 꽂은 케이크 건네기.'의 대비가 첫 두 줄에서 바로 읽혀요. '초 하나 불면 노래 하나'도 영상과 맞아요.",
+    "- a11 4점 [pass] 'ordinary leaves: you take what you get.'가 대비형으로 깔끔하게 서고, 'step on them. they crunch.'가 밟는 영상과 맞아요.",
+    "- a12 5점 [pass] 'a boyfriend who only brings back the perfect leaves'가 첫 줄만으로 아이디어를 다 전해요. 'step anywhere. it crunch'도 짧고 직접 밟아 볼 이유가 돼요.",
+    "- a13 5점 [pass] '지금 지구 반대편 누군가는 뭘 먹고 있을까요?'가 첫 줄로 강하고, '그 도시의 지금 시각'이 지금 열어 볼 이유와 바로 이어져요.",
+    "- a14 4점 [pass] '남의 밥 사진은 재미없다고들 하죠.'가 첫 줄만으로 서고, 태그라인으로 자연스럽게 뒤집혀요. 페이지 넘기는 영상과도 맞아요.",
+    "- b1 5점 [pass] '낙엽에도 100점짜리가 따로 있을까요'가 첫 줄만으로 서요. '소리는 직접 밟아 봐야 들려요'는 무음 영상이 줄 수 없는 걸 앱을 열 이유로 바꿔 줘요.",
+    "- b2 4점 [pass] '100점짜리 낙엽만 골라 주워 오는 남자친구.'는 명사로 끝나도 첫 줄만으로 장면이 그려지고, '밟으면 바삭해요'가 담백하게 닫혀요.",
+    "- b4 3점 [fix] 첫 줄은 좋지만 마지막 'watch me flip through a few.'는 영상을 보라는 말이라 앱을 열 이유가 되지 못해요. 업로드 기능처럼 읽히지 않게 고치려는 판단은 맞아요. 제안: 마지막 줄을 'turn a page and see what time it is there.'처럼 업로드 없이 직접 넘겨 보게 하는 권유로 바꿔 주세요.",
+    "- b5 4점 [pass] '감으로 섞는 거라고들 하죠'가 통념형 첫 줄로 서고, 마지막 '레시피 하나 골라서 담아 보세요'가 영상과 앱을 열 이유를 함께 줘요.",
+    "- b6 5점 [pass] '매장에서: 뒷사람 눈치 보며'와 '여기서: 레시피 보면서 천천히'의 대비가 첫 두 줄에서 바로 읽혀요. '먹을 수는 없어요.'의 건조한 마무리도 좋아요.",
+    "- b7 4점 [pass] 'i made a bottle for worries.'는 짧지만 첫 줄만으로 서요. 다만 마지막 'so your worry returns as someone else's story'는 둘째 줄 내용을 조금 되풀이해요.",
+    "- b9 5점 [pass] '링크로만 보내기엔 좀 아쉬웠어요'가 공감되는 첫 줄이고, '생일 케이크는 아니에요.'가 건조하게 웃기면서 앱의 용도도 바로잡아 줘요.",
+    "- b10 4점 [pass] '플레이리스트를 케이크로 받으면 어떤 기분일까요'가 첫 줄만으로 서고, '노래는 직접 불어 봐야 들려요'가 무음 영상을 앱을 열 이유로 바꿔 줘요.",
+    "- b11 4점 [pass] 'most leaves: 60 points, a bit soggy.'가 숫자 대비 패턴에 맞고 실없이 웃겨요. 'step on a few'도 여러 장 밟는 영상과 맞아요.",
+    "- b13 4점 [pass] '별로 안 궁금하다고들 하죠'에서 '자꾸 다음 장을 넘기게 돼요'로 이어지는 흐름이 페이지 넘기는 영상과 잘 맞아요. 명시적인 권유는 없지만 넘겨 보고 싶은 마음은 충분히 생겨요.",
+    "- b14 4점 [pass] '여기는 밤 11시, 야식.'과 '어딘가는 아침 8시'의 대비가 첫 두 줄만으로 서고, '다음 장은 몇 시일지 넘겨 보세요'가 앱을 열 이유가 돼요.",
+    "",
+    "### copy watch",
+    "- a1 5점 [pass] '100점짜리 낙엽만 골라 주워 오는 남자친구'는 앱 고유의 발상입니다. 참고 글의 새벽 2시 서버 알림 장면과는 표현, 농담, 전개 순서 모두 겹치지 않습니다.",
+    "- a2 5점 [pass] '100점짜리 낙엽은 어떻게 생겼을까요?'로 여는 질문형은 흔한 형식일 뿐입니다. 참고 글의 'It's 2am. Your phone buzzes.'와 문장이나 소재가 겹치지 않습니다.",
+    "- a3 5점 [pass] 'what is someone in another city eating right now?'는 참고 글의 혼자 일하다 AI와 만든 이야기와 표현도 흐름도 다릅니다.",
+    "- a5 5점 [pass] '마음껏 망설여도 되는 가짜 소스바'는 이 글만의 농담입니다. 참고 글의 '1인빌더 여러분 안녕하세요' 인사글과 닮은 부분이 없습니다.",
+    "- a6 5점 [pass] '소스 만드는 시간이 제일 좋던데요'라는 반전은 이 글만의 것입니다. 참고 글의 자기소개 해시태그 글과 겹치지 않습니다.",
+    "- a7 5점 [pass] 질문으로 시작한다는 점만 참고 글의 'Why did AI labs...'와 같습니다. 'came back to you as someone else's' 같은 내용과 표현은 전혀 다릅니다.",
+    "- a8 5점 [pass] 'advice is easier to give than to take'는 널리 쓰이는 속담입니다. 참고 글의 인디 게임 회고와는 표현도 소재도 겹치지 않습니다.",
+    "- a9 5점 [pass] '링크만 툭 보내곤 했어요'에서 케이크 초로 넘어가는 흐름은 이 글만의 것입니다. 참고 글과 문구나 예시가 겹치지 않습니다.",
+    "- a10 5점 [pass] '같은 플레이리스트인데'가 참고 글의 '같은 연차인데'와 어미가 비슷합니다. 다만 흔한 일상 표현이고 대비 형식만 같을 뿐 내용과 소재는 전혀 달라 베꼈다고 느끼기 어렵습니다.",
+    "- a11 5점 [pass] 'ordinary leaves / 100-point leaves' 대비는 앱 태그라인에서 나온 것입니다. 참고 글의 민팅 불만 글과 겹치는 데가 없습니다.",
+    "- a12 5점 [pass] 'a boyfriend who only brings back the perfect leaves'는 앱 고유의 발상입니다. 참고 글의 인디 게임 이야기와 문구나 순서가 닮지 않았습니다.",
+    "- a13 5점 [pass] '지금 지구 반대편 누군가는 뭘 먹고 있을까요?'는 참고 글의 연봉 차이 목록과 형식도 소재도 다릅니다.",
+    "- a14 5점 [pass] '남의 밥 사진은 재미없다고들 하죠'로 뒤집는 흐름은 이 글만의 것입니다. 참고 글의 'vs' 목록과 겹치지 않습니다.",
+    "- b1 5점 [pass] '낙엽에도 100점짜리가 따로 있을까요'의 숫자 100은 참고 글의 'CPU at 100%'와 우연히 같을 뿐입니다. 농담과 맥락은 전혀 다릅니다.",
+    "- b2 5점 [pass] '그 마음 그대로'로 남자친구 발상을 잇는 흐름은 이 글만의 것입니다. 참고 글의 서버 비용 이야기와 닮은 점이 없습니다.",
+    "- b4 5점 [pass] 'while you had breakfast'라는 질문과 'watch me flip through a few'는 참고 글의 AI 제작기와 표현이나 순서가 겹치지 않습니다.",
+    "- b5 5점 [pass] '감으로 섞는 거라고들 하죠'라는 통념 제시는 이 글만의 것입니다. 참고 글의 자기소개 글과 관련이 없습니다.",
+    "- b6 5점 [pass] '매장에서 / 여기서' 대비는 참고 글의 'vs' 목록과 형식만 비슷합니다. '뒷사람 눈치'와 '먹을 수는 없어요' 같은 내용은 완전히 다릅니다.",
+    "- b7 5점 [pass] 'i made a bottle for worries'는 참고 글의 'I wrote a 15-min... breakdown'과 'I made/wrote' 구조만 흔하게 같습니다. 소재와 문구는 겹치지 않습니다.",
+    "- b9 5점 [pass] '생일 케이크는 아니에요'로 건조하게 끝내는 마무리는 이 글만의 것입니다. 참고 글과 겹치는 표현이 없습니다.",
+    "- b10 5점 [pass] '플레이리스트를 케이크로 받으면 어떤 기분일까요'는 참고 글의 인사와 해시태그 글과 닮은 데가 없습니다.",
+    "- b11 5점 [pass] 'most leaves: 60 points, a bit soggy'는 이 글만의 농담입니다. 참고 글의 'Why everyone is panicking about Bitcoin'과 표현이 겹치지 않습니다.",
+    "- b13 5점 [pass] '자꾸 다음 장을 넘기게 돼요'로 뒤집는 흐름은 참고 글의 연봉 'vs' 목록과 표현도 순서도 다릅니다.",
+    "- b14 5점 [pass] '여기는 밤 11시, 야식 / 어딘가는 아침 8시' 대비는 앱의 현지 시각에서 나온 것입니다. 참고 글의 인사글과는 무관합니다.",
     ""
   ],
   "usage": {
@@ -1685,6 +2489,63 @@
     "revise_b": {
       "input_tokens": 9618,
       "output_tokens": 4083
+    },
+    "panel2_brand": {
+      "input_tokens": 10949,
+      "output_tokens": 4028
+    },
+    "panel2_reader": {
+      "input_tokens": 10970,
+      "output_tokens": 4280
+    },
+    "panel2_growth": {
+      "input_tokens": 10957,
+      "output_tokens": 4765
+    },
+    "panel2_copy": {
+      "input_tokens": 10959,
+      "output_tokens": 2831
+    },
+    "editor": {
+      "input_tokens": 16553,
+      "output_tokens": 2608
+    }
+  },
+  "picks": {
+    "1": {
+      "day": 1,
+      "cid": "b2",
+      "reason": "첫 줄 '100점짜리 낙엽만 골라 주워 오는 남자친구.' 하나로 장면이 서고, 패널이 모두 통과(19점)를 줬어요. 1인칭 제작기 패턴을 한 번 더 시험할 수 있어 b1 대신 골랐어요."
+    },
+    "2": {
+      "day": 2,
+      "cid": "a3",
+      "reason": "패널 전원 만점(20점)이에요. 현지 시각 덕분에 '지금' 열어 볼 이유가 분명해서, 차단된 a4·b3나 마무리 수정 요청을 받은 b4보다 확실히 나아요."
+    },
+    "3": {
+      "day": 3,
+      "cid": "b6",
+      "reason": "'뒷사람 눈치 보며'의 공감과 '먹을 수는 없어요'의 건조한 마무리로 전원 5점(20점)을 받았어요. 대비 숫자형의 첫 사례로도 좋아요."
+    },
+    "4": {
+      "day": 4,
+      "cid": "a7",
+      "reason": "일주일 뒤 이메일, 바다 건너라는 설정을 정확히 담았고 첫 질문만으로도 글이 서요. 그래서 a8·b7보다 점수가 높은 19점이에요."
+    },
+    "5": {
+      "day": 5,
+      "cid": "b9",
+      "reason": "'생일 케이크는 아니에요'가 웃기면서 오해까지 막아 줘서 전원 만점(20점)을 받았어요. 1인칭 제작기의 두 번째 사례예요."
+    },
+    "6": {
+      "day": 6,
+      "cid": "b11",
+      "reason": "'60 points, a bit soggy'가 실없이 웃기고 영상과도 맞는 19점짜리 글이에요. 1일차와 같은 남자친구 발상인 a12 대신, 대비 숫자형의 두 번째 사례로 골랐어요."
+    },
+    "7": {
+      "day": 7,
+      "cid": "a14",
+      "reason": "a13이 더 높지만 2일차 a3와 같은 질문을 되풀이해요. 그래서 태그라인으로 자연스럽게 뒤집는 18점짜리 통념 반박형을 골라, 이 패턴을 주중에 한 번이라도 시험하게 했어요."
     }
   }
 }

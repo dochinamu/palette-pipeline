@@ -1,0 +1,112 @@
+{
+  "run": "dochi-week-20261206",
+  "stages": [
+    {
+      "at": "2026-12-06T00:52:50+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 5216,
+          "output_tokens": 2925
+        },
+        "write_a": {
+          "input_tokens": 4024,
+          "output_tokens": 3860
+        },
+        "write_b": {
+          "input_tokens": 4015,
+          "output_tokens": 4654
+        },
+        "panel1_brand": {
+          "input_tokens": 9991,
+          "output_tokens": 3892
+        },
+        "panel1_reader": {
+          "input_tokens": 10012,
+          "output_tokens": 4931
+        },
+        "panel1_growth": {
+          "input_tokens": 9999,
+          "output_tokens": 5496
+        },
+        "panel1_copy": {
+          "input_tokens": 10001,
+          "output_tokens": 2770
+        },
+        "revise_a": {
+          "input_tokens": 10985,
+          "output_tokens": 3813
+        },
+        "revise_b": {
+          "input_tokens": 9618,
+          "output_tokens": 4083
+        },
+        "panel2_brand": {
+          "input_tokens": 10949,
+          "output_tokens": 4028
+        },
+        "panel2_reader": {
+          "input_tokens": 10970,
+          "output_tokens": 4280
+        },
+        "panel2_growth": {
+          "input_tokens": 10957,
+          "output_tokens": 4765
+        },
+        "panel2_copy": {
+          "input_tokens": 10959,
+          "output_tokens": 2831
+        },
+        "editor": {
+          "input_tokens": 16553,
+          "output_tokens": 2608
+        }
+      },
+      "picked": {
+        "2026-12-06": "b2",
+        "2026-12-07": "a3",
+        "2026-12-08": "b6",
+        "2026-12-09": "a7",
+        "2026-12-10": "b9",
+        "2026-12-11": "b11",
+        "2026-12-12": "a14"
+      }
+    },
+    {
+      "at": "2026-12-06T00:53:58+09:00",
+      "stage": "x_director",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "1206-x": {
+          "input_tokens": 2976,
+          "output_tokens": 385
+        },
+        "1207-x": {
+          "input_tokens": 2948,
+          "output_tokens": 411
+        },
+        "1208-x": {
+          "input_tokens": 5950,
+          "output_tokens": 396
+        },
+        "1209-x": {
+          "input_tokens": 2844,
+          "output_tokens": 613
+        },
+        "1210-x": {
+          "input_tokens": 3494,
+          "output_tokens": 543
+        },
+        "1211-x": {
+          "input_tokens": 2955,
+          "output_tokens": 370
+        },
+        "1212-x": {
+          "input_tokens": 3007,
+          "output_tokens": 447
+        }
+      }
+    }
+  ]
+}
