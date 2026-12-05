@@ -24,7 +24,23 @@ permissions:
   contents: write
 
 jobs:
+  # owner 2026-12-06 00:50: Dochi & Co. on X runs this one week only (12-06 to 12-12); scheduled runs after it stop here.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Seoul date +%F)" \> "2026-12-12" ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "trial week is over"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   post:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
