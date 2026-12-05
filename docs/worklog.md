@@ -510,3 +510,7 @@
   main의 produce/publish 예약이 아직 켜져 있어 매일 돌고 있었음(v2 브랜치에서만 12-02에 끔) → main에서도 예약 끔(수동 실행만).
   X 갱신 토큰은 갱신 때마다 바뀌므로 Actions에서는 GH_PAT으로 Secrets를 새 값으로 덮어씀(tools/x_api.py persist_github_secrets). 로컬 .env 토큰은 그 뒤로 안 맞음.
   기기 레포의 커밋 안 된 변경 전부(Claude outputs/ 제외, .gitignore 따름)를 클라우드 클론에서 커밋해 push. 기기에서는 git이 GitHub 인증을 못 하고 잠금 파일을 못 지워서.
+- 23:44~23:56(12-05) Actions 첫 실행. x-weekly 1회차는 Secrets의 X 갱신 토큰이 예전 값이라 실패(맥에서 21:47에 이미 갱신됨) → 사람이 .env 값으로 바꾼 뒤 2회차 성공:
+  정찰, 팀 회의(meeting.md 374줄, 7일치 모두 고름), 결과 커밋 7dba390. 사람 "올려" 뒤 x-daily 수동 실행으로 1205-x 게시 https://x.com/palettekitchen_/status/2129228111715729465 .
+  이때 Actions가 X 토큰을 갱신하고 GH_PAT으로 Secrets에 저장함(오류 없음). 맥 .env의 X 토큰은 이제 안 맞음, X 명령은 Actions로만.
+  남은 것: 텔레그램 키(알림이 지금은 로그에만), 맥 레포 git pull.
