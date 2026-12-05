@@ -322,6 +322,126 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T01:37:52+09:00",
+      "stage": "x_video",
+      "post_id": "1206-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 674
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 400
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 520,
+              "y": 1050
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 700,
+              "x2": 570,
+              "y2": 800,
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 480,
+              "y": 300
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 250,
+              "y": 1100
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 500,
+              "x2": 180,
+              "y2": 620,
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에 '100점 낙엽' 시작 화면과 '밟아보기' 버튼이 보이고, 스틸 2~6에는 낙엽 사진 바닥과 가운데의 옅은 밟은 자국이 보여 앱이 사용되는 장면이 담겨 있습니다. 오류나 개인정보 노출은 없지만, 스틸 2~6이 거의 같아 움직임이 적고 무음이라 바삭한 소리는 전해지지 않습니다.",
+          "usage": {
+            "input_tokens": 6667,
+            "output_tokens": 891,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0446902
+          }
+        }
+      ]
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-06T01:37:55+09:00",
+      "channel": "x",
+      "post_id": "1206-x",
+      "condition": "1인칭 제작기",
+      "via": "api",
+      "text": "100점짜리 낙엽만 골라 주워 오는 남자친구.\n\n그 마음 그대로, 제가 찍은 낙엽 사진으로 바닥을 만들었어요.\n\n밟으면 바삭해요.\n\nhttps://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1206",
+      "link": "https://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1206",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "1인칭 제작기",
+      "video": "video/1206-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129253948234350906",
+      "url": "https://x.com/booreokjam1/status/2129253948234350906"
     }
   ]
 }
