@@ -121,8 +121,34 @@ class X:
     def me(self) -> dict:
         return self._call("GET", "me", "/2/users/me").get("data", {})
 
-    def create_post(self, text: str) -> str:
-        return self._call("POST", "create post", "/2/tweets", json={"text": text})["data"]["id"]
+    def create_post(self, text: str, media_ids: list[str] | None = None) -> str:
+        body = {"text": text}
+        if media_ids:
+            body["media"] = {"media_ids": media_ids}
+        return self._call("POST", "create post", "/2/tweets", json=body)["data"]["id"]
+
+    def upload_video(self, path, category: str = "tweet_video", chunk: int = 4 * 1024 * 1024, sleep=None) -> str:
+        """v2 chunked upload (docs.x.com media quickstart, read 2026-12-06): initialize (JSON), append (multipart
+        media + segment_index), finalize, then poll status until succeeded. Needs the media.write scope."""
+        import time
+        from pathlib import Path
+        sleep = sleep or time.sleep
+        data = Path(path).read_bytes()
+        mid = self._call("POST", "media init", "/2/media/upload/initialize",
+                         json={"media_type": "video/mp4", "total_bytes": len(data), "media_category": category})["data"]["id"]
+        for i in range(0, len(data), chunk):
+            self._call("POST", "media append", f"/2/media/upload/{mid}/append",
+                       data={"segment_index": str(i // chunk)}, files={"media": ("chunk.mp4", data[i:i + chunk], "video/mp4")})
+        info = (self._call("POST", "media finalize", f"/2/media/upload/{mid}/finalize").get("data") or {}).get("processing_info")
+        for _ in range(60):
+            if not info or info.get("state") == "succeeded":
+                return mid
+            if info.get("state") == "failed":
+                raise XError(f"media processing failed: {(info.get('error') or {}).get('message', '')}")
+            sleep(max(1, int(info.get("check_after_secs") or 2)))
+            info = (self._call("GET", "media status", "/2/media/upload",
+                               params={"command": "STATUS", "media_id": mid}).get("data") or {}).get("processing_info")
+        raise XError("media processing did not finish in time")
 
     def delete_post(self, tweet_id: str) -> bool:
         return bool(self._call("DELETE", "delete post", f"/2/tweets/{tweet_id}").get("data", {}).get("deleted"))

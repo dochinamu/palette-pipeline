@@ -75,6 +75,12 @@ X 참고 글 정찰 → 마케팅 팀 회의(카피라이터 2, 패널 4: 브랜
 Secrets: ANTHROPIC_API_KEY, X_OAUTH2_ACCESS_TOKEN, X_OAUTH2_REFRESH_TOKEN, X_CLIENT_ID, X_CLIENT_SECRET, GH_PAT(이 레포 Secrets 쓰기, X가 갱신 토큰을 바꿀 때마다 새 값을 저장),
 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID(없으면 알림은 로그에만). Actions가 X 토큰을 갱신하면 로컬 .env의 X 토큰은 더 이상 안 맞는다.
 
+### Dochi & Co. (다른 X 계정, 2026-12-06~)
+같은 팀을 config/products/dochi.yaml로 돌린다(앱 5개를 날마다 돌아가며, 한국어/영어 번갈아, 글마다 앱 화면 녹화). 명세 docs/tasks/dochi_x.md.
+`dochi-weekly`(일 18:47): 정찰 → 팀 회의 → 디렉터(pipeline/x_director.py, 앱 첫 화면을 보고 촬영 순서) / `dochi-daily`(매일 21:07): tools/screen_record.py로 세로 녹화 →
+영상 점검 에이전트 → X 동영상 업로드 → 게시 → 알림. 영상은 Actions 실행의 artifact(dochi-video, 14일)로 볼 수 있다. 계정 토큰은 `python -m tools.x_auth --product dochi`.
+앱 메모(꼭 보여 줄 것)는 dochi.yaml apps[].notes, 말투 메모는 config/x_voice_dochi.md "사람", 참고 글은 docs/references/x/manual_dochi.md.
+
 ## 설정과 규칙
 
 | 파일 | 내용 |

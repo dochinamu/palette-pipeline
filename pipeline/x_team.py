@@ -25,6 +25,7 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel
 
+from pipeline import product as prod
 from pipeline.config import ROOT, load_settings
 from pipeline.experiment import cfg as exp_cfg
 from pipeline.experiment import log, now_iso, read_json, text_issues, write_json
@@ -121,27 +122,27 @@ def _parallel(jobs: list):
         return {k: f.result() for k, f in futs.items()}
 
 
-def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages: int | None = None) -> dict | None:
+def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages: int | None = None,
+        product: dict | None = None) -> dict | None:
     """Run the meeting from where team_state.json left off. max_stages=1 runs one stage and returns None unless the
     meeting finished (pipeline.x_team --step), so each command stays short. Returns the plan when done."""
     xcfg = xcfg or load_settings("x")
-    wcfg, tcfg, pub = xcfg["week"], xcfg["team"], xcfg["publish"]
+    ctx = prod.context(product, start, days)
+    voice = (product or {}).get("voice_file", "config/x_voice.md")
+    wcfg, tcfg, pub = xcfg["week"], ctx["team"], xcfg["publish"]
     refs_path = week / "x_refs.json"
     if not refs_path.exists():
         sys.exit(f"{refs_path} 이 없어요. 먼저 python -m pipeline.x_scout --week {start} 을 돌리세요.")
     refs = [r for r in read_json(refs_path).get("posts", []) if r.get("text")]
     if not refs:
         sys.exit("x_refs.json에 원문이 있는 참고 글이 없어요.")
-    wp = exp_cfg()["week_plan"]
     lcfg = {"model": tcfg["model"], "effort": tcfg["effort"], "max_tokens": tcfg["max_tokens"]}
     prm = {k: prompt_body(v) for k, v in tcfg["prompts"].items()}
     by_id = {r["id"]: r for r in refs}
     blocking = tcfg["blocking_roles"]
     dates = [start + timedelta(days=i) for i in range(days)]
-    days_txt = "\n".join(f"- Day {i + 1}: {d}" for i, d in enumerate(dates))
-    common = dict(app_description=wp["app_description"].strip(),
-                  app_menus="\n".join(f"- {m}" for m in wp.get("app_menus") or []) or "(none)",
-                  brand_rules=brand_rules_for_posts())
+    days_txt = ctx["days_txt"]
+    common = dict(app_description=ctx["app_description"], app_menus=ctx["app_menus"], brand_rules=ctx["brand_rules"])
     max_chars = wcfg["max_draft_weighted"] // 2
 
     state_file = week / "team_state.json"
@@ -208,7 +209,7 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
                 sys.exit("서로 다른 계정 3곳 이상에 보이는 패턴이 없어요. 참고 글을 더하세요.")
             st["patterns"] = pats
             write_json(pat_file, {"made_at": now_iso(), "patterns": pats})
-            write_voice(pats, now_iso())
+            write_voice(pats, now_iso(), voice)
         elif stage == "write":
             minutes.extend(["## 0. 리서처: 이번 주 패턴", ""]
                            + [f"- {p['name']} (계정 {p['authors']}곳): {p['skeleton']}" for p in st["patterns"]]
@@ -216,8 +217,8 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
             pat_view = json.dumps([{k: p[k] for k in ("name", "first_line", "structure", "product_mention", "ending",
                                                       "skeleton")} for p in st["patterns"]], ensure_ascii=False, indent=1)
             res = _parallel([(w["key"], (lambda w=w: call(lcfg, prm["writer"].format(
-                **common, role=w["role"], angle=w["angle"], avoid_words=", ".join(wp.get("avoid_words") or []) or "(none)",
-                patterns=pat_view, owner_notes=owner_notes(refs), days=days_txt,
+                **common, role=w["role"], angle=w["angle"], avoid_words=ctx["avoid_words"],
+                patterns=pat_view, owner_notes=owner_notes(refs, voice), days=days_txt,
                 n=tcfg["candidates_per_writer_per_day"], max_chars=max_chars), Drafts))) for w in tcfg["writers"]])
             for w in tcfg["writers"]:
                 parsed, usage[f"write_{w['key']}"] = res[w["key"]]
@@ -296,24 +297,30 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
         save()
         ran += 1
 
-    return finish(week, start, dates, st, tcfg, blocking)
+    return finish(week, start, dates, st, tcfg, blocking, product, ctx["day_meta"])
 
 
-def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list) -> dict:
+def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list, product: dict | None = None,
+           day_meta: list | None = None) -> dict:
     cands, minutes = st["cands"], st["minutes"]
     picks = {int(k): v for k, v in (st.get("picks") or {}).items()}
     chosen = enforce(picks, cands, len(dates), blocking)
     posts, skipped, decision = [], [], ["## 5. 편집장 결정", ""]
-    for d, (c, reason) in zip(dates, chosen):
+    day_meta = day_meta or [None] * len(dates)
+    for d, (c, reason), meta in zip(dates, chosen, day_meta):
         if c is None:
             skipped.append(d.isoformat())
             decision.append(f"- {d}: 올리지 않음. {reason}")
             continue
-        posts.append({"id": f"{d:%m%d}-x", "date": d.isoformat(), "condition": c["pattern"], "x_text": c["text"],
-                      "fact": c["fact"], "verdict": "pass", "panel_avg": avg_score(c), "editor_reason": reason,
-                      "chosen_from": c["cid"], "issues": [], "originality": c["originality"]})
+        pid = f"{d:%m%d}-x"
+        post = {"id": pid, "date": d.isoformat(), "condition": c["pattern"], "x_text": c["text"],
+                "fact": c["fact"], "verdict": "pass", "panel_avg": avg_score(c), "editor_reason": reason,
+                "chosen_from": c["cid"], "issues": [], "originality": c["originality"]}
+        if meta:   # products with one app per day (config/products/*.yaml)
+            post.update(app=meta["slug"], app_url=meta["url"], lang=meta["lang"], link=prod.link(product, pid, meta))
+        posts.append(post)
         decision.append(f"- {d}: {c['cid']} ({c['pattern']}, 패널 평균 {avg_score(c)}). {reason}")
-    plan = {"week": start.isoformat(), "kind": "x", "made_at": now_iso(),
+    plan = {"week": start.isoformat(), "kind": "x", "product": (product or {}).get("key", "palette"), "made_at": now_iso(),
             "source": "pipeline/x_team.py, " + ", ".join(tcfg["prompts"].values()) + f", {tcfg['model']}",
             "patterns": st["patterns"], "posts": posts, "skipped_days": skipped, "candidates": cands}
     write_json(week / "plan.json", plan)
@@ -322,7 +329,7 @@ def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list)
                                      + "\n".join(minutes + decision) + "\n", encoding="utf-8")
     log(week, "stages", {"stage": "x_team", "model": tcfg["model"], "usage": st["usage"],
                          "picked": {p["date"]: p["chosen_from"] for p in posts}})
-    register_hypothesis(plan)
+    register_hypothesis(plan, label="Dochi X" if product else "X", utm="d<MMDD>" if product else "x<MMDD>")
     return plan
 
 
@@ -331,7 +338,8 @@ def render_md(plan: dict) -> str:
          "패턴: " + ", ".join(f"{p['name']}(계정 {p['authors']}곳)" for p in plan["patterns"]), "",
          "회의 과정은 meeting.md", "", "## 고른 글", ""]
     for p in plan["posts"]:
-        L += [f"### {p['date']} {p['id']} (패턴: {p['condition']}, 패널 평균 {p['panel_avg']}, {p['chosen_from']})", "",
+        L += [f"### {p['date']} {p['id']} (패턴: {p['condition']}, 패널 평균 {p['panel_avg']}, {p['chosen_from']})"
+              + (f" [{p['app']}, {p['lang']}]" if p.get("app") else ""), "",
               p["x_text"], "", f"편집장: {p['editor_reason']}", ""]
     if plan["skipped_days"]:
         L += [f"올리지 않는 날: {', '.join(plan['skipped_days'])}", ""]
@@ -342,15 +350,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--start", required=True, help="first posting day, YYYY-MM-DD (same as x_scout --week)")
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--product", default="palette", help="palette (default) or a config/products/<name>.yaml")
     ap.add_argument("--step", action="store_true",
                     help="run only the next stage and stop (state in team_state.json); run again to continue")
     a = ap.parse_args()
     start = date.fromisoformat(a.start)
-    week = x_week_dir(start)
+    product = prod.load(a.product)
+    week = prod.week_dir(product, start)
     if (week / "plan.json").exists():
         sys.exit(f"{week.name}/plan.json 이 이미 있어요. 다시 만들려면 plan.json과 team_state.json 이름을 바꾼 뒤 실행하세요.")
     from pipeline.reels_common import call_claude
-    plan = run(week, start, a.days, call_claude, max_stages=1 if a.step else None)
+    plan = run(week, start, a.days, call_claude, max_stages=1 if a.step else None, product=product)
     if plan is None:
         st = read_json(week / "team_state.json")
         left = [s for s in STAGES if s not in st["done"]]

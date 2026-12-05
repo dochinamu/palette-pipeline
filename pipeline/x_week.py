@@ -132,8 +132,8 @@ def pick(day_options: list[list[dict]]) -> list[dict | None]:
     return out
 
 
-def write_voice(patterns: list[dict], made: str) -> None:
-    path = ROOT / "config" / "x_voice.md"
+def write_voice(patterns: list[dict], made: str, rel: str = "config/x_voice.md") -> None:
+    path = ROOT / rel
     text = path.read_text(encoding="utf-8") if path.exists() else "# X 글 패턴\n\n## 사람\n\n## 자동\n"
     head = text.split("\n## 자동", 1)[0].rstrip() + "\n\n## 자동\n"
     lines = [f"({made}, pipeline.x_week)", ""]
@@ -144,8 +144,8 @@ def write_voice(patterns: list[dict], made: str) -> None:
     path.write_text(head + "\n".join(lines), encoding="utf-8")
 
 
-def owner_notes(refs: list[dict]) -> str:
-    path = ROOT / "config" / "x_voice.md"
+def owner_notes(refs: list[dict], rel: str = "config/x_voice.md") -> str:
+    path = ROOT / rel
     mine = ""
     if path.exists():
         t = path.read_text(encoding="utf-8")
@@ -276,10 +276,10 @@ def render_md(plan: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def register_hypothesis(plan: dict) -> None:
+def register_hypothesis(plan: dict, label: str = "X", utm: str = "x<MMDD>") -> None:
     """Append this week's pattern hypothesis to docs/hypotheses.md before any of its posts go out."""
     path = ROOT / "docs" / "hypotheses.md"
-    mark = f"### X 패턴 주간 {plan['week']}"
+    mark = f"### {label} 패턴 주간 {plan['week']}"
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     if mark in text:
         return
@@ -293,7 +293,7 @@ def register_hypothesis(plan: dict) -> None:
         "", mark, f"- 적은 때: {plan['made_at']} (pipeline.x_week, 게시 전)",
         "- 가설: 이번 주 패턴 중 X 노출 1,000회당 앱에 들어온 사람이 가장 많은 패턴이 있다(다음 주에 그 패턴을 늘려 다시 본다)",
         "- 패턴별 글 수: " + ", ".join(f"{k} {v}" for k, v in counts.items()),
-        "- 숫자: X 노출은 게시 48~60시간 첫 리뷰 값, 방문은 utm_content x<MMDD> 게시 48시간 안. 글이 2개 미만인 패턴은 판정 안 함",
+        f"- 숫자: X 노출은 게시 48~60시간 첫 리뷰 값, 방문은 utm_content {utm} 게시 48시간 안. 글이 2개 미만인 패턴은 판정 안 함",
         "- 판정: 1등 패턴이 2등의 1.5배 이상이면 '앞섬', 아니면 '차이 없음'. 방문 합이 3명 이하면 방향만 적음",
     ]
     path.write_text(text.rstrip("\n") + "\n" + "\n".join(block) + "\n", encoding="utf-8")

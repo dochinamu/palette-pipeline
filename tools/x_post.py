@@ -23,6 +23,10 @@ from datetime import datetime
 
 from pipeline.experiment import KST, load_plan, log, read_json, text_issues, utm_link, week_dir
 from tools.threads_post import confirm, find_post
+from pydantic import BaseModel
+
+from pipeline import product as prod
+from pipeline.x_week import prompt_body
 from tools.notify import send as notify
 from tools.x_api import X, weighted_length
 
@@ -38,7 +42,7 @@ def x_content(post_id: str) -> str:
 def compose(post: dict, cfg: dict) -> tuple[str, str, str]:
     """(text to send, body without link, link)."""
     body = (post.get("x_text") or post.get("threads_text") or "").strip()
-    link = utm_link(x_content(post["id"]), "x")
+    link = post.get("link") or utm_link(x_content(post["id"]), "x")   # products set their own link (pipeline/product.py)
     if cfg["link_position"] == "text":
         return f"{body}\n\n{link}", body, link
     return body, body, link
@@ -56,6 +60,38 @@ def check(post: dict, text: str, body: str, cfg: dict) -> tuple[list[dict], int]
     return issues, n
 
 
+class VideoCheck(BaseModel):
+    verdict: str
+    reasons: str
+
+
+def make_video(week, post: dict, product: dict, record=None, frames=None, check_call=None, tries: int = 2):
+    """Record the post's shot list, let the video check agent look at stills; one more take on "retry".
+    Returns (mp4 path or None, list of check results)."""
+    from tools import screen_record as sr
+    record, frames = record or sr.record, frames or sr.frames
+    if check_call is None:
+        from tools.claude_vision import call_with_images as check_call
+    d = product["director"]
+    team = load_settings("x")["team"]
+    lcfg = {"model": team["model"], "effort": team["effort"], "max_tokens": 4000}
+    tpl = prompt_body(d["check_prompt"])
+    app = next(a for a in product["apps"] if a["slug"] == post["app"])
+    results = []
+    for k in range(tries):
+        mp4 = week / "video" / f"{post['id']}_{k + 1}.mp4"
+        record(post["app_url"], post["shots"]["steps"], mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"])
+        stills = frames(mp4, week / "video" / f"{post['id']}_{k + 1}_frames", 6)
+        parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills)),
+                                   stills, VideoCheck)
+        results.append({"take": k + 1, "verdict": parsed.verdict, "reasons": parsed.reasons, "usage": usage})
+        if parsed.verdict == "pass":
+            return mp4, results
+        if parsed.verdict == "block":
+            break
+    return None, results
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("week")
@@ -67,11 +103,14 @@ def main():
     ap.add_argument("--yes", dest="approved_in_chat", action="store_true",
                     help="the owner approved this exact action in chat; skip the typed yes")
     ap.add_argument("--date", help="with --today: use this YYYY-MM-DD instead of today (KST)")
+    ap.add_argument("--product", default="palette", help="palette (default) or a config/products/<name>.yaml")
     ap.add_argument("--auto", action="store_true", help="scheduled run: no typed yes, notify after (with --today)")
     args = ap.parse_args()
 
     week = week_dir(args.week)
     cfg = load_settings("x")["publish"]
+    product = prod.load(args.product)
+    pre = prod.prefix(product)
 
     if args.delete:
         runlog = week / "run.json"
@@ -93,7 +132,7 @@ def main():
             except EOFError:
                 print("취소함.")
                 return
-        ok = X().delete_post(e["tweet_id"])
+        ok = X(prefix=pre).delete_post(e["tweet_id"])
         log(week, "publish", {"channel": "x", "post_id": args.delete, "status": "deleted" if ok else "delete_failed",
                               "tweet_id": e["tweet_id"]})
         print("지웠어요." if ok else "X가 삭제를 확인해 주지 않았어요. 앱에서 확인해 주세요.")
@@ -115,6 +154,12 @@ def main():
              f"링크: {link}", f"길이(X 기준): {n} / {cfg['max_weighted']}"]
     if issues:
         lines.append("규칙 점검: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
+    video = bool(product and product.get("video"))
+    if video:
+        shots = post.get("shots") or {}
+        lines.append(f"영상: {post.get('app_url')} 촬영 단계 {len(shots.get('steps', []))}개 (게시할 때 찍고 점검)")
+        if not shots.get("steps"):
+            issues.append({"level": "block", "what": "no shot list (pipeline.x_director)"})
     if args.dry:
         print("\n".join(lines) + "\n\n(--dry: 아무것도 보내지 않았어요)")
         return
@@ -125,7 +170,7 @@ def main():
                    + ", ".join(i["what"] for i in issues if i["level"] == "block"))
         sys.exit("block 항목이 있어 게시하지 않아요. plan.json을 고친 뒤 다시 실행하세요.")
 
-    x = X()
+    x = X(prefix=pre)
     me = x.me()
     lines.insert(1, f"계정: @{me.get('username')}")
     t0 = time.time()
@@ -140,16 +185,28 @@ def main():
              "link": link, "human_review_s": round(time.time() - t0, 1),
              "approved_via": AUTO if args.auto else "chat" if args.approved_in_chat else "terminal",
              "pattern": post.get("condition")}
+    media = None
+    if video:
+        mp4, checks = make_video(week, post, product)
+        log(week, "stages", {"stage": "x_video", "post_id": post["id"], "checks": checks})
+        if not mp4:
+            why = "; ".join(f"{c['take']}차 {c['verdict']}: {c['reasons']}" for c in checks)
+            if args.auto:
+                notify(f"[X {product['name']}] {post['id']} 영상 점검을 통과하지 못해 올리지 않았어요. {why}")
+            sys.exit("영상 점검을 통과하지 못해 게시하지 않아요: " + why)
+        media = [x.upload_video(mp4)]
+        entry["video"] = str(mp4.relative_to(week))
     try:
-        tid = x.create_post(text)
+        tid = x.create_post(text, media_ids=media)
     except SystemExit as e:
         log(week, "publish", {**entry, "status": "publish_failed", "error": str(e)})
         raise
     url = f"https://x.com/{me.get('username')}/status/{tid}"
     log(week, "publish", {**entry, "status": "published", "tweet_id": tid, "url": url})
     print(f"\n게시됨: {url}")
-    notify(f"[X] 올렸어요 ({post['id']}, 패턴 {post.get('condition', '-')})\n{url}\n\n{text}\n\n"
-           f"지우려면: python -m tools.x_post {week.relative_to(week.parents[1])} --delete {post['id']}")
+    notify(f"[X{' ' + product['name'] if product else ''}] 올렸어요 ({post['id']}, 패턴 {post.get('condition', '-')})\n{url}\n\n{text}\n\n"
+           f"지우려면: python -m tools.x_post {week.relative_to(week.parents[1])} --delete {post['id']}"
+           + (f" --product {product['key']}" if product else ""))
 
 
 if __name__ == "__main__":

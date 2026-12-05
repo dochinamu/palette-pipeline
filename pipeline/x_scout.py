@@ -123,13 +123,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--week", required=True, help="first posting day of the X week, YYYY-MM-DD")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--product", default="palette", help="palette (default) or a config/products/<name>.yaml")
     a = ap.parse_args()
-    cfg = load_settings("x")["scout"]
+    from pipeline import product as prod
+    product = prod.load(a.product)
+    cfg = dict(load_settings("x")["scout"])
+    manual = MANUAL
+    if product:
+        cfg["queries"] = product["scout"]["queries"]
+        manual = ROOT / product.get("manual_refs", "docs/references/x/manual.md")
     start = date.fromisoformat(a.week)
-    week = x_week_dir(start)
-    n_manual = len(manual_refs())
+    week = prod.week_dir(product, start)
+    n_manual = len(manual_refs(manual))
     if a.dry_run:
-        print(f"사람이 고른 링크: {n_manual}개 (docs/references/x/manual.md)")
+        print(f"사람이 고른 링크: {n_manual}개 ({manual.relative_to(ROOT)})")
         if cfg.get("search"):
             print("자동 검색: 켜짐")
             for q in cfg["queries"]:
@@ -144,7 +151,8 @@ def main():
     from tools.x_api import X
     for f in prune_old_text(cfg["keep_text_days"], datetime.now(KST).date()):
         print(f"  {f}: {cfg['keep_text_days']}일 지난 원문 지움(숫자는 남김)")
-    data = run(week, X(), cfg)
+    reader = (product or {}).get("scout_account_prefix") or prod.prefix(product)   # reading needs any of our accounts
+    data = run(week, X(prefix=reader), cfg, manual_path=manual)
     print(f"읽은 글 {data['posts_read']}개 (약 ${data['est_cost_usd']}), 고른 글 {len(data['posts'])}개")
     for p in data["posts"][:10]:
         m = p["metrics"]

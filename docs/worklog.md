@@ -521,3 +521,8 @@
   tools/x_auth.py(브라우저 로그인 PKCE로 계정 토큰 받기, media.write 포함; 콘솔 토큰 버튼엔 media.write가 없고 개발자 본인 계정만 됨),
   tools/x_api.X(prefix=) 계정 선택(X_ / X_DOCHI_). 테스트 45개 통과.
 - 남은 것: 사람이 Dochi X 계정 만들고 x_auth 실행 → 녹화, 연출, 업로드, 제품 설정 구현.
+- 00:20~00:50(12-06) Dochi 구현: pipeline/product.py(제품 설정, 날짜별 앱과 언어, 링크 d<MMDD>), config/products/dochi.yaml(앱 5개와 메모, 누르면 안 되는 말, 검색어, 팀 역할),
+  x_team/x_scout --product, 프롬프트 x_team_*_dochi_v1, x_director_v1(이미지 입력), x_video_check_v1, pipeline/x_director.py(앱 화면 캡처와 누를 수 있는 요소 → 촬영 순서, 흔적 남는 버튼은 코드가 다시 지움),
+  tools/screen_record.py(Playwright 720x1280 모바일, 탭 표시, ffmpeg H.264, 장면 추출; 로컬 테스트 페이지로 녹화 확인), tools/claude_vision.py, X 동영상 chunked 업로드(x_api.upload_video),
+  x_post --product(촬영 → 영상 점검(retry면 한 번 더, block이면 안 올림) → 업로드 → 게시). 워크플로 dochi-weekly, dochi-daily. 정찰은 팔레트키친 계정으로 읽음(같은 개발자 앱).
+  테스트 53개 통과. 클라우드에서는 vercel.app에 못 붙어서 실제 앱 녹화는 Actions에서 처음 확인.
