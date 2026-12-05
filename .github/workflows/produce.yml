@@ -3,8 +3,7 @@
 name: produce
 
 on:
-  schedule:
-    - cron: "0 4 * * *"      # 04:00 UTC = 13:00 KST
+  # schedule removed 2026-12-05 on main too (v2 branch removed it 12-02; main kept running v1 daily). Manual runs only.
   workflow_dispatch:
     inputs:
       stage:

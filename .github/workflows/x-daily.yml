@@ -1,0 +1,67 @@
+# X daily post at 20:00 KST (tools/x_post.py --today --auto). Owner decision 2026-12-05 16:00: post when the team's
+# checks passed, notify right after, the owner deletes what is odd. Lives on main (schedules run only from the
+# default branch) and works on v2-threads-hypothesis; commits run.json back there.
+name: x-daily
+
+on:
+  schedule:
+    - cron: "3 11 * * *"      # 11:03 UTC = 20:03 KST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "post for this day YYYY-MM-DD (empty: today in KST)"
+        required: false
+        default: ""
+
+concurrency:
+  group: palette-x
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      X_OAUTH2_ACCESS_TOKEN: ${{ secrets.X_OAUTH2_ACCESS_TOKEN }}
+      X_OAUTH2_REFRESH_TOKEN: ${{ secrets.X_OAUTH2_REFRESH_TOKEN }}
+      X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+      X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2-threads-hypothesis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Post today's X post
+        run: |
+          D="${{ inputs.date }}"
+          if [ -z "$D" ]; then D=$(TZ=Asia/Seoul date +%F); fi
+          W=$(grep -l "\"date\": \"$D\"" runs/x-week-*/plan.json 2>/dev/null | sort | tail -1 | xargs -r dirname)
+          if [ -z "$W" ]; then
+            python -m tools.notify "[X] $D 에 올릴 글이 없어서 건너뛰었어요 (runs/x-week-*/plan.json)."
+            exit 0
+          fi
+          if grep -q "\"post_id\": \"$(date -d "$D" +%m%d)-x\"" "$W/run.json" 2>/dev/null && \
+             python -c "import json,sys; r=json.load(open('$W/run.json')); sys.exit(0 if any(e.get('channel')=='x' and e.get('post_id')=='$(date -d "$D" +%m%d)-x' and e.get('status')=='published' for e in r.get('publish',[])) else 1)"; then
+            echo "already posted"; exit 0
+          fi
+          python -m tools.x_post "$W" --today --date "$D" --auto
+      - name: Commit run.json
+        if: always()
+        run: |
+          git config user.name "palette-pipeline bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A runs/
+          if ! git diff --cached --quiet; then
+            git commit -m "x-daily: 게시 기록 (Actions)"
+            git push origin HEAD:v2-threads-hypothesis
+          fi
