@@ -154,6 +154,174 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T01:08:25+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 218,
+              "y": 32
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 477,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1의 표지에서 '이슈 열기'를 누른 뒤 스틸 2~6은 모두 같은 Roeselare 과일 타르트 페이지(현지 시각 5:07 pm)에 멈춰 있어, 게시글이 말하는 '페이지를 넘기며 여러 도시의 식사를 보는' 모습이 한 번도 나오지 않습니다. 오류나 개인정보 문제는 없으니 'Next page'로 여러 도시를 넘기는 장면을 담아 다시 녹화해 주세요.",
+          "usage": {
+            "input_tokens": 6569,
+            "output_tokens": 823,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0391688
+          },
+          "revision": {
+            "note": "The stills showed that swiping doesn't turn pages, so the take stayed on the Roeselare fruit tart. I swapped all the swipes for taps on the 'Next page' button at the bottom (312, 804), five in a row with a pause after each, so the take pages through several cities and their local times. I also dropped the extra tap at the top of the cover and kept the tap on 'Open the issue'.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10747,
+              "output_tokens": 1086,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.08020060000000001
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 460,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 World Table 표지가 보이고, 스틸 2~5에서 서울과 브뤼셀의 음식 사진과 현지 시각이 담긴 페이지를 넘기는 모습이 보여 게시글 내용과 일치합니다. 오류, 빈 화면, 개인정보 노출은 없으며(보낸 사람은 momo, yuzu 같은 닉네임뿐), 스틸 6은 스틸 5와 같은 화면에 머물러 있지만 문제가 되지는 않습니다.",
+          "usage": {
+            "input_tokens": 6577,
+            "output_tokens": 753,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.037825
+          }
+        }
+      ],
+      "video_only": true
     }
   ]
 }
