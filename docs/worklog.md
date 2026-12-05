@@ -527,3 +527,4 @@
   x_post --product(촬영 → 영상 점검(retry면 한 번 더, block이면 안 올림) → 업로드 → 게시). 워크플로 dochi-weekly, dochi-daily. 정찰은 팔레트키친 계정으로 읽음(같은 개발자 앱).
   테스트 53개 통과. 클라우드에서는 vercel.app에 못 붙어서 실제 앱 녹화는 Actions에서 처음 확인.
 - 00:48(12-06) 사람: 첫 주는 팀 전원 Opus 5.5 그대로(패널 포함). 회의록 보고 패널을 Sonnet으로 내릴지 정함. 비용 정리: 오늘 Anthropic 약 3.3달러(팔레트키친 회의 2.0, Dochi 회의 중단분 1.0, 맥 x_week 0.3), v1 produce 하루 약 6센트(오늘 끔). Anthropic 크레딧 소진으로 Dochi 회의 패널 2차에서 멈춤.
+- 00:50(12-06) 사람: Anthropic 5달러 충전. Dochi X는 이번 주(12-06~12-12)만 시험 → dochi-weekly 예약 끔(수동만), dochi-daily는 plan이 있는 날만 올리므로 12-12 뒤엔 저절로 건너뜀.
