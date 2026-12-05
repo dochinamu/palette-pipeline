@@ -92,13 +92,20 @@ def test_make_video_retries_once_then_passes(tmp_path):
     def frames(mp4, out, n):
         return [mp4] * n
     verdicts = iter(["retry", "pass"])
+    from pipeline.x_director import ShotList, Step
 
     def check(cfg, prompt, images, schema):
+        if schema is ShotList:   # the director answers the checker with a new plan
+            assert "pages do not turn" in prompt and len(images) == 6
+            return ShotList(steps=[Step(do="drag", x=600, y=640, x2=100, y2=640, ms=600)], note="swipe instead"), {}
         assert schema is VideoCheck and len(images) == 6
-        return schema(verdict=next(verdicts), reasons="r"), {}
-
-    mp4, results = make_video(tmp_path, post, p, record=record, frames=frames, check_call=check)
+        return schema(verdict=next(verdicts), reasons="pages do not turn"), {}
+    played = []
+    mp4, results = make_video(tmp_path, post, p, record=lambda u, st, o, *a: (played.append(st), record(u, st, o)),
+                              frames=frames, check_call=check)
     assert mp4.name == "1207-x_2.mp4" and [r["verdict"] for r in results] == ["retry", "pass"] and len(takes) == 2
+    assert played[1] == [{"do": "drag", "x": 600, "y": 640, "x2": 100, "y2": 640, "ms": 600}]
+    assert results[0]["revision"]["note"] == "swipe instead"
 
 
 def test_make_video_block_stops(tmp_path):

@@ -104,8 +104,9 @@ team:
   blocking_roles: [brand, copy]
 
 director:
-  prompt: prompts/x_director_v1.md
+  prompt: prompts/x_director_v2.md
   check_prompt: prompts/x_video_check_v1.md
+  revise_prompt: prompts/x_director_revise_v1.md   # the director answers a "retry" from the video check
   viewport: [720, 1280]      # X's portrait size; mobile layout
   max_seconds: 18
   settle_ms: 2500             # wait after load before recording starts counting

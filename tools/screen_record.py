@@ -61,7 +61,8 @@ TAP_MARK_JS = """
 () => {
   if (window.__tapMark) return; window.__tapMark = true;
   const style = document.createElement('style');
-  style.textContent = '.__tap{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;' +
+  style.textContent = '*{-webkit-user-select:none!important;user-select:none!important}' +   /* no blue text selection on swipes */
+    '.__tap{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;' +
     'background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(0,0,0,.25);pointer-events:none;z-index:2147483647;' +
     'animation:__tap .5s ease-out forwards}@keyframes __tap{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}';
   document.documentElement.appendChild(style);
@@ -117,11 +118,8 @@ def play(page, steps: list[dict], max_seconds: float) -> None:
             page.mouse.up()
             page.wait_for_timeout(int(s.get("ms", 700)))
         elif do == "drag":
-            page.mouse.move(s["x"], s["y"])
-            page.mouse.down()
-            page.mouse.move(s["x2"], s["y2"], steps=max(8, int(s.get("ms", 800)) // 30))
-            page.mouse.up()
-            page.wait_for_timeout(400)
+            swipe(page, s["x"], s["y"], s["x2"], s["y2"], int(s.get("ms", 600)))
+            page.wait_for_timeout(500)
         elif do == "scroll":
             page.mouse.wheel(0, int(s.get("dy", 500)))
             page.wait_for_timeout(int(s.get("ms", 900)))
@@ -134,8 +132,24 @@ def play(page, steps: list[dict], max_seconds: float) -> None:
     page.wait_for_timeout(1200)   # hold the last frame a little
 
 
+def swipe(page, x, y, x2, y2, ms: int = 600) -> None:
+    """A finger swipe (touch events through the DevTools protocol), as a phone user turns a page. Touch events also
+    produce pointer events, so pages that listen to either react; a mouse drag would select text on many pages."""
+    cdp = page.context.new_cdp_session(page)
+    n = max(8, ms // 25)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    for k in range(1, n + 1):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove",
+                                              "touchPoints": [{"x": x + (x2 - x) * k / n, "y": y + (y2 - y) * k / n}]})
+        page.wait_for_timeout(ms / n)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    cdp.detach()
+
+
 def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: int = 2500, max_seconds: float = 18) -> Path:
-    """Record the shot list; return the mp4 path (H.264, no sound, starts after the page has loaded and settled)."""
+    """Record the shot list; return the mp4 path (H.264, no sound, starts after the page has loaded and settled).
+    Also saves what the screen looks like at the end (<name>_end.png, <name>_end.json with the things one can press),
+    so the director can revise the plan after a failed video check."""
     from playwright.sync_api import sync_playwright
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -149,6 +163,9 @@ def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: i
         page.wait_for_timeout(settle_ms)
         start = time.monotonic() - t_ctx - 0.6          # keep a short look at the settled page
         play(page, steps, max_seconds)
+        page.screenshot(path=str(out_mp4.with_name(out_mp4.stem + "_end.png")))
+        out_mp4.with_name(out_mp4.stem + "_end.json").write_text(
+            json.dumps(page.evaluate(ELEMENTS_JS), ensure_ascii=False), encoding="utf-8")
         video = page.video
         ctx.close()
         b.close()

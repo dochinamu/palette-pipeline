@@ -15,6 +15,7 @@ The owner's rules (pipeline.experiment.text_issues) run first; a "block" finding
 Result goes to run.json "publish" with channel "x".
 """
 import argparse
+import json
 import sys
 import time
 
@@ -66,9 +67,11 @@ class VideoCheck(BaseModel):
 
 
 def make_video(week, post: dict, product: dict, record=None, frames=None, check_call=None, tries: int = 2):
-    """Record the post's shot list, let the video check agent look at stills; one more take on "retry".
-    Returns (mp4 path or None, list of check results)."""
+    """Record the post's shot list and let the video check agent look at stills. On "retry", the director sees the
+    failed take (stills, end screen, the checker's reasons) and rewrites the shot list for one more take.
+    Returns (mp4 path or None, list of results: one per take, with the checker's verdict and any revision)."""
     from tools import screen_record as sr
+    from pipeline.x_director import ShotList, resolve
     record, frames = record or sr.record, frames or sr.frames
     if check_call is None:
         from pipeline.llm import call_with_images as check_call
@@ -77,18 +80,33 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
     lcfg = {"model": team["model"], "effort": team["effort"], "max_tokens": 4000}
     tpl = prompt_body(d["check_prompt"])
     app = next(a for a in product["apps"] if a["slug"] == post["app"])
+    steps = post["shots"]["steps"]
     results = []
     for k in range(tries):
         mp4 = week / "video" / f"{post['id']}_{k + 1}.mp4"
-        record(post["app_url"], post["shots"]["steps"], mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"])
+        record(post["app_url"], steps, mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"])
         stills = frames(mp4, week / "video" / f"{post['id']}_{k + 1}_frames", 6)
         parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills)),
                                    stills, VideoCheck)
-        results.append({"take": k + 1, "verdict": parsed.verdict, "reasons": parsed.reasons, "usage": usage})
+        res = {"take": k + 1, "steps": steps, "verdict": parsed.verdict, "reasons": parsed.reasons, "usage": usage}
+        results.append(res)
         if parsed.verdict == "pass":
             return mp4, results
-        if parsed.verdict == "block":
+        if parsed.verdict == "block" or k + 1 >= tries:
             break
+        # the director answers the checker (prompts/x_director_revise_v1.md)
+        end_png, end_json = mp4.with_name(mp4.stem + "_end.png"), mp4.with_name(mp4.stem + "_end.json")
+        end_els = json.loads(end_json.read_text(encoding="utf-8")) if end_json.exists() else []
+        vp = tuple(d["viewport"])
+        rev, rusage = check_call(lcfg, prompt_body(d.get("revise_prompt", "prompts/x_director_revise_v1.md")).format(
+            app_title=app["title"], app_notes=app["notes"].strip(), post_text=post["x_text"], lang=post.get("lang", ""),
+            steps=json.dumps(steps, ensure_ascii=False), reasons=parsed.reasons, elements=json.dumps(end_els, ensure_ascii=False),
+            width=vp[0], height=vp[1], max_seconds=d["max_seconds"], never_press=", ".join(product.get("never_press", [])),
+            n=len(stills)), list(stills) + ([end_png] if end_png.exists() else []), ShotList)
+        new_steps, dropped = resolve([s.model_dump() for s in rev.steps], end_els, product.get("never_press", []), vp)
+        res["revision"] = {"note": rev.note, "dropped": dropped, "usage": rusage}
+        if new_steps:
+            steps = new_steps
     return None, results
 
 
