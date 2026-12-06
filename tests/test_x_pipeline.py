@@ -140,7 +140,7 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
     import pipeline.x_team as xt
     for d in ("prompts", "config", "docs", "runs/x-week-20261205"):
         (tmp_path / d).mkdir(parents=True, exist_ok=True)
-    for f in ("x_team_writer_v1.md", "x_team_review_v1.md", "x_team_revise_v1.md", "x_team_editor_v1.md",
+    for f in ("x_team_writer_v2.md", "x_team_review_v2.md", "x_team_revise_v1.md", "x_team_editor_v2.md",
               "x_patterns_v1.md"):
         shutil.copy(ROOT / "prompts" / f, tmp_path / "prompts" / f)
     (tmp_path / "config" / "brand_rules.md").write_text("# r\n\n## Value to convey\nenjoy\n\n## Never (owner's rules)\n- x\n",

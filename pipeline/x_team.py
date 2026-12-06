@@ -143,6 +143,7 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
     dates = [start + timedelta(days=i) for i in range(days)]
     days_txt = ctx["days_txt"]
     common = dict(app_description=ctx["app_description"], app_menus=ctx["app_menus"], brand_rules=ctx["brand_rules"])
+    common["owner_rules"] = owner_notes([], voice)   # the owner's own notes (voice file, 사람), for panel and editor
     max_chars = wcfg["max_draft_weighted"] // 2
 
     state_file = week / "team_state.json"
@@ -287,7 +288,7 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
                                 "panel": {k: {"score": v["score"], "verdict": v["verdict"], "comment": v["comment"]}
                                           for k, v in c["reviews"].items()}} for c in final], ensure_ascii=False)
             parsed, usage["editor"] = call(lcfg, prm["editor"].format(
-                days=days_txt, candidates=view,
+                owner_rules=common["owner_rules"], days=days_txt, candidates=view,
                 pattern_note="Over the week, use each pattern at least twice where the quality allows, so the team "
                              "learns which pattern brings readers."), Picks)
             st["picks"] = {str(p.day): p.model_dump() for p in parsed.picks}
