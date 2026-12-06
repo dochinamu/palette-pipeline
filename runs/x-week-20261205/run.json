@@ -127,6 +127,21 @@
       "status": "published",
       "tweet_id": "2129228111715729465",
       "url": "https://x.com/palettekitchen_/status/2129228111715729465"
+    },
+    {
+      "at": "2026-12-06T21:48:01+09:00",
+      "channel": "x",
+      "post_id": "1206-x",
+      "condition": "주장 후 번호 정리",
+      "via": "api",
+      "text": "두부 한 모로 이번 주 저녁이 즐거워져요.\n\n첫 끼는 초간단 시오콘부치즈두부.\n팔레트키친이 찾아준 다음 끼니 선택지\n1. 두부김치\n2. 두부조림\n3. 마파두부\n\n오늘은 어떤 맛으로 골라 볼까요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1206",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1206",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "주장 후 번호 정리",
+      "status": "published",
+      "tweet_id": "2129558480348500238",
+      "url": "https://x.com/palettekitchen_/status/2129558480348500238"
     }
   ]
 }
