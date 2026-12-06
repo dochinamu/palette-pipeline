@@ -40,10 +40,23 @@ def x_content(post_id: str) -> str:
     return f"x{day}" if cond == "x" else f"x{day}{cond[:1]}"   # pipeline.x_week posts are <MMDD>-x -> x1205
 
 
+def parts(post: dict, cfg: dict) -> list[str]:
+    """The texts to send, in order. A post with "x_thread" (owner 2026-12-07: a two-part diary) goes up as our own
+    thread: every part but the last as is, the last with the link (and the video)."""
+    if not post.get("x_thread"):
+        return [compose(post, cfg)[0]]
+    *head, last = [t.strip() for t in post["x_thread"]]
+    link = post.get("link") or utm_link(x_content(post["id"]), "x")
+    return head + [f"{last}\n\n{link}" if cfg["link_position"] == "text" else last]
+
+
 def compose(post: dict, cfg: dict) -> tuple[str, str, str]:
-    """(text to send, body without link, link)."""
-    body = (post.get("x_text") or post.get("threads_text") or "").strip()
+    """(text to send, body without link, link). For a thread: the whole thread for the preview."""
     link = post.get("link") or utm_link(x_content(post["id"]), "x")   # products set their own link (pipeline/product.py)
+    if post.get("x_thread"):
+        ps = parts(post, cfg)
+        return "\n\n---\n\n".join(ps), "\n\n".join(t.strip() for t in post["x_thread"]), link
+    body = (post.get("x_text") or post.get("threads_text") or "").strip()
     if cfg["link_position"] == "text":
         return f"{body}\n\n{link}", body, link
     return body, body, link
@@ -51,7 +64,10 @@ def compose(post: dict, cfg: dict) -> tuple[str, str, str]:
 
 def check(post: dict, text: str, body: str, cfg: dict) -> tuple[list[dict], int]:
     issues = text_issues(body)
-    n = weighted_length(text, cfg["url_weight"])
+    if post.get("x_thread"):      # each part has its own limit
+        n = max(weighted_length(t, cfg["url_weight"]) for t in parts(post, cfg))
+    else:
+        n = weighted_length(text, cfg["url_weight"])
     if not body:
         issues.append({"level": "block", "what": "no x_text or threads_text"})
     if post.get("verdict") == "block":
@@ -154,7 +170,8 @@ def main():
             except EOFError:
                 print("취소함.")
                 return
-        ok = X(prefix=pre).delete_post(e["tweet_id"])
+        xd = X(prefix=pre)
+        ok = all([xd.delete_post(t) for t in reversed(e.get("thread_ids") or [e["tweet_id"]])])
         log(week, "publish", {"channel": "x", "post_id": args.delete, "status": "deleted" if ok else "delete_failed",
                               "tweet_id": e["tweet_id"]})
         print("지웠어요." if ok else "X가 삭제를 확인해 주지 않았어요. 앱에서 확인해 주세요.")
@@ -228,13 +245,20 @@ def main():
             sys.exit("영상 점검을 통과하지 못해 게시하지 않아요: " + why)
         media = [x.upload_video(mp4)]
         entry["video"] = str(mp4.relative_to(week))
+    ids = []
     try:
-        tid = x.create_post(text, media_ids=media)
+        ps = parts(post, cfg)
+        for i, t in enumerate(ps):
+            ids.append(x.create_post(t, media_ids=media if i == len(ps) - 1 else None,
+                                     reply_to=ids[-1] if ids else None))
     except SystemExit as e:
-        log(week, "publish", {**entry, "status": "publish_failed", "error": str(e)})
+        log(week, "publish", {**entry, "status": "publish_failed" if not ids else "thread_partial", "error": str(e),
+                              **({"tweet_id": ids[0], "thread_ids": ids} if ids else {})})
         raise
+    tid = ids[0]
     url = f"https://x.com/{me.get('username')}/status/{tid}"
-    log(week, "publish", {**entry, "status": "published", "tweet_id": tid, "url": url})
+    log(week, "publish", {**entry, "status": "published", "tweet_id": tid, "url": url,
+                          **({"thread_ids": ids} if len(ids) > 1 else {})})
     print(f"\n게시됨: {url}")
     notify(f"[X{' ' + product['name'] if product else ''}] 올렸어요 ({post['id']}, 패턴 {post.get('condition', '-')})\n{url}\n\n{text}\n\n"
            f"지우려면: python -m tools.x_post {week.relative_to(week.parents[1])} --delete {post['id']}"

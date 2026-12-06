@@ -121,10 +121,12 @@ class X:
     def me(self) -> dict:
         return self._call("GET", "me", "/2/users/me").get("data", {})
 
-    def create_post(self, text: str, media_ids: list[str] | None = None) -> str:
+    def create_post(self, text: str, media_ids: list[str] | None = None, reply_to: str | None = None) -> str:
         body = {"text": text}
         if media_ids:
             body["media"] = {"media_ids": media_ids}
+        if reply_to:      # our own thread only: the next part of a post goes under the previous part
+            body["reply"] = {"in_reply_to_tweet_id": reply_to}
         return self._call("POST", "create post", "/2/tweets", json=body)["data"]["id"]
 
     def upload_video(self, path, category: str = "tweet_video", chunk: int = 4 * 1024 * 1024, sleep=None) -> str:

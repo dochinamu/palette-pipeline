@@ -352,7 +352,7 @@
    "id": "1209-x",
    "date": "2026-12-09",
    "condition": "질문형 해설 예고",
-   "x_text": "친구 고민엔 답이 잘 나오는데, 내 고민은 왜 어려울까요?\n\n오늘 밤 고민을 유리병에 넣어 두면\n내일 밤, 바다 건너 누군가의 편지처럼 메일로 돌아와요.\n그 편지에 답장해 보세요.",
+   "x_text": "“언니, 포폴 정리는 어떻게 했어?”\n후배한테는 할 말이 줄줄 나오는데, 정작 제 포폴은 몇 번을 열어도 막막해요.\n남의 고민일 땐 한 발짝 떨어져서 볼 수 있어서겠죠.\n\n그래서 제 고민도 남의 고민처럼 볼 수 있게 만들어 봤어요.\n유리병에 넣은 고민이 다음 날 밤, 바다 건너 누군가의 편지로 도착해요.\n어쩌면 이게 내 안의 정답을 조금 쉽게 찾는 방법일지도 몰라요.",
    "fact": "You write a worry tonight; the next night it comes back by email as a letter from someone across the sea, and you can write back.",
    "verdict": "pass",
    "panel_avg": 4.75,
@@ -487,7 +487,11 @@
     }
    },
    "previous_x_text": "what if your worry came back to you as someone else's?\n\nwrite it down and leave it in the bottle.\n\na week later it shows up in your inbox, like a letter from someone across the sea.",
-   "owner_note": "owner 2026-12-06 23:43: Korean, draft A, posted 12-07 (before 하이디라오)"
+   "owner_note": "owner 2026-12-07 03:55: her own diary as a two-part thread (version B), video on 2/2, posted by the pipeline at 21:04 on 12-07",
+   "x_thread": [
+    "“언니, 포폴 정리는 어떻게 했어?”\n후배한테는 할 말이 줄줄 나오는데, 정작 제 포폴은 몇 번을 열어도 막막해요.\n남의 고민일 땐 한 발짝 떨어져서 볼 수 있어서겠죠.",
+    "그래서 제 고민도 남의 고민처럼 볼 수 있게 만들어 봤어요.\n유리병에 넣은 고민이 다음 날 밤, 바다 건너 누군가의 편지로 도착해요.\n어쩌면 이게 내 안의 정답을 조금 쉽게 찾는 방법일지도 몰라요."
+   ]
   },
   {
    "id": "1208-x",
