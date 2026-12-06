@@ -267,14 +267,43 @@ def frames(mp4, out_dir, n: int = 6) -> list[Path]:
     return paths
 
 
+def look(url: str, out_dir, steps: list[dict] | None = None, viewport=(390, 844, 2), settle_ms: int = 3000) -> dict:
+    """For Claude to see a page as a first-time phone visitor (.github/workflows/x-explore.yml): play steps, then save
+    the screen, the whole page, the visible things one can press and the page text."""
+    from playwright.sync_api import sync_playwright
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b, ctx = _context(p, viewport)
+        page = ctx.new_page()
+        page.goto(url, wait_until="load", timeout=60000)
+        page.wait_for_timeout(settle_ms)
+        page.screenshot(path=str(out / "0_start.png"))
+        if steps:
+            play(page, steps, 60)
+            page.wait_for_timeout(1500)
+        page.screenshot(path=str(out / "screen.png"))
+        page.screenshot(path=str(out / "full.png"), full_page=True)
+        els = page.evaluate(ELEMENTS_JS)
+        text = page.evaluate("() => document.body.innerText")
+        info = {"url": page.url, "elements": els}
+        b.close()
+    (out / "elements.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "text.txt").write_text(text, encoding="utf-8")
+    return info
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    lk = sub.add_parser("look"); lk.add_argument("url"); lk.add_argument("out"); lk.add_argument("--steps", default="[]")
     e = sub.add_parser("explore"); e.add_argument("url"); e.add_argument("out")
     r = sub.add_parser("record"); r.add_argument("url"); r.add_argument("shots"); r.add_argument("out")
     f = sub.add_parser("frames"); f.add_argument("mp4"); f.add_argument("out"); f.add_argument("--n", type=int, default=6)
     a = ap.parse_args()
-    if a.cmd == "explore":
+    if a.cmd == "look":
+        print(json.dumps(look(a.url, a.out, json.loads(a.steps or "[]")), ensure_ascii=False, indent=1)[:4000])
+    elif a.cmd == "explore":
         print(json.dumps(explore(a.url, a.out), ensure_ascii=False, indent=1))
     elif a.cmd == "record":
         steps = json.loads(Path(a.shots).read_text(encoding="utf-8"))
