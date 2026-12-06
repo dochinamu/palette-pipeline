@@ -68,8 +68,9 @@ apps:
     title: Solomon
     desc: "Leave your worry here. In a few days, it comes back as someone else's story. (당신의 고민을 맡겨 주세요. 며칠 뒤, 남의 이야기가 되어 돌아옵니다)"
     notes: >
-      A message-in-a-bottle idea: you write a worry, and a week later it comes back by email as if someone across the
-      sea wrote it. Show the page and typing a short made-up worry, but never press send and never type an email.
+      A message-in-a-bottle idea: you write a worry, and the next night it comes back by email as a letter from someone
+      across the sea, and you can write back. (2026-12-06: changed from a week to the next night; the old 1209 draft
+      still said a week.) Show the page and typing a short made-up worry, but never press send and never type an email.
 
 # Things the recording must never press (likes, comments, sending, uploads, sign-ins leave a trace).
 never_press: [좋아요, 댓글, 보내기, 보내, 제출, 올리기, 업로드, 로그인, 가입, like, comment, send, submit, upload, post, login, log in, sign]
