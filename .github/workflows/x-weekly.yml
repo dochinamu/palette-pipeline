@@ -26,7 +26,28 @@ permissions:
   contents: write
 
 jobs:
+  # GitHub's schedule runs in this repo start 8-9 hours late. A scheduled run acts only on Sunday KST and only if
+  # next week's folder is not there yet; the on-time start comes from the owner's external schedule (2026-12-06).
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2-threads-hypothesis
+      - id: g
+        run: |
+          GO=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            W="runs/x-week-$(TZ=Asia/Seoul date -d tomorrow +%Y%m%d)"
+            if [ "$(TZ=Asia/Seoul date +%u)" != "7" ] || [ -f "$W/plan.json" ]; then GO=false; echo "late or already made, skipping"; fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+
   week:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
