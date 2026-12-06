@@ -140,7 +140,7 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
     import pipeline.x_team as xt
     for d in ("prompts", "config", "docs", "runs/x-week-20261205"):
         (tmp_path / d).mkdir(parents=True, exist_ok=True)
-    for f in ("x_team_writer_v2.md", "x_team_review_v2.md", "x_team_revise_v1.md", "x_team_editor_v2.md",
+    for f in ("x_team_writer_v2.md", "x_team_review_v2.md", "x_team_revise_v1.md", "x_team_editor_v3.md",
               "x_patterns_v1.md"):
         shutil.copy(ROOT / "prompts" / f, tmp_path / "prompts" / f)
     (tmp_path / "config" / "brand_rules.md").write_text("# r\n\n## Value to convey\nenjoy\n\n## Never (owner's rules)\n- x\n",
@@ -192,7 +192,7 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
     while plan is None:   # one stage per command, as pipeline.x_team --step does
         plan = xt.run(week, date(2026, 12, 5), 2, call, max_stages=1)
         steps += 1
-    assert steps == 5     # write, panel1, revise, panel2, editor (patterns.json existed, so no patterns stage)
+    assert steps == 7     # write, panel1, revise, panel2, revise2, panel3, editor (patterns.json existed)
     assert calls.count("Drafts") == 2 and calls.count("PanelReview") == 8 and calls.count("Revisions") == 2
     assert [(p["id"], p["chosen_from"], p["x_text"]) for p in plan["posts"]] == [("1205-x", "b1", "B 첫날 글 고침")]
     assert "대신함" in plan["posts"][0]["editor_reason"] and plan["skipped_days"] == ["2026-12-06"]

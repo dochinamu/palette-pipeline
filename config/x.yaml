@@ -65,7 +65,7 @@ team:
   max_tokens: 16000
   # v2 2026-12-06 22:00: owner found week 1 posts poor (one tofu course everywhere, the app "finding" menus, lenient panel)
   prompts: {writer: prompts/x_team_writer_v2.md, review: prompts/x_team_review_v2.md,
-            revise: prompts/x_team_revise_v1.md, editor: prompts/x_team_editor_v2.md}
+            revise: prompts/x_team_revise_v1.md, editor: prompts/x_team_editor_v3.md}
   candidates_per_writer_per_day: 2
   writers:
     - key: a

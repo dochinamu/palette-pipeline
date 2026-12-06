@@ -101,7 +101,7 @@ def enforce(picks: dict, cands: list[dict], days: int, blocking: list[str]) -> l
         chosen = next((c for c in ok if p and c["cid"] == p["cid"]), None)
         if chosen:
             out.append((chosen, p["reason"]))
-        elif p and p["cid"] == "":     # the editor said nothing is good enough: respect it (owner 2026-12-06 22:10)
+        elif p and p["cid"] == "" and not ok:
             out.append((None, p["reason"]))
         elif ok:
             best = max(ok, key=avg_score)
@@ -112,7 +112,9 @@ def enforce(picks: dict, cands: list[dict], days: int, blocking: list[str]) -> l
     return out
 
 
-STAGES = ["patterns", "write", "panel1", "revise", "panel2", "editor"]
+# revise2/panel3 (owner 2026-12-06 22:26: the meeting writes until it has a post, it does not give up): a third round
+# runs only for days where no allowed draft averages 4 after round 2.
+STAGES = ["patterns", "write", "panel1", "revise", "panel2", "revise2", "panel3", "editor"]
 
 
 def _parallel(jobs: list):
@@ -164,8 +166,8 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
         return {p["name"] for p in st["patterns"]}
 
     def panel(round_no: int, note: str):
-        live = [c for c in cands if not c["code_issues"] and not c.get("withdrawn")]
-        minutes.extend([f"## {2 if round_no == 1 else 4}. 패널 {round_no}차 평가", ""])
+        live = [c for c in cands if not c["code_issues"] and not c.get("withdrawn") and (round_no < 3 or not c["reviews"])]
+        minutes.extend([f"## {({1: '2', 2: '4', 3: '4c'})[round_no]}. 패널 {round_no}차 평가", ""])
         if not live:
             minutes.extend(["(평가할 후보 없음)", ""])
             return
@@ -191,6 +193,59 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
                             + (f" 제안: {c['reviews'][pnl['key']]['suggestion']}" if c['reviews'][pnl['key']]['suggestion'] else "")
                             for c in live])
             minutes.append("")
+
+    def weak_days() -> list[int]:
+        """Days with no allowed draft averaging 4 or more."""
+        out = []
+        for d in range(1, len(dates) + 1):
+            ok = [c for c in cands if c["day"] == d and not c.get("withdrawn") and not c["code_issues"]
+                  and not final_blocked(c, blocking)]
+            if not any(avg_score(c) >= 4 for c in ok):
+                out.append(d)
+        return out
+
+    def revise(rnd: int, days_only):
+        minutes.extend([f"## {3 if rnd == 1 else '4b'}. 카피라이터 답변과 수정" + ("" if rnd == 1 else " (2차, 4점 후보가 없던 날만)"), ""])
+        jobs = []
+        for w in tcfg["writers"]:
+            mine = [c for c in cands if c["writer"] == w["key"] and not c["code_issues"] and not c.get("withdrawn")
+                    and (days_only is None or c["day"] in days_only)]
+            if not mine:
+                continue
+            drafts = json.dumps([{"cid": c["cid"], "day": c["day"], "pattern": c["pattern"], "text": c["text"],
+                                  "fact": c["fact"],
+                                  "panel": {k: {"score": v["score"], "verdict": v["verdict"], "comment": v["comment"],
+                                                "suggestion": v["suggestion"]} for k, v in c["reviews"].items()}}
+                                 for c in mine], ensure_ascii=False)
+            jobs.append((w["key"], (lambda w=w, drafts=drafts: call(lcfg, prm["revise"].format(
+                **common, role=w["role"], angle=w["angle"], max_chars=max_chars, drafts=drafts), Revisions))))
+        res = _parallel(jobs) if jobs else {}
+        for w in tcfg["writers"]:
+            if w["key"] not in res:
+                continue
+            parsed, usage[f"revise_{w['key']}"] = res[w["key"]]
+            answers = {i.cid: i for i in parsed.items}
+            for c in [c for c in cands if c["writer"] == w["key"] and not c["code_issues"] and not c.get("withdrawn")
+                      and (days_only is None or c["day"] in days_only)]:
+                a = answers.get(c["cid"])
+                c["history"].append({"round": rnd, "text": c["text"], "reviews": c["reviews"]})
+                c["reviews"] = {}
+                if a is None:
+                    c["reply"] = "(답변 없음, 그대로 둠)"
+                elif a.action == "withdraw":
+                    c["withdrawn"], c["reply"] = True, a.reply
+                else:
+                    c["reply"] = a.reply
+                    if a.action == "revise" and a.text.strip():
+                        c["text"], c["fact"] = a.text.strip(), a.fact or c["fact"]
+                        c["code_issues"], c["originality"] = code_issues(c["text"], c["pattern"], names(), refs,
+                                                                         wcfg, pub)
+                act = "철회" if c.get("withdrawn") else ("수정" if a and a.action == "revise" else "유지")
+                minutes.append(f"- {c['cid']} {act}: {c['reply']}"
+                               + (f"\n  -> {c['text'].replace(chr(10), ' / ')}" if act == "수정" else "")
+                               + (f"  [코드 점검: {', '.join(i['what'] for i in c['code_issues'])}]"
+                                  if c["code_issues"] else ""))
+        minutes.append("")
 
     ran = 0
     for stage in STAGES:
@@ -238,49 +293,20 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
             minutes.append("")
         elif stage == "panel1":
             panel(1, "This is round 1: the first drafts.")
-        elif stage == "revise":
-            minutes.extend(["## 3. 카피라이터 답변과 수정", ""])
-            jobs = []
-            for w in tcfg["writers"]:
-                mine = [c for c in cands if c["writer"] == w["key"] and not c["code_issues"]]
-                if not mine:
-                    continue
-                drafts = json.dumps([{"cid": c["cid"], "day": c["day"], "pattern": c["pattern"], "text": c["text"],
-                                      "fact": c["fact"],
-                                      "panel": {k: {"score": v["score"], "verdict": v["verdict"], "comment": v["comment"],
-                                                    "suggestion": v["suggestion"]} for k, v in c["reviews"].items()}}
-                                     for c in mine], ensure_ascii=False)
-                jobs.append((w["key"], (lambda w=w, drafts=drafts: call(lcfg, prm["revise"].format(
-                    **common, role=w["role"], angle=w["angle"], max_chars=max_chars, drafts=drafts), Revisions))))
-            res = _parallel(jobs) if jobs else {}
-            for w in tcfg["writers"]:
-                if w["key"] not in res:
-                    continue
-                parsed, usage[f"revise_{w['key']}"] = res[w["key"]]
-                answers = {i.cid: i for i in parsed.items}
-                for c in [c for c in cands if c["writer"] == w["key"] and not c["code_issues"]]:
-                    a = answers.get(c["cid"])
-                    c["history"].append({"round": 1, "text": c["text"], "reviews": c["reviews"]})
-                    c["reviews"] = {}
-                    if a is None:
-                        c["reply"] = "(답변 없음, 그대로 둠)"
-                    elif a.action == "withdraw":
-                        c["withdrawn"], c["reply"] = True, a.reply
-                    else:
-                        c["reply"] = a.reply
-                        if a.action == "revise" and a.text.strip():
-                            c["text"], c["fact"] = a.text.strip(), a.fact or c["fact"]
-                            c["code_issues"], c["originality"] = code_issues(c["text"], c["pattern"], names(), refs,
-                                                                             wcfg, pub)
-                    act = "철회" if c.get("withdrawn") else ("수정" if a and a.action == "revise" else "유지")
-                    minutes.append(f"- {c['cid']} {act}: {c['reply']}"
-                                   + (f"\n  -> {c['text'].replace(chr(10), ' / ')}" if act == "수정" else "")
-                                   + (f"  [코드 점검: {', '.join(i['what'] for i in c['code_issues'])}]"
-                                      if c["code_issues"] else ""))
-            minutes.append("")
+        elif stage in ("revise", "revise2"):
+            rnd = 1 if stage == "revise" else 2
+            need = weak_days()
+            if rnd == 2 and not need:
+                minutes.extend(["## 4b. 2차 수정", "", "(모든 날에 4점 이상 후보가 있어 건너뜀)", ""])
+            else:
+                revise(rnd, None if rnd == 1 else need)
         elif stage == "panel2":
             panel(2, "This is round 2: the writers revised their drafts or kept them; writer_reply is their answer to "
                      "the round 1 comments. Judge the text as it is now.")
+        elif stage == "panel3":
+            if any(not c["reviews"] for c in cands if not c["code_issues"] and not c.get("withdrawn")):
+                panel(3, "This is round 3: the writers rewrote the drafts for days that had no strong post yet; "
+                         "writer_reply is their answer. Judge the text as it is now.")
         elif stage == "editor":
             final = [c for c in cands if not c.get("withdrawn")]
             view = json.dumps([{"cid": c["cid"], "day": c["day"], "pattern": c["pattern"], "text": c["text"],
