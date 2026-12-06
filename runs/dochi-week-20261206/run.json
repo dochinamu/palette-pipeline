@@ -678,6 +678,182 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:22:19+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1~6이 모두 똑같은 WORLD TABLE 표지 화면이고, 페이지를 넘기거나 도시별 현지 시간이 나오는 장면이 하나도 없어 앱을 실제로 쓰는 모습이 보이지 않습니다. 화면 문구는 영어(EN)라 게시물 언어와 맞지만, 앱이 화면 왼쪽 위 일부에만 작게 나오고 나머지는 회색 빈 공간이니 페이지를 넘기는 장면을 넣어 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6679,
+            "output_tokens": 823,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.038582399999999996
+          },
+          "revision": {
+            "note": "The old take looked for \"Open the issue\" and \"Next page\" buttons, which don't exist. The cover only has EN and KO buttons, so the take stayed on the cover the whole time. Now each page turn is a right-to-left swipe across the page, with one tap on the right edge in case the book turns pages by tap instead, and nothing is uploaded. The check also said the app filled only the top-left corner of the frame, with grey everywhere else; a shot list can't change that, so the recording size still needs fixing separately.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 9965,
+              "output_tokens": 1315,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0696014
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 365,
+              "y": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1부터 6까지 모두 같은 WORLD TABLE 표지만 보이고, 게시글의 핵심인 페이지 넘기기나 도시별 현지 시간 페이지는 한 번도 나오지 않습니다. 또한 앱이 화면 왼쪽 위 일부에만 작게 표시되고 나머지는 회색 빈 공간이어서, 페이지를 넘기는 장면이 들어가도록 앱이 화면을 채운 상태로 다시 녹화해야 합니다(화면 문구는 영어로 게시글 언어와 일치).",
+          "usage": {
+            "input_tokens": 6679,
+            "output_tokens": 810,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.03832239999999999
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
