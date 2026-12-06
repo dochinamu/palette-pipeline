@@ -454,6 +454,106 @@
       "picked": {
         "2026-12-07": "b1"
       }
+    },
+    {
+      "at": "2026-12-06T23:10:57+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "ideas": {
+          "input_tokens": 4430,
+          "output_tokens": 3097,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.086491
+        },
+        "idea_pick": {
+          "input_tokens": 4618,
+          "output_tokens": 570,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.037603199999999996
+        },
+        "write_a": {
+          "input_tokens": 5574,
+          "output_tokens": 2075,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.07521080000000001
+        },
+        "write_b": {
+          "input_tokens": 5559,
+          "output_tokens": 2023,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0740508
+        },
+        "panel1_brand": {
+          "input_tokens": 7134,
+          "output_tokens": 3489,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11569779999999999
+        },
+        "panel1_reader": {
+          "input_tokens": 7148,
+          "output_tokens": 3627,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11856979999999999
+        },
+        "panel1_growth": {
+          "input_tokens": 7136,
+          "output_tokens": 3344,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1128138
+        },
+        "panel1_copy": {
+          "input_tokens": 7129,
+          "output_tokens": 2770,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1012778
+        },
+        "revise_a": {
+          "input_tokens": 8084,
+          "output_tokens": 2748,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.108587
+        },
+        "revise_b": {
+          "input_tokens": 7949,
+          "output_tokens": 2580,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10414699999999999
+        },
+        "panel2_brand": {
+          "input_tokens": 7820,
+          "output_tokens": 2866,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10872580000000001
+        },
+        "panel2_reader": {
+          "input_tokens": 7832,
+          "output_tokens": 2874,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10898179999999999
+        },
+        "panel2_growth": {
+          "input_tokens": 7821,
+          "output_tokens": 3374,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1188938
+        },
+        "panel2_copy": {
+          "input_tokens": 7817,
+          "output_tokens": 2501,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10140180000000001
+        },
+        "editor": {
+          "input_tokens": 9189,
+          "output_tokens": 1072,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0843204
+        }
+      },
+      "picked": {
+        "2026-12-07": "a2"
+      }
     }
   ]
 }
