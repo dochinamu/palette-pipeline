@@ -939,6 +939,91 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:27:18+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 World Table 표지에 이어 스틸 2~5에서 'Next page'로 페이지를 넘기며 도시별 음식 사진과 현지 시각이 보여 게시글 내용과 맞습니다. 화면 문구(Back, Next page, Local time 등)는 영어이고, 오류나 개인정보 노출은 없습니다(yuzu, pip 등은 앱 샘플 닉네임으로 보임).",
+          "usage": {
+            "input_tokens": 6523,
+            "output_tokens": 690,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.034674399999999994
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
