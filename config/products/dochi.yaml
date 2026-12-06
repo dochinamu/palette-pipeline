@@ -51,7 +51,7 @@ apps:
     title: World Table
     # owner 2026-12-06 22:17: too much empty space at 720x1280. A phone-width page (390 CSS px, 2x) that is only as
     # tall as the page's content (photo, title, details, page buttons) leaves no empty band.
-    viewport: [390, 720, 2]   # 640 cut off the cover's open button (22:40 test)
+    viewport: [390, 600, 2]   # 22:50: as tall as a page's content, so no empty band; the cover's open button is scrolled to
     desc: "The meal you had today is a view someone out there is curious about. (오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요)"
     notes: >
       Meal photos from around the world in a book you page through, with the city's local time. Show: turning pages.
