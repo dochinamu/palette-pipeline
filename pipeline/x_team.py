@@ -145,6 +145,27 @@ def _parallel(jobs: list):
         return {k: f.result() for k, f in futs.items()}
 
 
+def recent_posts(week, start: date, pattern: str, days: int = 21) -> str:
+    """Texts of the product's posts planned in the last few weeks (other week folders), so the idea round does not
+    repeat an ingredient (owner 2026-12-06 22:52: stuck on 콩나물 and 두부)."""
+    out = []
+    glob = pattern.split("/")[-1].replace("{yyyymmdd}", "*")
+    for f in sorted((ROOT / "runs").glob(f"{glob}/plan.json")):
+        if f.parent == week:
+            continue
+        try:
+            plan = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        for p in plan.get("posts", []):
+            try:
+                if 0 < (start - date.fromisoformat(p["date"])).days <= days:
+                    out.append(f"- {p['date']}: " + p.get("x_text", "").replace("\n", " / "))
+            except (KeyError, ValueError):
+                continue
+    return "\n".join(out) or "(none)"
+
+
 def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages: int | None = None,
         product: dict | None = None) -> dict | None:
     """Run the meeting from where team_state.json left off. max_stages=1 runs one stage and returns None unless the
@@ -166,6 +187,7 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
     dates = [start + timedelta(days=i) for i in range(days)]
     days_txt = ctx["days_txt"]
     common = dict(app_description=ctx["app_description"], app_menus=ctx["app_menus"], brand_rules=ctx["brand_rules"])
+    common["recent_posts"] = recent_posts(week, start, (product or {}).get("week_dir", "runs/x-week-{yyyymmdd}"))
     common["owner_rules"] = owner_notes([], voice)   # the owner's own notes (voice file, 사람), for panel and editor
     max_chars = wcfg["max_draft_weighted"] // 2
 

@@ -68,8 +68,8 @@ team:
   # 22:34: an idea round first (ideas_per_day scenes, reader and growth pick ideas_picked), writers write those
   ideas_per_day: 10
   ideas_picked: 3
-  prompts: {ideas: prompts/x_team_ideas_v2.md, idea_pick: prompts/x_team_idea_pick_v1.md,
-            writer: prompts/x_team_writer_v3.md, review: prompts/x_team_review_v3.md,
+  prompts: {ideas: prompts/x_team_ideas_v3.md, idea_pick: prompts/x_team_idea_pick_v1.md,
+            writer: prompts/x_team_writer_v4.md, review: prompts/x_team_review_v3.md,
             revise: prompts/x_team_revise_v1.md, editor: prompts/x_team_editor_v3.md}
   candidates_per_writer_per_day: 2
   writers:
