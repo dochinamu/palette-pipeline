@@ -23,8 +23,10 @@ permissions:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       X_OAUTH2_ACCESS_TOKEN: ${{ secrets.X_OAUTH2_ACCESS_TOKEN }}
       X_OAUTH2_REFRESH_TOKEN: ${{ secrets.X_OAUTH2_REFRESH_TOKEN }}
       X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
@@ -40,7 +42,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: |
+          # screen-recording posts (config/x.yaml palette_video) record the app and a Claude agent checks the video
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -r requirements.txt && python -m playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
       - name: Post today's X post
         run: |
           D="${{ inputs.date }}"
