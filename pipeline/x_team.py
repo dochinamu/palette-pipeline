@@ -101,7 +101,7 @@ def enforce(picks: dict, cands: list[dict], days: int, blocking: list[str]) -> l
         chosen = next((c for c in ok if p and c["cid"] == p["cid"]), None)
         if chosen:
             out.append((chosen, p["reason"]))
-        elif p and p["cid"] == "" and not ok:
+        elif p and p["cid"] == "":     # the editor said nothing is good enough: respect it (owner 2026-12-06 22:10)
             out.append((None, p["reason"]))
         elif ok:
             best = max(ok, key=avg_score)
@@ -301,6 +301,24 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
     return finish(week, start, dates, st, tcfg, blocking, product, ctx["day_meta"])
 
 
+def review_md(dates: list, cands: list, blocking: list, top: int = 3) -> str:
+    """For the owner's review (2026-12-06 22:01: drafts get her review before posting): per day, the best drafts by
+    panel average, picked or not, with the panel's lowest-scoring comment."""
+    out = ["", "## 검토용 후보 (날마다 패널 평균 상위)", ""]
+    for i, d in enumerate(dates, 1):
+        day = sorted([c for c in cands if c["day"] == i and not c.get("withdrawn")], key=avg_score, reverse=True)[:top]
+        out.append(f"### {d}")
+        for c in day:
+            worst = min(c["reviews"].values(), key=lambda r: r["score"]) if c.get("reviews") else {}
+            mark = " (막힘)" if final_blocked(c, blocking) else ""
+            out.append(f"- {c['cid']} 평균 {avg_score(c)}{mark}, {c['pattern']}")
+            out.extend("  > " + ln for ln in c["text"].splitlines())
+            if worst:
+                out.append(f"  가장 낮은 평가 {worst['score']}점: {worst['comment']}")
+        out.append("")
+    return "\n".join(out)
+
+
 def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list, product: dict | None = None,
            day_meta: list | None = None) -> dict:
     cands, minutes = st["cands"], st["minutes"]
@@ -325,7 +343,7 @@ def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list,
             "source": "pipeline/x_team.py, " + ", ".join(tcfg["prompts"].values()) + f", {tcfg['model']}",
             "patterns": st["patterns"], "posts": posts, "skipped_days": skipped, "candidates": cands}
     write_json(week / "plan.json", plan)
-    (week / "plan.md").write_text(render_md(plan), encoding="utf-8")
+    (week / "plan.md").write_text(render_md(plan) + review_md(dates, cands, blocking), encoding="utf-8")
     (week / "meeting.md").write_text(f"# X 마케팅 팀 회의록 {start} ({now_iso()})\n\n"
                                      + "\n".join(minutes + decision) + "\n", encoding="utf-8")
     log(week, "stages", {"stage": "x_team", "model": tcfg["model"], "usage": st["usage"],
