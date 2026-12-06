@@ -44,6 +44,13 @@ jobs:
       - name: Post today's X post
         run: |
           D="${{ inputs.date }}"
+          # GitHub's own schedule runs here start hours late; a late run after midnight would post the next day's
+          # post at night. Scheduled runs only act in the evening (19-23 KST); the on-time start comes from the
+          # owner's external schedule (workflow_dispatch). Owner decision 2026-12-06 21:40.
+          H=$(TZ=Asia/Seoul date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 19 ] || [ "$H" -gt 23 ]; }; then
+            echo "late scheduled run ($H KST), skipping"; exit 0
+          fi
           if [ -z "$D" ]; then D=$(TZ=Asia/Seoul date +%F); fi
           W=$(grep -l "\"date\": \"$D\"" runs/x-week-*/plan.json 2>/dev/null | sort | tail -1 | xargs -r dirname)
           if [ -z "$W" ]; then
