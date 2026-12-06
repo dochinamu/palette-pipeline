@@ -1024,6 +1024,90 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:36:50+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 표지부터 스틸 2~5까지 책장을 넘기며 도시별 현지 시각이 붙은 음식 사진이 나오고, 화면 문구(Next page, Back, Local time 등)도 게시글처럼 영어입니다. 오류나 개인정보는 보이지 않으며, \"From\"에 나오는 pip, sunny 같은 이름은 앱 자체 콘텐츠의 사진 출처 표기로 판단했습니다.",
+          "usage": {
+            "input_tokens": 6827,
+            "output_tokens": 745,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.038214200000000004
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -1065,6 +1149,22 @@
       "post_id": "1207-x",
       "status": "deleted",
       "tweet_id": "2129559130029592815"
+    },
+    {
+      "at": "2026-12-06T22:36:54+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "what is someone in another city eating right now?\n\ni made a book of meal photos from around the world, each page with that city's local time.\n\nyou just turn the pages.\n\nhttps://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "link": "https://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1207-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129570779134353882",
+      "url": "https://x.com/booreokjam1/status/2129570779134353882"
     }
   ]
 }
