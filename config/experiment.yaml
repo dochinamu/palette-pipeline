@@ -73,7 +73,9 @@ week_plan:
   # 2026-12-02 21:40 owner's screenshot of the app: course "전자레인지 콩나물밥 코스" (5 meals, in this order).
   # 2026-12-05 owner's screenshot of the app with 두부: course meal 1 "초간단 시오콘부치즈두부", next meals offered:
   # 두부김치, 두부조림, 마파두부.
-  app_menus: ["전자레인지 콩나물밥 코스: 전자레인지 콩나물밥, 콩나물국, 콩나물 무침, 콩나물 불고기, 초간단 콩나물밥",
+  # 2026-12-06 23:20: the app's own example course a first-time visitor sees (예시부터 볼래요), filmed for screen posts.
+  app_menus: ["양배추 코스 (앱 첫 화면의 예시): 성시경 양배추볶음, 다음 끼니로 양배추계란덮밥(이어 쓰는 재료 양배추, 간장), 양배추라면(이어 쓰는 재료 양배추, 청양고추)",
+              "전자레인지 콩나물밥 코스: 전자레인지 콩나물밥, 콩나물국, 콩나물 무침, 콩나물 불고기, 초간단 콩나물밥",
               "두부: 초간단 시오콘부치즈두부 (코스 첫 끼), 다음 메뉴로 두부김치, 두부조림, 마파두부"]
   # Topic pillars (owner chose all six, 2026-12-02 03:15). The frame (problem / feature) is the experiment; the pillar
   # is only the topic. Pillars rotate separately inside each condition, so every pillar lands in both conditions about
