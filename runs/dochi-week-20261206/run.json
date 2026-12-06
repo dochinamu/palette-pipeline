@@ -424,6 +424,173 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-06T21:50:33+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 218,
+              "y": 32
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 477,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "1번 스틸에는 World Table 표지가 정상적으로 나오고, 2번 스틸에서 첫 페이지(서울, 9:49 pm 하프앤하프 피자)가 열려 오류나 개인정보 문제는 없습니다. 다만 2~6번 스틸이 모두 같은 페이지에 멈춰 있어 글에서 말하는 '페이지 넘기기'와 여러 도시의 현지 시간이 전혀 보이지 않으므로, 몇 페이지를 넘기는 장면을 넣어 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6577,
+            "output_tokens": 878,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.05392040000000001
+          },
+          "revision": {
+            "note": "I replaced the swipes with taps on the \"Next page\" button at (315, 804), because the stills show swiping never turned the page and that button is how the book moves forward. I also took out the first tap at the top, so the take now opens the issue from the cover and turns five pages to show several cities and their local times.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10765,
+              "output_tokens": 1141,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0813744
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 453,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 WORLD TABLE 표지에서 시작해 스틸 2~5에서 반반 피자, 푸딩 빙수 등 도시별 현지 시각이 적힌 음식 페이지를 넘기는 모습이 게시글 내용과 정확히 맞고, 오류·빈 화면·개인정보 노출은 없습니다(보낸 사람 momo, dal 등은 앱 콘텐츠 속 닉네임으로 보임). 다만 스틸 5와 6이 같은 페이지이고 모든 스틸에서 화면 아래 절반이 비어 있어, 잘라내면 X에서 더 보기 좋을 것 같습니다.",
+          "usage": {
+            "input_tokens": 6561,
+            "output_tokens": 859,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.039832599999999996
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -442,6 +609,22 @@
       "status": "published",
       "tweet_id": "2129253948234350906",
       "url": "https://x.com/booreokjam1/status/2129253948234350906"
+    },
+    {
+      "at": "2026-12-06T21:50:36+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "what is someone in another city eating right now?\n\ni made a book of meal photos from around the world, each page with that city's local time.\n\nyou just turn the pages.\n\nhttps://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "link": "https://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1207-x_2.mp4",
+      "status": "published",
+      "tweet_id": "2129559130029592815",
+      "url": "https://x.com/booreokjam1/status/2129559130029592815"
     }
   ]
 }
