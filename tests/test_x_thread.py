@@ -32,3 +32,10 @@ def test_reply_goes_into_the_request(monkeypatch):
     x.create_post("둘째", media_ids=["m1"], reply_to="8")
     assert sent[0] == {"text": "둘째", "media": {"media_ids": ["m1"]}, "reply": {"in_reply_to_tweet_id": "8"}}
     assert weighted_length("가나") == 4
+
+
+def test_owner_text_skips_style_rules_but_not_length():
+    mine = {**POST, "owner_text": True, "x_thread": ["“언니! 포폴 정리는 어떻게 했어?”", "그래서 만들었어요"]}
+    assert xp.check(mine, *xp.compose(mine, CFG)[:2], CFG)[0] == []
+    drafted = {**mine, "owner_text": False}
+    assert any(i["what"] == "!" for i in xp.check(drafted, *xp.compose(drafted, CFG)[:2], CFG)[0])

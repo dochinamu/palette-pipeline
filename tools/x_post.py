@@ -63,7 +63,9 @@ def compose(post: dict, cfg: dict) -> tuple[str, str, str]:
 
 
 def check(post: dict, text: str, body: str, cfg: dict) -> tuple[list[dict], int]:
-    issues = text_issues(body)
+    # the style rules (pipeline.experiment.text_issues) are for drafts the pipeline writes; text the owner wrote
+    # herself ("owner_text": true) is hers, so only the length and the reviewer's block still apply (2026-12-07)
+    issues = [] if post.get("owner_text") else text_issues(body)
     if post.get("x_thread"):      # each part has its own limit
         n = max(weighted_length(t, cfg["url_weight"]) for t in parts(post, cfg))
     else:
