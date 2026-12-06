@@ -546,3 +546,4 @@
 - 23:15 사람: "use case만 계속 올리는 게 앱을 소개하는 가장 좋은 방법이냐" → 형식을 섞기로 하고 첫 번째로 "화면 보여주기"를 고름. config/x.yaml format_order(지금은 screen만), formats_available(scene, screen, maker, useful, question). 처음 방문자가 보는 화면을 x-explore 워크플로로 확인: 첫 화면 세 갈래 → "예시부터 볼래요" → 양배추 코스(성시경 양배추볶음, 양배추계란덮밥, 양배추라면). 로그인이나 AI 호출 없이 보임. 이걸 찍는 고정 촬영 단계(palette_video.shots.screen), utm_source=recording으로 열고 방문 집계에서 뺌(config/exclusions.json skip_utm_sources, tools/app_visits.py). x-daily에 녹화 도구 설치. 12-07 회의를 화면 형식으로 다시 돌림(이전 결과는 *_v3_scene).
 - 23:20 화면 형식 첫 회의: 아이디어는 양배추 코스였는데 작가들이 콩나물로 씀. 원인: 앱이 실제 제안한 메뉴 목록(app_menus)에 양배추 코스가 없어서 "앱이 제안했다"고 쓰려면 콩나물만 가능했음. app_menus에 앱 첫 화면 예시인 양배추 코스 추가 후 다시 돌림.
 - 23:33 사람이 12-07 글(a2, 화면 영상) 승인. plan.json approved: true. 내일 19:58 예약 작업이 x-daily를 돌리면 영상과 함께 올라감.
+- 23:45 사람: 솔로몬 글을 한국어 초안 A로, 12-07에 올리기로. 1209-x를 하이디라오(1208-x) 앞으로 옮기고 한국어로 바꿈(원래 영어 초안은 '일주일 뒤'라 지금 앱과 다름). 녹화에서 쓰는 예시 고민도 한국어로.

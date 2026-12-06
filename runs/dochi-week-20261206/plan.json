@@ -349,6 +349,85 @@
    }
   },
   {
+   "id": "1209-x",
+   "date": "2026-12-09",
+   "condition": "질문형 해설 예고",
+   "x_text": "친구 고민엔 답이 잘 나오는데, 내 고민은 왜 어려울까요?\n\n오늘 밤 고민을 유리병에 넣어 두면\n내일 밤, 바다 건너 누군가의 편지처럼 메일로 돌아와요.\n그 편지에 답장해 보세요.",
+   "fact": "You write a worry tonight; the next night it comes back by email as a letter from someone across the sea, and you can write back.",
+   "verdict": "pass",
+   "panel_avg": 4.75,
+   "editor_reason": "일주일 뒤 이메일, 바다 건너라는 설정을 정확히 담았고 첫 질문만으로도 글이 서요. 그래서 a8·b7보다 점수가 높은 19점이에요.",
+   "chosen_from": "a7",
+   "issues": [],
+   "originality": {
+    "ref": "2128899814800953667",
+    "jaccard3": 0.07,
+    "common_chars": 6,
+    "block": false
+   },
+   "app": "solomon",
+   "app_url": "https://solomon-teal.vercel.app",
+   "lang": "ko",
+   "link": "https://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
+   "shots": {
+    "steps": [
+     {
+      "do": "wait",
+      "ms": 1500
+     },
+     {
+      "do": "hover",
+      "x": 360,
+      "y": 1120
+     },
+     {
+      "do": "wait",
+      "ms": 1000
+     },
+     {
+      "do": "tap",
+      "x": 360,
+      "y": 685
+     },
+     {
+      "do": "wait",
+      "ms": 1500
+     },
+     {
+      "do": "tap",
+      "x": 360,
+      "y": 520
+     },
+     {
+      "do": "wait",
+      "ms": 800
+     },
+     {
+      "do": "type",
+      "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+     },
+     {
+      "do": "wait",
+      "ms": 1500
+     },
+     {
+      "do": "hover",
+      "x": 360,
+      "y": 1120
+     },
+     {
+      "do": "wait",
+      "ms": 1500
+     }
+    ],
+    "note": "Opens on the beach-and-bottle title screen, then presses the single large '눌러서 쓰기' (tap to write) button. Only the first screen is visible, so the writing area's position is a guess; the tap at (360, 520) assumes a centred note field. The plan types one short made-up worry and stops there: it never touches send or an email field. It ends holding the written note as the final still. If the field turns out to sit elsewhere, adjust that tap position.",
+    "dropped": [],
+    "made_at": "2026-12-06T00:53:38+09:00"
+   },
+   "previous_x_text": "what if your worry came back to you as someone else's?\n\nwrite it down and leave it in the bottle.\n\na week later it shows up in your inbox, like a letter from someone across the sea.",
+   "owner_note": "owner 2026-12-06 23:43: Korean, draft A, posted 12-07 (before 하이디라오)"
+  },
+  {
    "id": "1208-x",
    "date": "2026-12-08",
    "condition": "대비 숫자형",
@@ -449,83 +528,6 @@
     "note": "Opens on the sauce bar. Taps the 칠리소스 recipe, then switches back to 쏸라소스 so the recipe change is visible. Then adds four sauces whose containers are circled for this recipe (중국식초, 쪽파, 참기름) plus 고춧가루, so the bowl at the top fills up. Scrolls down briefly to show the recipe checklist, then returns to the filled bowl as the final still. Nothing pressed leaves a trace.",
     "dropped": [],
     "made_at": "2026-12-06T00:53:26+09:00"
-   }
-  },
-  {
-   "id": "1209-x",
-   "date": "2026-12-09",
-   "condition": "질문형 해설 예고",
-   "x_text": "what if your worry came back to you as someone else's?\n\nwrite it down and leave it in the bottle.\n\na week later it shows up in your inbox, like a letter from someone across the sea.",
-   "fact": "You write a worry, and a week later it comes back by email as if someone across the sea wrote it.",
-   "verdict": "pass",
-   "panel_avg": 4.75,
-   "editor_reason": "일주일 뒤 이메일, 바다 건너라는 설정을 정확히 담았고 첫 질문만으로도 글이 서요. 그래서 a8·b7보다 점수가 높은 19점이에요.",
-   "chosen_from": "a7",
-   "issues": [],
-   "originality": {
-    "ref": "2128899814800953667",
-    "jaccard3": 0.07,
-    "common_chars": 6,
-    "block": false
-   },
-   "app": "solomon",
-   "app_url": "https://solomon-teal.vercel.app",
-   "lang": "en",
-   "link": "https://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
-   "shots": {
-    "steps": [
-     {
-      "do": "wait",
-      "ms": 1500
-     },
-     {
-      "do": "hover",
-      "x": 360,
-      "y": 1120
-     },
-     {
-      "do": "wait",
-      "ms": 1000
-     },
-     {
-      "do": "tap",
-      "x": 360,
-      "y": 685
-     },
-     {
-      "do": "wait",
-      "ms": 1500
-     },
-     {
-      "do": "tap",
-      "x": 360,
-      "y": 520
-     },
-     {
-      "do": "wait",
-      "ms": 800
-     },
-     {
-      "do": "type",
-      "text": "i keep worrying i'm falling behind everyone else."
-     },
-     {
-      "do": "wait",
-      "ms": 1500
-     },
-     {
-      "do": "hover",
-      "x": 360,
-      "y": 1120
-     },
-     {
-      "do": "wait",
-      "ms": 1500
-     }
-    ],
-    "note": "Opens on the beach-and-bottle title screen, then presses the single large '눌러서 쓰기' (tap to write) button. Only the first screen is visible, so the writing area's position is a guess; the tap at (360, 520) assumes a centred note field. The plan types one short made-up worry and stops there: it never touches send or an email field. It ends holding the written note as the final still. If the field turns out to sit elsewhere, adjust that tap position.",
-    "dropped": [],
-    "made_at": "2026-12-06T00:53:38+09:00"
    }
   },
   {
