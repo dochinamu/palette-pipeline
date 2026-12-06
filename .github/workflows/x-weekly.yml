@@ -102,5 +102,6 @@ jobs:
           git add -A runs/ config/x_voice.md docs/hypotheses.md
           if ! git diff --cached --quiet; then
             git commit -m "x-weekly ${{ steps.when.outputs.start }}: 팀 회의 결과 (Actions)"
+            git pull --rebase -q origin v2-threads-hypothesis
             git push origin HEAD:v2-threads-hypothesis
           fi
