@@ -113,6 +113,10 @@ jobs:
           git config user.name "palette-pipeline bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A runs/
+          # dry runs: keep the checker's stills in the repo so the video can be looked at without the artifact
+          if [ "${{ inputs.dry }}" = "true" ]; then
+            for f in runs/dochi-week-*/video/*_frames/*.png; do [ -f "$f" ] && git add -f "$f"; done
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "dochi-daily: 게시 기록 (Actions)"
             git pull --rebase -q origin v2-threads-hypothesis
