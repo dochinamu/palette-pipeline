@@ -140,8 +140,8 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
     import pipeline.x_team as xt
     for d in ("prompts", "config", "docs", "runs/x-week-20261205"):
         (tmp_path / d).mkdir(parents=True, exist_ok=True)
-    for f in ("x_team_writer_v2.md", "x_team_review_v2.md", "x_team_revise_v1.md", "x_team_editor_v3.md",
-              "x_patterns_v1.md"):
+    for f in ("x_team_ideas_v1.md", "x_team_idea_pick_v1.md", "x_team_writer_v3.md", "x_team_review_v2.md",
+              "x_team_revise_v1.md", "x_team_editor_v3.md", "x_patterns_v1.md"):
         shutil.copy(ROOT / "prompts" / f, tmp_path / "prompts" / f)
     (tmp_path / "config" / "brand_rules.md").write_text("# r\n\n## Value to convey\nenjoy\n\n## Never (owner's rules)\n- x\n",
                                                         encoding="utf-8")
@@ -160,7 +160,13 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
 
     def call(cfg, prompt, schema):
         calls.append(schema.__name__)
+        if schema is xt.Ideas:
+            return _parsed(schema, {"ideas": [{"day": d, "scene": f"장면 {d}-{k}", "first_line": f"첫 줄 {d}-{k}",
+                                               "app_role": ""} for d in (1, 2) for k in range(4)]})
+        if schema is xt.IdeaPicks:
+            return _parsed(schema, {"days": [{"day": 1, "idx": [1, 2], "why": "찔림"}]})   # day 2 left out
         if schema is xw.Drafts:
+            assert "장면 1-1" in prompt and "장면 2-0" in prompt            # chosen ideas, and day 2's fallback
             w = "A" if "카피라이터 A" in prompt else "B"
             return _parsed(schema, {"candidates": [
                 {"day": 1, "pattern": "P", "text": f"{w} 첫날 글", "fact": "f"},
@@ -192,11 +198,12 @@ def test_x_team_discussion_end_to_end(tmp_path, monkeypatch):
     while plan is None:   # one stage per command, as pipeline.x_team --step does
         plan = xt.run(week, date(2026, 12, 5), 2, call, max_stages=1)
         steps += 1
-    assert steps == 7     # write, panel1, revise, panel2, revise2, panel3, editor (patterns.json existed)
+    assert steps == 8     # ideas, write, panel1, revise, panel2, revise2, panel3, editor (patterns.json existed)
     assert calls.count("Drafts") == 2 and calls.count("PanelReview") == 8 and calls.count("Revisions") == 2
     assert [(p["id"], p["chosen_from"], p["x_text"]) for p in plan["posts"]] == [("1205-x", "b1", "B 첫날 글 고침")]
     assert "대신함" in plan["posts"][0]["editor_reason"] and plan["skipped_days"] == ["2026-12-06"]
     b2 = next(c for c in plan["candidates"] if c["cid"] == "b2")
     assert b2["code_issues"] and b2["history"][0]["text"] == "B 둘째날 글"        # revision broke a rule -> blocked
     m = (week / "meeting.md").read_text(encoding="utf-8")
+    assert "[채택] 첫 줄 1-1" in m and "고른 이유: 찔림" in m
     assert "의도한 표현이라 유지" in m and "철회" in m and "패널 2차 평가" in m and "편집장 결정" in m

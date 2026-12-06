@@ -35,12 +35,13 @@ scout:
   search: true
   queries:
     # X matches whole words split by spaces, so Korean endings (만들었어요) do not match a stem; use nouns.
-    - "(앱 OR 서비스) (출시 OR 오픈 OR 런칭 OR 베타) lang:ko -is:retweet -is:reply"
-    - "(1인개발 OR 사이드프로젝트 OR 인디개발 OR 개인개발) lang:ko -is:retweet -is:reply"
-    - "(레시피 OR 집밥 OR 자취요리 OR 요리) 앱 lang:ko -is:retweet -is:reply"
+    # 22:34 owner: references must be home-cooking posts readers loved, not app launches or indie dev logs
+    - "(자취요리 OR 자취밥 OR 혼밥 OR 집밥) lang:ko -is:retweet -is:reply"
+    - "(저녁메뉴 OR 오늘저녁 OR 레시피) lang:ko -is:retweet -is:reply"
+    - "(냉장고 OR 장보기 OR 남은재료) 요리 lang:ko -is:retweet -is:reply"
   per_query: 25          # posts per query (10..100 per request)
   max_posts: 100         # hard cap per run, all queries and manual links together
-  min_engagement: 5      # likes + reposts + replies + quotes; below this a found post is not a "promoted well" example
+  min_engagement: 20     # likes + reposts + replies + quotes; below this a found post is not a "promoted well" example
   top_n: 30
   per_author: 2
   keep_text_days: 14     # older x_refs.json files lose their "text" fields (metrics stay); docs/tasks/x_pipeline.md
@@ -53,7 +54,7 @@ week:
   prompts: {patterns: prompts/x_patterns_v1.md, write: prompts/x_write_v1.md, review: prompts/x_review_v1.md}
   min_pattern_authors: 3       # a pattern counts only if at least this many different accounts show it
   candidates_per_day: 3
-  max_draft_weighted: 200      # X weighted length of the text before the link (Korean counts 2)
+  max_draft_weighted: 240      # X weighted length of the text before the link (Korean counts 2)
   originality: {min_common_chars: 12, max_jaccard3: 0.30}   # code check against every reference post
 
 # Marketing team (pipeline/x_team.py; owner 2026-12-05 22:47: agents that discuss and check each other, not one line).
@@ -64,7 +65,11 @@ team:
   effort: medium
   max_tokens: 16000
   # v2 2026-12-06 22:00: owner found week 1 posts poor (one tofu course everywhere, the app "finding" menus, lenient panel)
-  prompts: {writer: prompts/x_team_writer_v2.md, review: prompts/x_team_review_v2.md,
+  # 22:34: an idea round first (ideas_per_day scenes, reader and growth pick ideas_picked), writers write those
+  ideas_per_day: 10
+  ideas_picked: 3
+  prompts: {ideas: prompts/x_team_ideas_v1.md, idea_pick: prompts/x_team_idea_pick_v1.md,
+            writer: prompts/x_team_writer_v3.md, review: prompts/x_team_review_v2.md,
             revise: prompts/x_team_revise_v1.md, editor: prompts/x_team_editor_v3.md}
   candidates_per_writer_per_day: 2
   writers:

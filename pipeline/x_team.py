@@ -114,7 +114,28 @@ def enforce(picks: dict, cands: list[dict], days: int, blocking: list[str]) -> l
 
 # revise2/panel3 (owner 2026-12-06 22:26: the meeting writes until it has a post, it does not give up): a third round
 # runs only for days where no allowed draft averages 4 after round 2.
-STAGES = ["patterns", "write", "panel1", "revise", "panel2", "revise2", "panel3", "editor"]
+class Idea(BaseModel):
+    day: int
+    scene: str
+    first_line: str
+    app_role: str
+
+
+class Ideas(BaseModel):
+    ideas: list[Idea]
+
+
+class DayPick(BaseModel):
+    day: int
+    idx: list[int]
+    why: str
+
+
+class IdeaPicks(BaseModel):
+    days: list[DayPick]
+
+
+STAGES = ["patterns", "ideas", "write", "panel1", "revise", "panel2", "revise2", "panel3", "editor"]
 
 
 def _parallel(jobs: list):
@@ -266,6 +287,37 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
             st["patterns"] = pats
             write_json(pat_file, {"made_at": now_iso(), "patterns": pats})
             write_voice(pats, now_iso(), voice)
+        elif stage == "ideas" and "ideas" not in prm:
+            st["ideas"] = {}                     # products without an idea round (Dochi's prompts)
+        elif stage == "ideas":
+            # owner 2026-12-06 22:32: many scene ideas first, the reader and growth pick, then the writers write those
+            pat_view = json.dumps([{k: p[k] for k in ("name", "first_line", "structure", "skeleton")}
+                                   for p in st["patterns"]], ensure_ascii=False, indent=1)
+            got, usage["ideas"] = call(lcfg, prm["ideas"].format(**common, patterns=pat_view, days=days_txt,
+                                                                   n=tcfg.get("ideas_per_day", 10)), Ideas)
+            pool = [i.model_dump() for i in got.ideas if 1 <= i.day <= days]
+            for k, i in enumerate(pool):
+                i["idx"] = k
+            picked, usage["idea_pick"] = call(lcfg, prm["idea_pick"].format(
+                owner_rules=common["owner_rules"], ideas=json.dumps(pool, ensure_ascii=False),
+                k=tcfg.get("ideas_picked", 3)), IdeaPicks)
+            chosen = {}
+            for dp in picked.days:
+                chosen[dp.day] = [pool[i] for i in dp.idx if 0 <= i < len(pool) and pool[i]["day"] == dp.day]
+            for d in range(1, days + 1):        # a day the pickers skipped keeps its first ideas
+                if not chosen.get(d):
+                    chosen[d] = [i for i in pool if i["day"] == d][:tcfg.get("ideas_picked", 3)]
+            st["ideas"] = {str(d): v for d, v in chosen.items()}
+            minutes.extend(["## 0b. 장면 아이디어", ""])
+            for d in range(1, days + 1):
+                minutes.append(f"### day {d}")
+                ids = {i["idx"] for i in chosen[d]}
+                minutes.extend(f"- {'[채택] ' if i['idx'] in ids else ''}{i['first_line']} / {i['scene']}"
+                               for i in pool if i["day"] == d)
+                why = next((dp.why for dp in picked.days if dp.day == d), "")
+                if why:
+                    minutes.append(f"- 고른 이유: {why}")
+                minutes.append("")
         elif stage == "write":
             minutes.extend(["## 0. 리서처: 이번 주 패턴", ""]
                            + [f"- {p['name']} (계정 {p['authors']}곳): {p['skeleton']}" for p in st["patterns"]]
@@ -275,7 +327,8 @@ def run(week, start: date, days: int, call, xcfg: dict | None = None, max_stages
             res = _parallel([(w["key"], (lambda w=w: call(lcfg, prm["writer"].format(
                 **common, role=w["role"], angle=w["angle"], avoid_words=ctx["avoid_words"],
                 patterns=pat_view, owner_notes=owner_notes(refs, voice), days=days_txt,
-                n=tcfg["candidates_per_writer_per_day"], max_chars=max_chars), Drafts))) for w in tcfg["writers"]])
+                n=tcfg["candidates_per_writer_per_day"], max_chars=max_chars,
+                ideas=json.dumps(st.get("ideas") or {}, ensure_ascii=False)), Drafts))) for w in tcfg["writers"]])
             for w in tcfg["writers"]:
                 parsed, usage[f"write_{w['key']}"] = res[w["key"]]
                 k = 0
