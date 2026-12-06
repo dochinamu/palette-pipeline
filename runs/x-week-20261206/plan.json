@@ -1,0 +1,288 @@
+{
+  "week": "2026-12-06",
+  "kind": "x",
+  "product": "palette",
+  "made_at": "2026-12-06T22:12:00+09:00",
+  "source": "pipeline/x_team.py, prompts/x_team_writer_v2.md, prompts/x_team_review_v2.md, prompts/x_team_revise_v1.md, prompts/x_team_editor_v2.md, claude-opus-5-5",
+  "patterns": [
+    {
+      "name": "짧은 개발 일지",
+      "first_line": "First-person sentence saying what was just made or added to the app or game. No hook or question, just a plain report.",
+      "structure": "Very short: 1 to 3 lines. There's one line of progress news, sometimes a short line about the feeling or intent behind it, then a block of hashtags in Korean, English and sometimes Japanese. Media is attached at the end.",
+      "product_mention": "The product is the subject from the first word, either by name or as 'what I'm making'. There's no separate pitch.",
+      "ending": "Ends with the hashtag block and an attached image or clip. Sometimes a short question to the reader comes right before the hashtags.",
+      "skeleton": "[what I just added or built, in one line]\n\n([one line on the mood or goal behind it] [optional short question to the reader])\n\n[hashtag block: solo dev / indie / gamedev tags in several languages] [image or clip]",
+      "why": "A low-effort visual update with community hashtags reaches other solo makers who like and reply to each other, even when the account has almost no followers.",
+      "refs": [
+        "2129405036556075142",
+        "2129525811086831671",
+        "2129162936237367663",
+        "2129398144861712849"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "출시·업데이트 공지",
+      "first_line": "Product name plus news (opened, new version, raised money, roadmap), usually with an exclamation mark and an emoji.",
+      "structure": "3 to 8 lines in short paragraphs separated by blank lines. The news comes first, then one paragraph listing what the product now does in plain benefit terms. Some posts add a dated roadmap or a second line repeating the headline.",
+      "product_mention": "Named in the first line and kept as the subject throughout. Features are described as what the user can now do.",
+      "ending": "Ends with a link, often after a pointing emoji, sometimes with a polite request to try it or support it, or with a single hashtag.",
+      "skeleton": "[product name] [what just happened: launch / new version / milestone]! [emoji]\n\n[what the user can now do, in one or two sentences]\n\n[small request to try or support it]\n👉 [link]",
+      "why": "Clear, upbeat news with one concrete ask gives existing followers an easy reason to click, reply or share, which matters more than reach when the account is small.",
+      "refs": [
+        "2127499555323470208",
+        "2129398144861712849",
+        "2129388607781974390",
+        "2129473443171332214"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "헤드라인+번호 목록",
+      "first_line": "A headline-like line with a date, time or label that signals urgency or a briefing. It reads like a title, not a sentence to the reader.",
+      "structure": "A title line, optionally a one-line setup ('remember just these'), then numbered or emoji-labelled items, each one line of practical information. The post is long and often cut off into a 'more' fold.",
+      "product_mention": "Usually no own product. When there is one, it shows up as a name or tool inside one list item.",
+      "ending": "Ends mid-list with a link and/or attached image. The value is in saving the post, not in a closing line.",
+      "skeleton": "[date/time or label] [the topic as a headline]\n([one line on why the reader needs this])\n\n1. [practical point]\n2. [practical point]\n3. [practical point]\n[link or image]",
+      "why": "Scannable, useful lists get bookmarked and retweeted, which pushes reach far beyond follower count.",
+      "refs": [
+        "2129492847342617052",
+        "2129440496775000266",
+        "2129346791833575889",
+        "2129225764726100276",
+        "2129499576298266752"
+      ],
+      "authors": 5
+    },
+    {
+      "name": "변화 전후 이야기",
+      "first_line": "A personal or observed scene that sets up a change: something used to be one way and is now another, or a follow-up to an earlier complaint.",
+      "structure": "Conversational prose in 2 to 4 paragraphs. Line 1 is the 'before' or the situation, then the 'after' with one concrete result or contrast, then a short explanation of how or why. It runs long and gets folded.",
+      "product_mention": "Late or implicit. The tool or method shows up as the reason for the change, after the reader has been drawn in by the story.",
+      "ending": "Ends in the middle of the explanation, with a link or the cut-off inviting the reader to open the full post.",
+      "skeleton": "[how things were before / the earlier problem]\n[what changed, with one concrete result]\n\n[how it was done or why it happened, in plain words]\n[link]",
+      "why": "A relatable before/after with a single measurable result feels like honest experience rather than an ad, so readers trust it and stay to read the explanation.",
+      "refs": [
+        "2129167772789993597",
+        "2127235668887965894",
+        "2129371629495189935",
+        "2127363626923397335"
+      ],
+      "authors": 4
+    }
+  ],
+  "posts": [],
+  "skipped_days": [
+    "2026-12-06"
+  ],
+  "candidates": [
+    {
+      "cid": "a1",
+      "writer": "a",
+      "day": 1,
+      "pattern": "변화 전후 이야기",
+      "text": "저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\n\n오늘은 그중 제일 당기던 콩나물밥 하나.\n링크만 붙여 넣으면 레시피는 팔레트키친이 읽어 줘요.\n김 오르는 그릇 앞에 앉는 저녁이에요.",
+      "fact": "먹고 싶은 메뉴 하나를 고르거나 레시피 영상 링크를 붙여 넣으면 앱이 레시피를 읽는다. 콩나물밥(전자레인지 콩나물밥, 초간단 콩나물밥)은 앱이 실제로 만든 코스에 있는 메뉴다.",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129473443171332214",
+        "jaccard3": 0.005,
+        "common_chars": 3,
+        "block": false
+      },
+      "reviews": {
+        "brand": {
+          "cid": "a1",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "\"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\"로 시작해 \"그중 제일 당기던 콩나물밥 하나\"로 이어지는 흐름은 사장님 입장과 맞고, 금지 표현이나 사실과 다른 주장도 없습니다. 다만 \"링크만 붙여 넣으면 레시피는 팔레트키친이 읽어 줘요\"는 여전히 기능 안내처럼 읽히고, \"김 오르는 그릇 앞에 앉는 저녁이에요\"도 흔한 표현이라 피드에서 기억에 남지 않습니다.",
+          "suggestion": "기능 문장을 장면 안에 넣어 보세요. 예: \"몇 달 묵힌 그 링크를 붙여 넣으니 재료랑 순서가 바로 정리돼 있었어요.\" 메뉴도 실제 코스에 있는 이름을 써서 \"전자레인지 콩나물밥\"으로 구체적으로 적으면 좋겠습니다. 끝 문장은 이런 감각적인 한 장면으로 바꿔 주세요: \"양념장 한 숟갈 둘러 비비는 소리부터 맛있는 저녁.\""
+        },
+        "reader": {
+          "cid": "a1",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "첫 줄 \"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\"는 찔려서 멈추게 되지만, 가운데 \"링크만 붙여 넣으면 레시피는 팔레트키친이 읽어 줘요.\"는 여전히 사용 안내처럼 읽히고 마지막 \"김 오르는 그릇 앞에 앉는 저녁이에요.\"는 누구 저녁인지 장면이 흐려서 금방 잊힙니다. 게시물에 링크가 없어 \"링크만 붙여 넣으면\"이 무슨 링크인지도 한 번에 안 들어옵니다.",
+          "suggestion": "앱 설명 줄은 \"저장만 해 둔 영상 링크를 붙여 넣었더니 레시피가 바로 정리돼서\"처럼 내가 한 일로 바꾸세요. 끝 줄은 \"콩나물 냄새 올라오는 그릇에 양념장 한 숟갈 둘러 비비는 저녁\"처럼 손이 움직이는 구체적인 장면으로 끝내세요."
+        },
+        "growth": {
+          "cid": "a1",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "첫 줄 \"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\"는 혼자서도 찔리는 질문이라 손을 멈추게 합니다. 그런데 바로 뒤 \"링크만 붙여 넣으면 레시피는 팔레트키친이 읽어 줘요.\"가 사용 안내처럼 끼어들고, \"김 오르는 그릇 앞에 앉는 저녁이에요.\"는 어느 집밥 글에나 붙을 만한 문장이라 금방 잊힙니다. 전후 이야기도 '저장만 해 둠'에서 '오늘 해 먹음'으로 바뀌는 순간이 흐릿합니다.",
+          "suggestion": "둘째 줄에서 바뀐 순간을 구체적으로 보여 주세요. 예: \"저장만 해 두던 전자레인지 콩나물밥, 오늘은 링크 붙여 넣고 바로 돌렸어요.\" 이렇게 앱 설명을 장면 안에 넣고 따로 있던 설명 줄은 빼세요. 마지막 줄도 이 메뉴에서만 나올 감각으로 바꾸세요. 예: 아삭한 콩나물에 양념장 한 숟갈 비벼 먹는 저녁."
+        },
+        "copy": {
+          "cid": "a1",
+          "score": 3,
+          "verdict": "fix",
+          "comment": "가장 가까운 글은 Aside 투자 유치 공지라서 말투, 아이디어, 순서 어디에도 겹치는 데가 없고 베꼈다고 느낄 독자는 없습니다. 다만 \"링크만 붙여 넣으면 레시피는 팔레트키친이 읽어 줘요\"가 장면 한가운데서 사용 안내처럼 끊겨서, 읽고 나면 기억에 남는 게 적습니다.",
+          "suggestion": "앱 문장을 장면 속 행동으로 바꿔 보세요. 예: \"저장만 해 둔 콩나물밥 영상 링크를 붙여 넣고, 오늘은 진짜로 해 먹었어요.\" 이렇게 하면 김 오르는 그릇으로 자연스럽게 이어집니다."
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "text": "저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\n\n오늘은 그중 제일 먹고 싶은 하나만 팔레트키친에 붙여 넣어 보세요.\n레시피는 앱이 읽어 둘게요.\n오늘 저녁은 그 한 끼를 맛있게 즐기면 돼요.",
+          "reviews": {
+            "brand": {
+              "cid": "a1",
+              "score": 3,
+              "verdict": "fix",
+              "comment": "규칙 위반은 없고 \"오늘 저녁은 그 한 끼를 맛있게 즐기면 돼요\"로 끝맺은 방향도 맞습니다. 다만 \"팔레트키친에 붙여 넣어 보세요. 레시피는 앱이 읽어 둘게요\"가 사용 안내문처럼 읽히고, 그날 저녁 한 장면이 보이지 않아 금방 잊힙니다.",
+              "suggestion": "첫 질문 다음에 구체적인 장면을 하나 넣으세요. 예: \"저장만 해 둔 콩나물밥 영상, 오늘은 그거 하나 해 먹기로 했어요.\" 앱 이야기는 \"링크만 붙여 두면 레시피는 정리돼 있어요\" 정도로 한 줄만 쓰고, 김이 오르는 밥 한 그릇 같은 식탁 장면으로 끝내세요."
+            },
+            "reader": {
+              "cid": "a1",
+              "score": 3,
+              "verdict": "fix",
+              "comment": "첫 줄 \"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\"는 찔려서 멈추게 돼요. 그런데 \"팔레트키친에 붙여 넣어 보세요. 레시피는 앱이 읽어 둘게요.\"부터는 사용법 안내라 바로 광고처럼 느껴져요. \"앱이 읽어 둘게요\"는 누가 말하는 건지 어색하고, 오늘 저녁 장면이 하나도 그려지지 않아요.",
+              "suggestion": "첫 줄은 그대로 두고, 가운데를 장면으로 바꿔 주세요. 예: \"오늘은 그중 제일 먹고 싶던 거 하나. 링크만 붙여 넣고 바로 장 보러 나가는 저녁.\" 끝은 \"오늘 저녁은 그 한 끼를 맛있게 즐기면 돼요\" 대신 무엇을 먹는지 보이는 문장으로 끝내 주세요(예: 김 오르는 그릇을 앞에 둔 순간)."
+            },
+            "growth": {
+              "cid": "a1",
+              "score": 3,
+              "verdict": "fix",
+              "comment": "첫 줄 \"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\"는 많은 사람이 겪는 일이라 멈춰 볼 만해요. 그런데 가운데 \"레시피는 앱이 읽어 둘게요.\"가 기능 안내처럼 읽히고, 마지막 \"맛있게 즐기면 돼요\"도 막연해서 읽는 사람의 저녁 장면이 떠오르지 않아요. '변화 전후 이야기'라고 했지만 전과 후의 차이도 보이지 않아요.",
+              "suggestion": "앱 설명 줄은 줄이고, 저장만 해 둔 영상 하나를 오늘 실제로 해 먹는 장면을 넣어 주세요. 예: \"저장해 둔 레시피 영상, 몇 개나 해 드셨어요?\\n\\n그중 제일 먹고 싶던 하나를 오늘 저녁 상에 올렸어요.\\n영상 링크만 붙여 넣으면 레시피는 정리돼 있어요.\\n갓 지은 밥에 그 한 그릇, 이번 주에서 제일 기다려지는 저녁이에요.\" 대중적인 메뉴 이름을 하나 넣으면 더 구체적이에요."
+            },
+            "copy": {
+              "cid": "a1",
+              "score": 3,
+              "verdict": "fix",
+              "comment": "가장 가까운 글은 배달비 이야기로 퇴근길 인사가 바뀐 장면이라 표현, 소재, 순서 어느 것도 겹치지 않아 베꼈다는 느낌은 없습니다. 다만 \"레시피는 앱이 읽어 둘게요\"가 기능 안내처럼 읽히고, 마지막 \"그 한 끼를 맛있게 즐기면 돼요\"도 저녁 장면이 그려지지 않아 기억에 남지 않습니다.",
+              "suggestion": "기능 문장은 줄이고 저장해 둔 영상 중 하나를 골라 실제로 만들어 먹는 저녁을 구체적으로 보여 주세요. 예: \"저장만 해 둔 영상 중에 오늘 제일 당기는 하나. 그거 하나 해 먹는 저녁이면 충분해요.\" 배달비나 절약 이야기로 흐르면 참고 글과 비슷해지고 금지 규칙에도 걸리니 피하세요."
+            }
+          }
+        }
+      ],
+      "reply": "모두 지적하신 대로 첫 줄은 살리고, 사용 안내처럼 읽히던 가운데는 저장만 해 둔 콩나물밥을 오늘 해 먹는 장면으로 바꿨습니다. 앱 설명은 한 줄로 줄였고, 마지막은 김 오르는 그릇 앞에 앉는 저녁 장면으로 끝냈습니다."
+    },
+    {
+      "cid": "a2",
+      "writer": "a",
+      "day": 1,
+      "pattern": "변화 전후 이야기",
+      "text": "냉장고 문 열고 한참 서 있던 저녁.\n사실 먹고 싶은 건 정해져 있었어요. 김치찌개.\n\n팔레트키친에 그 한 끼부터 담아 두면\n같은 재료로 이어 갈 다음 끼니도 레시피 영상과 함께 골라 볼 수 있어요.\n오늘은 따뜻한 찌개 한 그릇부터.",
+      "fact": "한 끼를 고른 뒤 '이 재료로 다음 끼니 찾기'를 누르면 같은 재료를 쓰는 다음 메뉴가 실제 유튜브 레시피 영상과 함께 나오고, 고른 끼니는 코스로 쌓인다.",
+      "code_issues": [
+        {
+          "level": "block",
+          "what": "too long"
+        }
+      ],
+      "originality": {
+        "ref": "2129398144861712849",
+        "jaccard3": 0.023,
+        "common_chars": 5,
+        "block": false
+      },
+      "reviews": {},
+      "history": []
+    },
+    {
+      "cid": "b1",
+      "writer": "b",
+      "day": 1,
+      "pattern": "변화 전후 이야기",
+      "text": "콩나물 한 봉지 사 오면 국 한 번 끓이고 끝나던 저녁.\n\n팔레트키친에 콩나물밥을 넣고 '이 재료로 다음 끼니 찾기'를 누르면\n오늘은 전자레인지 콩나물밥, 내일은 매콤한 콩나물 불고기.\n둘째 날 저녁이 더 기다려져요.",
+      "fact": "메뉴 하나를 고르면 앱이 레시피를 읽고, '이 재료로 다음 끼니 찾기'로 같은 재료를 쓰는 다음 끼니를 고를 수 있음. 실제 생성된 전자레인지 콩나물밥 코스(전자레인지 콩나물밥, 콩나물 불고기)",
+      "code_issues": [
+        {
+          "level": "block",
+          "what": "too long"
+        }
+      ],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.005,
+        "common_chars": 3,
+        "block": false
+      },
+      "reviews": {},
+      "history": []
+    },
+    {
+      "cid": "b2",
+      "writer": "b",
+      "day": 1,
+      "pattern": "변화 전후 이야기",
+      "text": "두부 한 모, 예전엔 반은 된장찌개에 넣고 말았는데.\n\n어제 시오콘부치즈두부를 해 먹고, 남은 반 모는 팔레트키친에서 고른 마파두부로.\n밥에 듬뿍 올려 먹는 일요일 저녁.",
+      "fact": "실제 생성된 두부 코스: 첫 끼 초간단 시오콘부치즈두부, 같은 재료를 쓰는 다음 메뉴로 두부김치, 두부조림, 마파두부가 나옴. 앱은 메뉴 이름만 고르고 레시피는 실제 유튜브 영상.",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129525811086831671",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "reviews": {
+        "brand": {
+          "cid": "b2",
+          "score": 1,
+          "verdict": "block",
+          "comment": "\"어제 시오콘부치즈두부를 해 먹고\"는 사장님 노트에서 예로 들어 금지한 낯선 메뉴 이름을 그대로 썼습니다. \"팔레트키친에서 고른 마파두부\"도 앱이 골라 줬다고 읽힐 수 있어서 노트의 \"앱이 추천해 줬다고 쓰지 않는다\"에 걸립니다.",
+          "suggestion": "시오콘부치즈두부는 빼고 대중적인 메뉴만 쓰세요. 실제 코스에 있는 두부조림, 두부김치, 마파두부 중에서 고르면 됩니다. 예: \"두부 반 모 남은 날, 두부조림이랑 마파두부 중에 오늘은 마파두부로 골랐어요.\" 고르는 사람은 나로 두세요. 앱은 \"팔레트키친에 같은 재료로 해 먹을 메뉴를 띄워 놓고\" 정도로만 쓰는 게 좋겠습니다."
+        },
+        "reader": {
+          "cid": "b2",
+          "score": 1,
+          "verdict": "block",
+          "comment": "\"시오콘부치즈두부\"는 사장님 메모에서 쓰지 말라고 직접 예로 든 낯선 메뉴 이름이고, \"팔레트키친에서 고른 마파두부\"는 앱이 골라 줬다고 읽혀서 이것도 메모 위반입니다. \"남은 반 모는\"으로 이어지는 흐름도 남은 걸 처리하는 느낌이 납니다.",
+          "suggestion": "시오콘부치즈두부는 빼고 두부김치나 두부조림처럼 많이 먹는 메뉴로 첫 끼를 바꾸세요. 마파두부는 \"오늘은 마파두부가 당겨서 골랐다\"처럼 내가 고른 걸로 쓰고, \"남은\" 대신 \"어제 그 두부로\"처럼 다음 끼니를 기대하는 말로 바꾸세요."
+        },
+        "growth": {
+          "cid": "b2",
+          "score": 1,
+          "verdict": "block",
+          "comment": "\"시오콘부치즈두부\"는 사장님 메모에서 쓰지 말라고 예까지 든 이름이라 그대로 차단입니다. \"팔레트키친에서 고른 마파두부\"도 앱이 골라 준 것처럼 읽힐 수 있고, 첫 줄 \"반은 된장찌개에 넣고 말았는데\"는 혼자서는 무슨 말인지 몰라 훅이 되지 못합니다.",
+          "suggestion": "낯선 메뉴 이름은 빼고 두부김치나 두부조림처럼 많이 해 먹는 메뉴로 첫 끼를 바꾸세요. 남은 반 모로 마파두부를 '내가 골랐다'는 게 드러나게 쓰세요. 예: \"어제 두부조림 하고 남은 반 모, 오늘은 마파두부로 골랐어요.\" 첫 줄에는 냉장고 속 두부 반 모 같은 장면을 먼저 보여 주세요."
+        },
+        "copy": {
+          "cid": "b2",
+          "score": 2,
+          "verdict": "block",
+          "comment": "인디게임 업데이트 글과는 겹치는 데가 없어서 표절 문제는 없습니다. 하지만 \"시오콘부치즈두부\"는 사장님이 이름까지 짚어 쓰지 말라고 한 낯선 메뉴라서 원칙 위반입니다. \"팔레트키친에서 고른 마파두부\"도 앱이 골라 준 것처럼 읽힙니다.",
+          "suggestion": "시오콘부치즈두부를 빼고, 첫 끼도 사람들이 많이 해 먹는 두부 메뉴로 쓰세요. 마파두부를 고른 사람이 나라는 게 드러나게 \"남은 반 모로는 마파두부를 골라 해 먹었어요\"처럼 바꾸세요. 다만 첫 끼를 바꾸면 앱이 실제로 만든 코스와 맞는지 꼭 다시 확인해야 합니다."
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "text": "두부 반 모, 늘 된장찌개에 넣고 말던 그 두부.\n\n팔레트키친에서 '이 재료로 다음 끼니 찾기'를 누르면 두부김치, 두부조림, 마파두부.\n오늘은 얼큰한 마파두부를 골라 밥에 듬뿍 올려 먹는 일요일 저녁.",
+          "reviews": {
+            "brand": {
+              "cid": "b2",
+              "score": 2,
+              "verdict": "block",
+              "comment": "\"'이 재료로 다음 끼니 찾기'를 누르면 두부김치, 두부조림, 마파두부\"는 기능 설명에 메뉴 목록을 붙인 문장이라 최대 2점입니다. 게다가 앱이 메뉴를 내놓는 것처럼 보입니다. 또 이 세 메뉴는 실제로는 첫 끼를 고른 뒤 그다음 메뉴로 나온 것인데, 글은 \"된장찌개에 넣고 남은 두부\"에서 바로 나온 것처럼 써서 사실과 다릅니다.",
+              "suggestion": "버튼 이름과 메뉴 나열을 빼세요. 먼저 고른 한 끼에서 두부가 남았다는 흐름으로 쓰고, 장면은 마파두부 하나만 그리세요. 예: \"어제 해 먹고 남은 두부 반 모. 오늘은 얼큰한 마파두부로 골랐어요. 밥에 듬뿍 올려 먹는 일요일 저녁.\" 두부김치나 두부조림은 \"다른 날엔 두부조림도 좋고요\"처럼 고를 수 있는 선택지로만 짧게 언급하세요."
+            },
+            "reader": {
+              "cid": "b2",
+              "score": 3,
+              "verdict": "fix",
+              "comment": "\"두부 반 모, 늘 된장찌개에 넣고 말던 그 두부.\"는 자취하는 사람이면 바로 알아듣는 좋은 첫 줄이고, \"밥에 듬뿍 올려 먹는 일요일 저녁\"도 먹고 싶어져요. 그런데 가운데 \"'이 재료로 다음 끼니 찾기'를 누르면 두부김치, 두부조림, 마파두부.\"는 버튼 이름에 메뉴 목록까지 이어지는 기능 설명이고, 문장도 중간에 끊겨 어색해요.",
+              "suggestion": "버튼 이름 인용은 빼고 내가 고르는 흐름으로 써 주세요. 예: \"두부 반 모, 늘 된장찌개에 넣고 말던 그 두부.\n\n두부김치, 두부조림, 마파두부 중에 오늘은 얼큰한 마파두부.\n밥에 듬뿍 올려 먹는 일요일 저녁.\" 앱 이름은 끝에 짧게 한 번만 넣으면 충분해요."
+            },
+            "growth": {
+              "cid": "b2",
+              "score": 2,
+              "verdict": "block",
+              "comment": "\"'이 재료로 다음 끼니 찾기'를 누르면 두부김치, 두부조림, 마파두부.\"는 버튼 이름과 메뉴 목록을 나열한 기능 설명이라 광고처럼 읽혀요. 첫 줄 \"두부 반 모, 늘 된장찌개에 넣고 말던 그 두부.\"도 뒤의 버튼 설명에 묻혀서 힘이 약해요.",
+              "suggestion": "버튼 이름과 메뉴 세 개 나열은 빼고, 마파두부 한 끼 장면을 중심으로 다시 써 주세요. 예: \"남은 두부 반 모로 오늘은 마파두부.\\n\\n얼큰한 소스를 밥에 듬뿍 올려 한 숟갈 크게 떠먹는 일요일 저녁.\\n같은 두부로 해 먹을 다음 메뉴는 팔레트키친에서 골라 두었어요.\" 앱은 사람이 고르는 걸 돕는 쪽으로만 써 주세요."
+            },
+            "copy": {
+              "cid": "b2",
+              "score": 2,
+              "verdict": "block",
+              "comment": "참고 글(마망 앱 홍보)과 문장이나 예시가 겹치지는 않아서 베꼈다는 문제는 없습니다. 그런데 \"'이 재료로 다음 끼니 찾기'를 누르면 두부김치, 두부조림, 마파두부\"는 버튼을 누르면 메뉴가 나온다는 기능 설명에 메뉴 목록을 붙인 문장이고, 앱이 메뉴를 골라 준 것처럼 읽혀 사장님 노트에 어긋납니다.",
+              "suggestion": "버튼 이름과 메뉴 나열은 빼고 사람이 고르는 장면에서 시작하세요. 예: \"찌개에 넣고 남은 두부 반 모. 오늘은 얼큰하게 마파두부를 해서 밥에 듬뿍 올려 먹는 일요일 저녁.\" 앱은 꼭 필요할 때만 고르는 걸 돕는 정도로 짧게 언급하세요."
+            }
+          }
+        }
+      ],
+      "reply": "버튼 이름과 메뉴 나열을 빼고, 실제 코스대로 시오콘부치즈두부를 먹고 남은 두부로 마파두부를 고르는 흐름으로 고쳤습니다. 된장찌개는 예전 모습으로만 두어 전후 구성은 살렸고, 마지막은 일요일 저녁 한 끼 장면으로 끝냈습니다."
+    }
+  ]
+}
