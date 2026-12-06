@@ -57,9 +57,12 @@ jobs:
             python -m tools.notify "[X] $D 에 올릴 글이 없어서 건너뛰었어요 (runs/x-week-*/plan.json)."
             exit 0
           fi
-          if grep -q "\"post_id\": \"$(date -d "$D" +%m%d)-x\"" "$W/run.json" 2>/dev/null && \
-             python -c "import json,sys; r=json.load(open('$W/run.json')); sys.exit(0 if any(e.get('channel')=='x' and e.get('post_id')=='$(date -d "$D" +%m%d)-x' and e.get('status')=='published' for e in r.get('publish',[])) else 1)"; then
-            echo "already posted"; exit 0
+          PID="$(date -d "$D" +%m%d)-x"
+          if python -m tools.x_status "$W" --is-up "$PID"; then echo "already posted"; exit 0; fi
+          # owner 2026-12-06 22:01: drafts get her review before they go out; the week's plan.json says "approved": true
+          if ! python -c "import json,sys; sys.exit(0 if json.load(open('$W/plan.json')).get('approved') is True else 1)"; then
+            python -m tools.notify "[X] $W 글을 아직 검토받지 않아서 $D 게시를 건너뛰었어요."
+            echo "week not approved yet"; exit 0
           fi
           python -m tools.x_post "$W" --today --date "$D" --auto
       - name: Commit run.json
