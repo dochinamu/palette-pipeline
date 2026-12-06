@@ -1,0 +1,70 @@
+{
+  "made_at": "2026-12-06T22:08:41+09:00",
+  "patterns": [
+    {
+      "name": "짧은 개발 일지",
+      "first_line": "First-person sentence saying what was just made or added to the app or game. No hook or question, just a plain report.",
+      "structure": "Very short: 1 to 3 lines. There's one line of progress news, sometimes a short line about the feeling or intent behind it, then a block of hashtags in Korean, English and sometimes Japanese. Media is attached at the end.",
+      "product_mention": "The product is the subject from the first word, either by name or as 'what I'm making'. There's no separate pitch.",
+      "ending": "Ends with the hashtag block and an attached image or clip. Sometimes a short question to the reader comes right before the hashtags.",
+      "skeleton": "[what I just added or built, in one line]\n\n([one line on the mood or goal behind it] [optional short question to the reader])\n\n[hashtag block: solo dev / indie / gamedev tags in several languages] [image or clip]",
+      "why": "A low-effort visual update with community hashtags reaches other solo makers who like and reply to each other, even when the account has almost no followers.",
+      "refs": [
+        "2129405036556075142",
+        "2129525811086831671",
+        "2129162936237367663",
+        "2129398144861712849"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "출시·업데이트 공지",
+      "first_line": "Product name plus news (opened, new version, raised money, roadmap), usually with an exclamation mark and an emoji.",
+      "structure": "3 to 8 lines in short paragraphs separated by blank lines. The news comes first, then one paragraph listing what the product now does in plain benefit terms. Some posts add a dated roadmap or a second line repeating the headline.",
+      "product_mention": "Named in the first line and kept as the subject throughout. Features are described as what the user can now do.",
+      "ending": "Ends with a link, often after a pointing emoji, sometimes with a polite request to try it or support it, or with a single hashtag.",
+      "skeleton": "[product name] [what just happened: launch / new version / milestone]! [emoji]\n\n[what the user can now do, in one or two sentences]\n\n[small request to try or support it]\n👉 [link]",
+      "why": "Clear, upbeat news with one concrete ask gives existing followers an easy reason to click, reply or share, which matters more than reach when the account is small.",
+      "refs": [
+        "2127499555323470208",
+        "2129398144861712849",
+        "2129388607781974390",
+        "2129473443171332214"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "헤드라인+번호 목록",
+      "first_line": "A headline-like line with a date, time or label that signals urgency or a briefing. It reads like a title, not a sentence to the reader.",
+      "structure": "A title line, optionally a one-line setup ('remember just these'), then numbered or emoji-labelled items, each one line of practical information. The post is long and often cut off into a 'more' fold.",
+      "product_mention": "Usually no own product. When there is one, it shows up as a name or tool inside one list item.",
+      "ending": "Ends mid-list with a link and/or attached image. The value is in saving the post, not in a closing line.",
+      "skeleton": "[date/time or label] [the topic as a headline]\n([one line on why the reader needs this])\n\n1. [practical point]\n2. [practical point]\n3. [practical point]\n[link or image]",
+      "why": "Scannable, useful lists get bookmarked and retweeted, which pushes reach far beyond follower count.",
+      "refs": [
+        "2129492847342617052",
+        "2129440496775000266",
+        "2129346791833575889",
+        "2129225764726100276",
+        "2129499576298266752"
+      ],
+      "authors": 5
+    },
+    {
+      "name": "변화 전후 이야기",
+      "first_line": "A personal or observed scene that sets up a change: something used to be one way and is now another, or a follow-up to an earlier complaint.",
+      "structure": "Conversational prose in 2 to 4 paragraphs. Line 1 is the 'before' or the situation, then the 'after' with one concrete result or contrast, then a short explanation of how or why. It runs long and gets folded.",
+      "product_mention": "Late or implicit. The tool or method shows up as the reason for the change, after the reader has been drawn in by the story.",
+      "ending": "Ends in the middle of the explanation, with a link or the cut-off inviting the reader to open the full post.",
+      "skeleton": "[how things were before / the earlier problem]\n[what changed, with one concrete result]\n\n[how it was done or why it happened, in plain words]\n[link]",
+      "why": "A relatable before/after with a single measurable result feels like honest experience rather than an ad, so readers trust it and stay to read the explanation.",
+      "refs": [
+        "2129167772789993597",
+        "2127235668887965894",
+        "2129371629495189935",
+        "2127363626923397335"
+      ],
+      "authors": 4
+    }
+  ]
+}
