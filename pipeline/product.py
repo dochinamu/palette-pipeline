@@ -66,7 +66,7 @@ def context(p: dict | None, start: date, days: int) -> dict:
                 "app_menus": "\n".join(f"- {m}" for m in wp.get("app_menus") or []) or "(none)",
                 "avoid_words": ", ".join(wp.get("avoid_words") or []) or "(none)",
                 "brand_rules": brand_rules_for_posts(),
-                "days_txt": "\n".join(f"- Day {i + 1}: {d}" for i, d in enumerate(dates)),
+                "days_txt": "\n".join(f"- Day {i + 1}: {d} ({d:%A}, posted at 8 pm)" for i, d in enumerate(dates)),
                 "day_meta": [None] * days, "team": xcfg["team"]}
     plan = day_plan(p, start, days)
     apps = "\n".join(f"- {a['title']} ({a['slug']}): {a['desc']} Notes: {a['notes'].strip()}" for a in p["apps"])
