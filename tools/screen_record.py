@@ -110,7 +110,7 @@ def _context(p, viewport, video_dir=None, lang: str = ""):
                          "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
     if video_dir:
         kw["record_video_dir"] = str(video_dir)
-        kw["record_video_size"] = {"width": int(viewport[0] * scale), "height": int(viewport[1] * scale)}
+        kw["record_video_size"] = {"width": viewport[0], "height": viewport[1]}   # a bigger size only pads with grey
     return b, b.new_context(**kw)
 
 
@@ -138,8 +138,10 @@ FIND_TEXT_JS = """
   for (const e of document.querySelectorAll('button, a, [role=button]')) {
     const t = (e.innerText || e.getAttribute('aria-label') || '').trim().toLowerCase();
     const r = e.getBoundingClientRect();
-    if (want.includes(t) && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)
-      return {x: r.x, y: r.y, w: r.width, h: r.height};
+    if (!want.includes(t) || r.width === 0 || r.height === 0) continue;
+    if (r.bottom > innerHeight || r.top < 0) e.scrollIntoView({block: 'center'});   // off-screen: bring it in
+    const q = e.getBoundingClientRect();
+    return {x: q.x, y: q.y, w: q.width, h: q.height};
   }
   return null;
 }
@@ -233,13 +235,14 @@ def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: i
         ctx.close()
         b.close()
         webm = Path(video.path())
-    to_mp4(webm, out_mp4, start=max(0.0, start))
+    to_mp4(webm, out_mp4, start=max(0.0, start), scale=viewport[2] if len(viewport) > 2 else 1)
     shutil.rmtree(tmp, ignore_errors=True)
     return out_mp4
 
 
-def to_mp4(src, dst, start: float = 0.0) -> None:
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(src), "-an", "-c:v", "libx264",
+def to_mp4(src, dst, start: float = 0.0, scale: float = 1) -> None:
+    vf = ["-vf", f"scale=trunc(iw*{scale}/2)*2:trunc(ih*{scale}/2)*2:flags=lanczos"] if scale != 1 else []
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(src), *vf, "-an", "-c:v", "libx264",
            "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", str(dst)]
     subprocess.run(cmd, check=True)
 
