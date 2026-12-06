@@ -131,5 +131,5 @@ palette_video:
     screen:
       - {do: wait, ms: 1800}
       - {do: tap_text, text: ["예시부터 볼래요"], ms: 2500}
-      - {do: wait, ms: 3500}
+      - {do: wait, ms: 2600}   # 23:35: the course is a still page; a shorter hold keeps the clip from dragging
 
