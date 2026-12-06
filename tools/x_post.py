@@ -84,7 +84,7 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
     results = []
     for k in range(tries):
         mp4 = week / "video" / f"{post['id']}_{k + 1}.mp4"
-        record(post["app_url"], steps, mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"],
+        record(post["app_url"], steps, mp4, tuple(app.get("viewport") or d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"],
                post.get("lang", ""))
         stills = frames(mp4, week / "video" / f"{post['id']}_{k + 1}_frames", 6)
         parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills),
@@ -99,7 +99,7 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
         # the director answers the checker (prompts/x_director_revise_v1.md)
         end_png, end_json = mp4.with_name(mp4.stem + "_end.png"), mp4.with_name(mp4.stem + "_end.json")
         end_els = json.loads(end_json.read_text(encoding="utf-8")) if end_json.exists() else []
-        vp = tuple(d["viewport"])
+        vp = tuple(app.get("viewport") or d["viewport"])[:2]
         rev, rusage = check_call(lcfg, prompt_body(d.get("revise_prompt", "prompts/x_director_revise_v1.md")).format(
             app_title=app["title"], app_notes=app["notes"].strip(), post_text=post["x_text"], lang=post.get("lang", ""),
             steps=json.dumps(steps, ensure_ascii=False), reasons=parsed.reasons, elements=json.dumps(end_els, ensure_ascii=False),

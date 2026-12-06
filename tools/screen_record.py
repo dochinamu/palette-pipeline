@@ -103,13 +103,14 @@ def set_lang(page, lang: str) -> bool:
 
 def _context(p, viewport, video_dir=None, lang: str = ""):
     b = p.chromium.launch()
-    kw = dict(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=1, is_mobile=True,
+    scale = viewport[2] if len(viewport) > 2 else 1
+    kw = dict(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=scale, is_mobile=True,
               has_touch=True, locale=LOCALES.get(lang, "ko-KR"),
               user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
                          "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
     if video_dir:
         kw["record_video_dir"] = str(video_dir)
-        kw["record_video_size"] = {"width": viewport[0], "height": viewport[1]}
+        kw["record_video_size"] = {"width": int(viewport[0] * scale), "height": int(viewport[1] * scale)}
     return b, b.new_context(**kw)
 
 
@@ -131,6 +132,28 @@ def explore(url: str, out_dir, viewport=VIEWPORT, settle_ms: int = 2500, lang: s
     return els
 
 
+FIND_TEXT_JS = """
+(names) => {
+  const want = names.map(n => n.trim().toLowerCase());
+  for (const e of document.querySelectorAll('button, a, [role=button]')) {
+    const t = (e.innerText || e.getAttribute('aria-label') || '').trim().toLowerCase();
+    const r = e.getBoundingClientRect();
+    if (want.includes(t) && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)
+      return {x: r.x, y: r.y, w: r.width, h: r.height};
+  }
+  return null;
+}
+"""
+
+
+def find_text(page, names) -> dict | None:
+    names = [names] if isinstance(names, str) else list(names)
+    try:
+        return page.evaluate(FIND_TEXT_JS, names)
+    except Exception:
+        return None
+
+
 def play(page, steps: list[dict], max_seconds: float) -> None:
     t0 = time.monotonic()
     for s in steps:
@@ -144,6 +167,15 @@ def play(page, steps: list[dict], max_seconds: float) -> None:
             page.mouse.down()
             page.wait_for_timeout(60)
             page.mouse.up()
+            page.wait_for_timeout(int(s.get("ms", 700)))
+        elif do == "tap_text":      # tap the visible element whose text is one of s["text"] (owner 2026-12-06: swipes
+            box = find_text(page, s["text"])   # stopped turning pages; the app's own button is reliable)
+            if box:
+                x, y = box["x"] + box["w"] / 2, box["y"] + box["h"] / 2
+                page.mouse.move(x, y, steps=8)
+                page.mouse.down()
+                page.wait_for_timeout(60)
+                page.mouse.up()
             page.wait_for_timeout(int(s.get("ms", 700)))
         elif do == "drag":
             swipe(page, s["x"], s["y"], s["x2"], s["y2"], int(s.get("ms", 600)))
