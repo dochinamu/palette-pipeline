@@ -373,7 +373,7 @@
     "steps": [
      {
       "do": "wait",
-      "ms": 1500
+      "ms": 1200
      },
      {
       "do": "hover",
@@ -382,7 +382,7 @@
      },
      {
       "do": "wait",
-      "ms": 1000
+      "ms": 800
      },
      {
       "do": "tap",
@@ -396,11 +396,20 @@
      {
       "do": "tap",
       "x": 360,
-      "y": 520
+      "y": 1164
      },
      {
       "do": "wait",
-      "ms": 800
+      "ms": 1200
+     },
+     {
+      "do": "tap",
+      "x": 360,
+      "y": 600
+     },
+     {
+      "do": "wait",
+      "ms": 700
      },
      {
       "do": "type",
@@ -413,16 +422,69 @@
      {
       "do": "hover",
       "x": 360,
-      "y": 1120
+      "y": 900
      },
      {
       "do": "wait",
-      "ms": 1500
+      "ms": 1200
      }
     ],
-    "note": "Opens on the beach-and-bottle title screen, then presses the single large '눌러서 쓰기' (tap to write) button. Only the first screen is visible, so the writing area's position is a guess; the tap at (360, 520) assumes a centred note field. The plan types one short made-up worry and stops there: it never touches send or an email field. It ends holding the written note as the final still. If the field turns out to sit elsewhere, adjust that tap position.",
-    "dropped": [],
-    "made_at": "2026-12-06T00:53:38+09:00"
+    "note": "take 2 of the 2026-12-06 23:50 test (passed the video check)",
+    "previous": {
+     "steps": [
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "hover",
+       "x": 360,
+       "y": 1120
+      },
+      {
+       "do": "wait",
+       "ms": 1000
+      },
+      {
+       "do": "tap",
+       "x": 360,
+       "y": 685
+      },
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "tap",
+       "x": 360,
+       "y": 520
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      },
+      {
+       "do": "type",
+       "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+      },
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "hover",
+       "x": 360,
+       "y": 1120
+      },
+      {
+       "do": "wait",
+       "ms": 1500
+      }
+     ],
+     "note": "Opens on the beach-and-bottle title screen, then presses the single large '눌러서 쓰기' (tap to write) button. Only the first screen is visible, so the writing area's position is a guess; the tap at (360, 520) assumes a centred note field. The plan types one short made-up worry and stops there: it never touches send or an email field. It ends holding the written note as the final still. If the field turns out to sit elsewhere, adjust that tap position.",
+     "dropped": [],
+     "made_at": "2026-12-06T00:53:38+09:00"
+    }
    },
    "previous_x_text": "what if your worry came back to you as someone else's?\n\nwrite it down and leave it in the bottle.\n\na week later it shows up in your inbox, like a letter from someone across the sea.",
    "owner_note": "owner 2026-12-06 23:43: Korean, draft A, posted 12-07 (before 하이디라오)"
