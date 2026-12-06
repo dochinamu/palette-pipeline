@@ -854,6 +854,91 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:24:58+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 표지부터 스틸 2~5의 페이지 넘김까지 World Table 앱이 깨진 화면이나 오류 없이 사용되는 모습이 보이고, 'Next page', 'Local time' 같은 화면 문구가 게시글과 같은 영어입니다. 'From' 칸의 pip·sundays·biscuit·yuzu는 앱 자체의 샘플 닉네임으로 보여 개인정보로 판단하지 않았으며, 음식 사진과 현지 시간이 함께 나오는 화면도 시선을 끕니다.",
+          "usage": {
+            "input_tokens": 6835,
+            "output_tokens": 771,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0387904
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
