@@ -75,10 +75,36 @@ TAP_MARK_JS = """
 """
 
 
-def _context(p, viewport, video_dir=None):
+LOCALES = {"en": "en-US", "ko": "ko-KR"}
+
+# Press the app's own language switch (a button reading exactly EN or KO) so the screen matches the post's language.
+# 2026-12-06 owner: an English post went out with the app in Korean (the browser was always ko-KR).
+LANG_JS = """
+(code) => {
+  const want = code.toUpperCase();
+  const els = [...document.querySelectorAll('button, a, [role=button], [role=tab], span, div')]
+    .filter(e => e.children.length === 0 && (e.innerText || '').trim().toUpperCase() === want);
+  const el = els.find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  if (!el) return false;
+  el.click(); return true;
+}
+"""
+
+
+def set_lang(page, lang: str) -> bool:
+    """Tap the app's EN/KO switch when it has one. True if something was pressed."""
+    if lang not in LOCALES:
+        return False
+    try:
+        return bool(page.evaluate(LANG_JS, lang))
+    except Exception:
+        return False
+
+
+def _context(p, viewport, video_dir=None, lang: str = ""):
     b = p.chromium.launch()
     kw = dict(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=1, is_mobile=True,
-              has_touch=True, locale="ko-KR",
+              has_touch=True, locale=LOCALES.get(lang, "ko-KR"),
               user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
                          "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
     if video_dir:
@@ -87,15 +113,17 @@ def _context(p, viewport, video_dir=None):
     return b, b.new_context(**kw)
 
 
-def explore(url: str, out_dir, viewport=VIEWPORT, settle_ms: int = 2500) -> list[dict]:
+def explore(url: str, out_dir, viewport=VIEWPORT, settle_ms: int = 2500, lang: str = "") -> list[dict]:
     from playwright.sync_api import sync_playwright
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        b, ctx = _context(p, viewport)
+        b, ctx = _context(p, viewport, lang=lang)
         page = ctx.new_page()
         page.goto(url, wait_until="load", timeout=60000)
         page.wait_for_timeout(settle_ms)
+        if set_lang(page, lang):
+            page.wait_for_timeout(800)
         page.screenshot(path=str(out / "screen.png"))
         els = page.evaluate(ELEMENTS_JS)
         b.close()
@@ -146,7 +174,8 @@ def swipe(page, x, y, x2, y2, ms: int = 600) -> None:
     cdp.detach()
 
 
-def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: int = 2500, max_seconds: float = 18) -> Path:
+def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: int = 2500, max_seconds: float = 18,
+           lang: str = "") -> Path:
     """Record the shot list; return the mp4 path (H.264, no sound, starts after the page has loaded and settled).
     Also saves what the screen looks like at the end (<name>_end.png, <name>_end.json with the things one can press),
     so the director can revise the plan after a failed video check."""
@@ -155,12 +184,14 @@ def record(url: str, steps: list[dict], out_mp4, viewport=VIEWPORT, settle_ms: i
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="rec_"))
     with sync_playwright() as p:
-        b, ctx = _context(p, viewport, video_dir=tmp)
+        b, ctx = _context(p, viewport, video_dir=tmp, lang=lang)
         t_ctx = time.monotonic()
         page = ctx.new_page()
         page.goto(url, wait_until="load", timeout=60000)
-        page.evaluate(TAP_MARK_JS)
         page.wait_for_timeout(settle_ms)
+        if set_lang(page, lang):                        # switch before the kept part starts, then the tap marks
+            page.wait_for_timeout(1000)
+        page.evaluate(TAP_MARK_JS)
         start = time.monotonic() - t_ctx - 0.6          # keep a short look at the settled page
         play(page, steps, max_seconds)
         page.screenshot(path=str(out_mp4.with_name(out_mp4.stem + "_end.png")))

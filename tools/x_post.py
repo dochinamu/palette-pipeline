@@ -84,9 +84,11 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
     results = []
     for k in range(tries):
         mp4 = week / "video" / f"{post['id']}_{k + 1}.mp4"
-        record(post["app_url"], steps, mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"])
+        record(post["app_url"], steps, mp4, tuple(d["viewport"]), d.get("settle_ms", 2500), d["max_seconds"],
+               post.get("lang", ""))
         stills = frames(mp4, week / "video" / f"{post['id']}_{k + 1}_frames", 6)
-        parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills)),
+        parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills),
+                                   lang={"en": "English", "ko": "Korean"}.get(post.get("lang", ""), "Korean")),
                                    stills, VideoCheck)
         res = {"take": k + 1, "steps": steps, "verdict": parsed.verdict, "reasons": parsed.reasons, "usage": usage}
         results.append(res)
