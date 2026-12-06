@@ -69,6 +69,38 @@ jobs:
       - name: Record, check and post today's Dochi & Co. post
         run: |
           D="${{ inputs.date }}"
+          # GitHub's own schedule runs here start hours late; a late run after midnight would post the next day's
+          # post at night. Scheduled runs only act in the evening (19-23 KST); the on-time start comes from the
+          # owner's external schedule (workflow_dispatch). Owner decision 2026-12-06 21:40.
+          H=$(TZ=Asia/Seoul date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 19 ] || [ "$H" -gt 23 ]; }; then
+            echo "late scheduled run ($H KST), skipping"; exit 0
+          fi
+          # No date given: post the next post in plan order that is not up yet, at most one a day
+          # (owner 2026-12-06 21:40: the first post went up 01:37, so the week shifts one day earlier).
+          if [ -z "$D" ]; then
+            WK=$(ls -d runs/dochi-week-* 2>/dev/null | sort | tail -1)
+            D=$(python - "$WK" <<'PY'
+          import datetime, json, sys
+          w = sys.argv[1]
+          plan = json.load(open(f"{w}/plan.json"))
+          try:
+              run = json.load(open(f"{w}/run.json"))
+          except Exception:
+              run = {}
+          pub = [e for e in run.get("publish", []) if e.get("channel") == "x" and e.get("status") == "published"]
+          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+          if any(str(e.get("at", "")).startswith(today) for e in pub):
+              print("DONE")
+          else:
+              done = {e.get("post_id") for e in pub}
+              rest = [p for p in plan["posts"] if p["id"] not in done]
+              print(rest[0]["date"] if rest else "NONE")
+          PY
+          )
+            if [ "$D" = "DONE" ]; then echo "already posted today"; exit 0; fi
+            if [ "$D" = "NONE" ]; then python -m tools.notify "[Dochi X] 이번 주 글을 다 올렸어요."; exit 0; fi
+          fi
           if [ -z "$D" ]; then D=$(TZ=Asia/Seoul date +%F); fi
           W=$(grep -l "\"date\": \"$D\"" runs/dochi-week-*/plan.json 2>/dev/null | sort | tail -1 | xargs -r dirname)
           if [ -z "$W" ]; then

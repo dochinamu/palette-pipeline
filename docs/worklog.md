@@ -530,3 +530,9 @@
 - 00:50(12-06) 사람: Anthropic 5달러 충전. Dochi X는 이번 주(12-06~12-12)만 시험 → dochi-weekly 예약 끔(수동만), dochi-daily는 plan이 있는 날만 올리므로 12-12 뒤엔 저절로 건너뜀.
 - 01:00(12-06) 사람: Max 구독 사용량으로 돌리기. pipeline/llm.py: CLAUDE_CODE_OAUTH_TOKEN(claude setup-token)이 있으면 claude -p(--json-schema, 빈 임시 폴더, Read만, 우리 시스템 프롬프트, API 키는 넘기지 않음)로 부르고, 실패하면 API 키로. x_team, x_week, x_director, 영상 점검이 이걸 씀. 워크플로 3개에 Claude Code 설치와 토큰. run.json usage에 via(구독/API) 남김. 테스트 55개.
 - 01:10(12-06) 첫 영상 시험: 12-06(100점 낙엽) 통과, 12-07(World Table) 두 번 다 retry(마우스 드래그가 글자를 선택해 페이지가 안 넘어감). 영상 점검은 구독으로 돈 것 확인(run.json via). 고침: 녹화 중 글자 선택 막음, drag를 손가락 스와이프(터치 이벤트)로, retry면 디렉터가 실패 장면과 점검 이유를 보고 촬영 순서를 다시 짬(prompts/x_director_revise_v1.md, 디렉터와 점검 에이전트가 주고받음), 디렉터 프롬프트 v2.
+
+## 2026-12-06 21:40~22:00 (Claude Code)
+- 한 일: GitHub 예약 실행이 8~9시간 늦어 팔레트 12-06 20:03 글이 안 올라감. 사람 결정(21:40)대로 수동 실행으로 바로 올림(팔레트 1206-x, Dochi 1207-x 월드테이블 당겨 올림).
+- 결정과 이유: 정시 시작은 Claude 예약 작업 두 개가 workflow_dispatch를 보냄(팔레트 매일 19:58, Dochi 12-07~12-12 21:04). GitHub 자체 schedule은 백업으로 남기되 19~23시 KST에만 동작(자정 넘어 늦게 돌면 다음 날 글이 밤에 올라가는 문제 방지). x-weekly 예약 실행은 일요일 KST이고 다음 주 폴더가 없을 때만 동작.
+- Dochi: 첫 글이 12-06 01:37에 올라가서 사람이 하루씩 당기기로 함. 날짜 입력 없이 돌면 plan 순서대로 아직 안 올린 다음 글을 하루 하나 올림. 끝은 12-11.
+- 막힌 곳: x-weekly를 지금 수동 실행하는 것은 권한 확인에서 막힘(사람 확인 필요).
