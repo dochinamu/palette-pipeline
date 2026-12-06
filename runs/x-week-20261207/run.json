@@ -1,0 +1,135 @@
+{
+  "run": "x-week-20261207",
+  "stages": [
+    {
+      "at": "2026-12-06T22:42:44+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 3229,
+          "output_tokens": 1191,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.037819200000000004
+        },
+        "ideas": {
+          "input_tokens": 3255,
+          "output_tokens": 3622,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09847199999999998
+        },
+        "idea_pick": {
+          "input_tokens": 4465,
+          "output_tokens": 740,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.050512
+        },
+        "write_a": {
+          "input_tokens": 4982,
+          "output_tokens": 1699,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0629548
+        },
+        "write_b": {
+          "input_tokens": 4965,
+          "output_tokens": 1695,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.06273880000000001
+        },
+        "panel1_brand": {
+          "input_tokens": 6678,
+          "output_tokens": 2784,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0979498
+        },
+        "panel1_reader": {
+          "input_tokens": 6691,
+          "output_tokens": 2975,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10187380000000001
+        },
+        "panel1_growth": {
+          "input_tokens": 6679,
+          "output_tokens": 2629,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09485779999999999
+        },
+        "panel1_copy": {
+          "input_tokens": 6674,
+          "output_tokens": 2867,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09957780000000001
+        },
+        "revise_a": {
+          "input_tokens": 7075,
+          "output_tokens": 1832,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08219499999999999
+        },
+        "revise_b": {
+          "input_tokens": 7007,
+          "output_tokens": 1849,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08199100000000001
+        },
+        "panel2_brand": {
+          "input_tokens": 7600,
+          "output_tokens": 3164,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11292579999999999
+        },
+        "panel2_reader": {
+          "input_tokens": 7613,
+          "output_tokens": 2914,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10802980000000001
+        },
+        "panel2_growth": {
+          "input_tokens": 7599,
+          "output_tokens": 3972,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1290778
+        },
+        "panel2_copy": {
+          "input_tokens": 7594,
+          "output_tokens": 2032,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0902378
+        },
+        "panel3_brand": {
+          "input_tokens": 6179,
+          "output_tokens": 1850,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0752778
+        },
+        "panel3_reader": {
+          "input_tokens": 6194,
+          "output_tokens": 2166,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08171780000000001
+        },
+        "panel3_growth": {
+          "input_tokens": 6180,
+          "output_tokens": 2231,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0829058
+        },
+        "panel3_copy": {
+          "input_tokens": 6176,
+          "output_tokens": 1726,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0727738
+        },
+        "editor": {
+          "input_tokens": 6659,
+          "output_tokens": 508,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0528004
+        }
+      },
+      "picked": {
+        "2026-12-07": "b1"
+      }
+    }
+  ]
+}
