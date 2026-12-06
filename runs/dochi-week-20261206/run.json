@@ -1058,6 +1058,13 @@
       "status": "published",
       "tweet_id": "2129559130029592815",
       "url": "https://x.com/booreokjam1/status/2129559130029592815"
+    },
+    {
+      "at": "2026-12-06T22:34:53+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "status": "deleted",
+      "tweet_id": "2129559130029592815"
     }
   ]
 }
