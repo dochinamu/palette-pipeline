@@ -1108,6 +1108,155 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-06T23:45:50+09:00",
+      "stage": "x_video",
+      "post_id": "1209-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 520
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "깨진 화면이나 개인정보는 없고 화면도 한국어라 게시글 언어와 맞지만, 스틸 1~2는 첫 화면, 스틸 3~6은 빈 편지지 화면에서 그대로 멈춰 있습니다. 고민을 적거나 '적어 볼게요' 버튼을 누르는 실제 사용 장면이 없어 앱을 너무 적게 보여 줍니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 961,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0470086
+          },
+          "revision": {
+            "note": "The last take tapped the bare paper at y=520, and that tap never gave the hidden note field focus, so nothing got typed. This time I tap the '적어 볼게요' button at the bottom of the letter first so the writing field opens, then tap into it and type a short worry, without pressing send or entering an email.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10343,
+              "output_tokens": 1421,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0852442
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1164
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "고장 화면이나 개인정보는 보이지 않습니다. 2번 스틸에는 Solomon 소개 문구가 한국어로 나오고, 3~6번 스틸에서는 '바다 건너 누군가에게' 편지지에 고민을 입력하는 장면과 '병에 담기' 버튼이 보여 앱 사용 모습이 잘 드러납니다. 1번 스틸의 영문 타이틀 'TELL THE SEA'를 빼면 화면 문구가 대부분 한국어라 게시글 언어와 맞습니다.",
+          "usage": {
+            "input_tokens": 6899,
+            "output_tokens": 764,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0381094
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
