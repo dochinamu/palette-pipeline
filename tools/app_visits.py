@@ -6,7 +6,8 @@
 
 The app (palette-kitchen-app) writes one row per browser tab when it is opened: anonymous user id, UTM tags,
 referrer, and last_seen_at (updated every 15 s while the page is visible). Rows are never changed here.
-Left out when counting (config/exclusions.json): the owner's anonymous ids and bot referrers (m.facebook.com).
+Left out when counting (config/exclusions.json): the owner's anonymous ids, bot referrers (m.facebook.com) and the
+pipeline's own screen recordings (utm_source=recording).
 The table is readable only with the service key, so this needs SUPABASE_SERVICE_ROLE_KEY in .env (never commit it).
 
 Per utm_content it reports:
@@ -62,6 +63,8 @@ def is_excluded(row: dict, ex: dict) -> str | None:
     ref = (row.get("referrer") or "").lower()
     if any(p in ref for p in ex.get("bot_referrer_patterns", [])):
         return "bot_referrer"
+    if (row.get("utm_source") or "") in set(ex.get("skip_utm_sources", [])):
+        return "recording"
     return None
 
 

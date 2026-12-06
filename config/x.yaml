@@ -93,3 +93,43 @@ team:
       role: 표절 감시 (copy watch)
       focus: "each candidate comes with the closest post by someone else; would a reader of that post feel this candidate copied it (wording, specific idea or example, order)? Sharing a general form is fine"
   blocking_roles: [brand, copy, reader]   # reader added 2026-12-06: a post a reader would scroll past does not go out
+
+# Post formats by day (owner 2026-12-06 22:58: not only "use case" scenes; she chose to try the screen recording first).
+# The order repeats day by day from format_start. Add more keys from formats_available when the owner picks them.
+format_start: 2026-12-07
+format_order: [screen]
+formats_available:
+  scene: "One small evening scene of the reader, with the person's own moment with the app in one natural line."
+  screen: >
+    A short silent screen recording of the app goes with the post: a first-time visitor opens Palette Kitchen, taps
+    "예시부터 볼래요", and sees the example 양배추 코스 (성시경 양배추볶음, then 양배추계란덮밥 reusing 양배추 and 간장,
+    then 양배추라면 reusing 양배추 and 청양고추). The text sets up what the viewer is about to see in a line or two,
+    in the reader's terms (one ingredient becoming several meals they would enjoy); the video shows the app. Name
+    only the dishes in that course when you mention dishes.
+  maker: "The maker's own story: why she built it or what she changed this week. Real facts only; leave [blanks]."
+  useful: "A list worth saving (one ingredient, a few dinners this week), with Palette Kitchen as where it came from."
+  question: "A short question about tonight's dinner (A or B). Replies are answered by the owner, never by the pipeline."
+
+# Screen recordings for Palette Kitchen posts (format "screen"). Opened with utm_source=recording so these visits are
+# skipped when counting traffic (config/exclusions.json skip_utm_sources).
+palette_video:
+  name: 팔레트키친
+  apps:
+    - slug: palette-kitchen
+      url: "https://palette-kitchen-app.vercel.app/?utm_source=recording"
+      title: Palette Kitchen
+      notes: "First visit: three choices; 예시부터 볼래요 shows an example course without signing in or using AI."
+      viewport: [390, 844, 2]
+  never_press: [로그인, 양배추로 시작하기, 담기, 인스타그램, 메일로 의견 보내기]
+  director:
+    check_prompt: prompts/x_video_check_v2.md
+    revise_prompt: prompts/x_director_revise_v1.md
+    viewport: [390, 844, 2]
+    max_seconds: 14
+    settle_ms: 2500
+  shots:
+    screen:
+      - {do: wait, ms: 1800}
+      - {do: tap_text, text: ["예시부터 볼래요"], ms: 2500}
+      - {do: wait, ms: 3500}
+

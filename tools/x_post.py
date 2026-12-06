@@ -177,6 +177,8 @@ def main():
     if issues:
         lines.append("규칙 점검: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
     video = bool(product and product.get("video"))
+    if not product and post.get("shots"):        # Palette Kitchen "screen" posts (config/x.yaml palette_video)
+        product, video = load_settings("x")["palette_video"], True
     if video:
         shots = post.get("shots") or {}
         lines.append(f"영상: {post.get('app_url')} 촬영 단계 {len(shots.get('steps', []))}개 (게시할 때 찍고 점검)")

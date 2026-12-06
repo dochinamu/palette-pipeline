@@ -54,6 +54,13 @@ def link(p: dict | None, post_id: str, day: dict | None = None) -> str | None:
     return p["link"].format(slug=day["slug"], content=p["utm_content"].format(mmdd=mmdd))
 
 
+def formats(xcfg: dict, dates: list) -> list[str]:
+    """Palette Kitchen's post format for each day (config/x.yaml format_order, repeating from format_start)."""
+    order = xcfg.get("format_order") or ["scene"]
+    s = date.fromisoformat(str(xcfg.get("format_start") or dates[0]))
+    return [order[(d - s).days % len(order)] for d in dates]
+
+
 def context(p: dict | None, start: date, days: int) -> dict:
     """Fields the team prompts need. For Palette Kitchen this is what x_team used before products existed."""
     xcfg = load_settings("x")
@@ -66,8 +73,9 @@ def context(p: dict | None, start: date, days: int) -> dict:
                 "app_menus": "\n".join(f"- {m}" for m in wp.get("app_menus") or []) or "(none)",
                 "avoid_words": ", ".join(wp.get("avoid_words") or []) or "(none)",
                 "brand_rules": brand_rules_for_posts(),
-                "days_txt": "\n".join(f"- Day {i + 1}: {d} ({d:%A}, posted at 8 pm)" for i, d in enumerate(dates)),
-                "day_meta": [None] * days, "team": xcfg["team"]}
+                "days_txt": "\n".join(f"- Day {i + 1}: {d} ({d:%A}, posted at 8 pm), format: {fmt}. {xcfg['formats_available'][fmt].strip()}"
+                                      for i, (d, fmt) in enumerate(zip(dates, formats(xcfg, dates)))),
+                "day_meta": [{"format": f} for f in formats(xcfg, dates)], "team": xcfg["team"]}
     plan = day_plan(p, start, days)
     apps = "\n".join(f"- {a['title']} ({a['slug']}): {a['desc']} Notes: {a['notes'].strip()}" for a in p["apps"])
     team = {**xcfg["team"], **p.get("team", {})}

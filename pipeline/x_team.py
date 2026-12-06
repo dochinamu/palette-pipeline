@@ -436,8 +436,15 @@ def finish(week, start: date, dates: list, st: dict, tcfg: dict, blocking: list,
         post = {"id": pid, "date": d.isoformat(), "condition": c["pattern"], "x_text": c["text"],
                 "fact": c["fact"], "verdict": "pass", "panel_avg": avg_score(c), "editor_reason": reason,
                 "chosen_from": c["cid"], "issues": [], "originality": c["originality"]}
-        if meta:   # products with one app per day (config/products/*.yaml)
+        if meta and "slug" in meta:   # products with one app per day (config/products/*.yaml)
             post.update(app=meta["slug"], app_url=meta["url"], lang=meta["lang"], link=prod.link(product, pid, meta))
+        elif meta and meta.get("format"):   # Palette Kitchen: the day's format; "screen" posts carry the recording
+            post["format"] = meta["format"]
+            pv = load_settings("x").get("palette_video") or {}
+            if meta["format"] == "screen" and pv.get("shots", {}).get("screen"):
+                app = pv["apps"][0]
+                post.update(app=app["slug"], app_url=app["url"], lang="ko",
+                            shots={"steps": pv["shots"]["screen"], "note": "config/x.yaml palette_video.shots.screen"})
         posts.append(post)
         decision.append(f"- {d}: {c['cid']} ({c['pattern']}, 패널 평균 {avg_score(c)}). {reason}")
     plan = {"week": start.isoformat(), "kind": "x", "product": (product or {}).get("key", "palette"), "made_at": now_iso(),
