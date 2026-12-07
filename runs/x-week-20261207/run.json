@@ -625,6 +625,59 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-07T21:11:32+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 한국어 홈 화면에서 스틸 2~6의 '양배추 코스' 화면으로 넘어가며, 글에 나온 성시경 양배추볶음과 양배추계란덮밥이 그대로 보이고 오류나 개인정보는 없습니다. 다만 스틸 2~6이 같은 화면에 머물러 있어 사용하는 장면이 조금 정적입니다.",
+          "usage": {
+            "input_tokens": 7323,
+            "output_tokens": 898,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.049017399999999996
+          }
+        }
+      ]
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-07T21:11:35+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "권유 없는 마무리",
+      "via": "api",
+      "text": "몇 달 전에 저장만 해 둔 성시경 양배추볶음 영상, 오늘 밤엔 진짜 해 먹으려고요.\n팔레트키친에 그 영상을 넣고 오늘 한 끼로 골랐어요.\n내일 저녁은 남은 양배추로 계란덮밥, 생각만 해도 군침 돌아요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "권유 없는 마무리",
+      "video": "video/1207-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129911696525246896",
+      "url": "https://x.com/booreokjam1/status/2129911696525246896"
     }
   ]
 }
