@@ -1257,6 +1257,83 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-07T21:06:36+09:00",
+      "stage": "x_video",
+      "post_id": "1209-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1164
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 Solomon 시작 화면에서 스틸 2~6의 편지 작성 화면까지 앱이 정상적으로 보이고, 스틸 4~6에서 고민을 직접 입력하는 모습이 나옵니다. '적어 볼게요', '병에 담기' 같은 버튼이 한국어라 게시물 언어와 맞고, 오류나 개인정보도 보이지 않습니다.",
+          "usage": {
+            "input_tokens": 7125,
+            "output_tokens": 697,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0525472
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -1314,6 +1391,26 @@
       "status": "published",
       "tweet_id": "2129570779134353882",
       "url": "https://x.com/booreokjam1/status/2129570779134353882"
+    },
+    {
+      "at": "2026-12-07T21:06:39+09:00",
+      "channel": "x",
+      "post_id": "1209-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "“언니! 포폴 정리는 어떻게 했어?”\n제 취준 포폴은 몇 번을 열어도 막막한데, 친한 동생한테는 조언이 술술 나오더라고요\n남의 고민이라 한 발짝 떨어져서 볼 수 있어서겠죠\n\n---\n\n그럼 제 고민도 남의 고민처럼 볼 수 있으면 어떨까 싶었어요\n그게 내 안의 정답을 조금 쉽게 찾는 방법일지도 모르니까요\n그래서 Solomon을 만들었어요\n고민을 잠깐 멀리 띄워 보내 보는 거예요\n\nhttps://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
+      "link": "https://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1209-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129910456911360376",
+      "url": "https://x.com/booreokjam1/status/2129910456911360376",
+      "thread_ids": [
+        "2129910456911360376",
+        "2129910458094162066"
+      ]
     }
   ]
 }
