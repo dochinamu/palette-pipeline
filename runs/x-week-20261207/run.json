@@ -675,9 +675,10 @@
       "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
       "pattern": "권유 없는 마무리",
       "video": "video/1207-x_1.mp4",
-      "status": "published",
+      "status": "wrong_account",
       "tweet_id": "2129911696525246896",
-      "url": "https://x.com/booreokjam1/status/2129911696525246896"
+      "url": "https://x.com/booreokjam1/status/2129911696525246896",
+      "note": "posted with the Dochi & Co. token (@booreokjam1) by mistake on 2026-12-07; owner deletes it by hand; reposted to @palettekitchen_"
     }
   ]
 }
