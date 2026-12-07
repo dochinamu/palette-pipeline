@@ -660,6 +660,41 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-07T21:23:14+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 시작 화면에서 스틸 2~6의 '양배추 코스'(성시경 양배추볶음, 양배추계란덮밥 등) 화면으로 넘어가 앱을 쓰는 장면이 보이고, 오류나 로그인 벽은 없으며 버튼과 제목 등 UI 문구가 모두 한국어라 게시글과 맞습니다. 다만 스틸 2~6이 같은 화면에 머물러 있어 보는 재미는 조금 약합니다.",
+          "usage": {
+            "input_tokens": 7331,
+            "output_tokens": 926,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.044423199999999996
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -679,6 +714,22 @@
       "tweet_id": "2129911696525246896",
       "url": "https://x.com/booreokjam1/status/2129911696525246896",
       "note": "posted with the Dochi & Co. token (@booreokjam1) by mistake on 2026-12-07; owner deletes it by hand; reposted to @palettekitchen_"
+    },
+    {
+      "at": "2026-12-07T21:23:17+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "권유 없는 마무리",
+      "via": "api",
+      "text": "몇 달 전에 저장만 해 둔 성시경 양배추볶음 영상, 오늘 밤엔 진짜 해 먹으려고요.\n팔레트키친에 그 영상을 넣고 오늘 한 끼로 골랐어요.\n내일 저녁은 남은 양배추로 계란덮밥, 생각만 해도 군침 돌아요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "권유 없는 마무리",
+      "video": "video/1207-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129914643430645950",
+      "url": "https://x.com/palettekitchen_/status/2129914643430645950"
     }
   ]
 }
