@@ -70,10 +70,12 @@ apps:
     notes: >
       A message-in-a-bottle idea: you write a worry, and the next night it comes back by email as a letter from someone
       across the sea, and you can write back. (2026-12-06: changed from a week to the next night; the old 1209 draft
-      still said a week.) Show the page and typing a short made-up worry, but never press send and never type an email.
+      still said a week.) Show the page, typing a short made-up worry, then pressing "병에 담기" and holding on the
+      bottle animation until it ends. Never press share (공유하기) and never type an email.
+      (owner 2026-12-07 21:20: 병에 담기 only plays the animation for now; test worries that pile up get deleted later.)
 
 # Things the recording must never press (likes, comments, sending, uploads, sign-ins leave a trace).
-never_press: [좋아요, 댓글, 보내기, 보내, 제출, 올리기, 업로드, 로그인, 가입, like, comment, send, submit, upload, post, login, log in, sign]
+never_press: [좋아요, 댓글, 보내기, 보내, 제출, 올리기, 업로드, 로그인, 가입, 공유, like, comment, send, submit, upload, post, login, log in, sign, share]
 
 scout:
   queries:
