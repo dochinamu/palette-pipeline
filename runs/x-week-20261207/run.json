@@ -590,6 +590,41 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-07T20:00:16+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "1번 스틸의 Palette Kitchen 시작 화면에서 2~6번 스틸의 '양배추 코스'(성시경 양배추볶음, 양배추계란덮밥, 양배추라면)로 넘어가 앱을 쓰는 장면이 보이고, 오류나 개인정보 없이 화면 문구가 모두 한국어라 게시글과 맞습니다. 다만 2~6번 스틸이 같은 화면에 머물러 있어 영상이 다소 정적입니다.",
+          "usage": {
+            "input_tokens": 7331,
+            "output_tokens": 888,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.058709399999999995
+          }
+        }
+      ]
     }
   ]
 }
