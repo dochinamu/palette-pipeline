@@ -1334,6 +1334,100 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-08T21:30:14+09:00",
+      "stage": "x_video",
+      "post_id": "1208-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 184,
+              "y": 140
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 73,
+              "y": 140
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 434,
+              "y": 660
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 278,
+              "y": 796
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 232,
+              "y": 469
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 486,
+              "y": 796
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "scroll",
+              "dy": 400
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "scroll",
+              "dy": -400
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1~2에서는 한국어 화면에 소스 통과 레시피가 보이고, 스틸 3~6에서는 소스를 담으면서 그릇이 채워지고 '5가지 남았어요' 다음 '4가지 남았어요'로 바뀌어 실제로 쓰는 장면이 나와요. 오류나 개인정보는 없고 화면 언어도 게시글과 같은 한국어예요.",
+          "usage": {
+            "input_tokens": 6929,
+            "output_tokens": 654,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0508836
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -1411,6 +1505,22 @@
         "2129910456911360376",
         "2129910458094162066"
       ]
+    },
+    {
+      "at": "2026-12-08T21:30:18+09:00",
+      "channel": "x",
+      "post_id": "1208-x",
+      "condition": "대비 숫자형",
+      "via": "api",
+      "text": "매장에서: 뒷사람 눈치 보며 소스 담기\n여기서: 레시피 보면서 천천히 담기\n\n그려 둔 소스 통에서 내 그릇으로. 하이디라오 소스바를 흉내 내서 만들었어요. 먹을 수는 없어요.\n\nhttps://dochi-and-co.vercel.app/haidilao?utm_source=x&utm_content=d1208",
+      "link": "https://dochi-and-co.vercel.app/haidilao?utm_source=x&utm_content=d1208",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "대비 숫자형",
+      "video": "video/1208-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2130278794325831730",
+      "url": "https://x.com/booreokjam1/status/2130278794325831730"
     }
   ]
 }
