@@ -1428,6 +1428,143 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-09T21:06:54+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "hover",
+              "x": 188,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "앱 화면의 버튼과 문구가 모두 영어라서(예: 스틸 1의 'Pick a cake', 스틸 3~6의 'Add Candle', 'Add Topper', 'Wrap & Send', 'Blow to listen') 한국어 게시글과 언어가 맞지 않습니다. 또 스틸 3~6이 거의 같은 화면이라 초를 꽂거나 불어서 노래가 나오는 장면이 하나도 보이지 않습니다.",
+          "usage": {
+            "input_tokens": 6883,
+            "output_tokens": 700,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0515448
+          },
+          "revision": {
+            "note": "I dropped the hovers and the long waits on an unchanged screen. The new take opens the cake, taps Add Candle, picks a song, drags the candle onto the cake and taps it to blow it out, so the candle and the song playing are shown. The song list and candle positions are estimates, because no still shows those screens. The English wording is not fixed: the stills show no language setting, so the post or the app text has to change instead.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11030,
+              "output_tokens": 1598,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0915736
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 128,
+              "y": 1235
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "drag",
+              "x": 360,
+              "y": 640,
+              "x2": 360,
+              "y2": 600
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "화면의 UI 문구가 영어(\"Pick a cake\", \"Which song?\", \"Song or artist\", \"Blow to listen\")라서 한국어 게시글과 언어가 맞지 않습니다. 또 2~6번 스틸이 노래 입력창에서 멈춘 채 똑같아서, 초를 꽂거나 불어서 노래를 듣는 장면이 나오지 않습니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 679,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0362986
+          }
+        }
+      ]
     }
   ],
   "publish": [
