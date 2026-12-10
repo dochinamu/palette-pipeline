@@ -1691,6 +1691,82 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-10T21:39:19+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 2500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 케이크를 고르고 스틸 5~6에서 노래를 검색해 결과 목록까지 나오므로, 앱이 실제로 쓰이는 장면이 보이고 깨진 화면이나 개인정보는 없습니다. 화면은 영어지만 이 앱에는 한국어 버전이 없어서 재촬영 사유가 아니며, 다만 초를 불어 노래가 나오는 장면은 영상에 담기지 않았습니다.",
+          "usage": {
+            "input_tokens": 7011,
+            "output_tokens": 732,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0429206
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
