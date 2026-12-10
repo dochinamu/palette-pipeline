@@ -1767,6 +1767,102 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-10T21:41:43+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap",
+              "x": 336,
+              "y": 957
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Stick it in"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 2~5에서 노래를 검색해(Yellow — Coldplay) 초를 고르고 꽂는 과정이 보이고, 스틸 6에서는 케이크에 초가 꽂혀 있어 앱을 실제로 쓰는 장면이 잘 담겼습니다. 오류나 개인정보는 보이지 않고, 화면이 영어인 것은 앱에 한국어판이 없어서이므로 다시 찍을 이유가 되지 않습니다.",
+          "usage": {
+            "input_tokens": 6995,
+            "output_tokens": 719,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0370648
+          }
+        }
+      ],
+      "video_only": true
     }
   ],
   "publish": [
