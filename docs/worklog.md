@@ -251,3 +251,8 @@
 ## 2026-11-30 05:40 · Claude (claude.ai) · README 다시 쓰기
 - 한 일: README를 지금 릴스 흐름 기준으로 다시 씀. 준비(키, Higgsfield MCP, Hypit), 단계별 명령과 사람이 하는 일 표, 설정 파일, 지키는 것, 다른 프로덕트에 쓰는 법, 예전 구조. 레포 링크 넣음.
 - 근거: 각 모듈 docstring, .claude/commands/clone-reel.md, config/reels.yaml, worklog. 커밋은 안 함(사람이 확인 후).
+
+## 2026-12-10 · Claude Code · dochi-daily ffmpeg 설치 실패 수정
+- 막힌 곳: 12-10 dochi-daily 실행(run 48541806210)이 post 잡의 ffmpeg 설치에서 두 번 실패. 러너 이미지의 apt 목록이 오래돼 libsndfile1 파일이 404.
+- 한 일: 설치 전에 `sudo apt-get update -qq`를 넣음(사람 확인 후). 고친 뒤 dochi-daily 다시 실행.
+- 걸린 시간: 약 15분.
