@@ -1863,6 +1863,101 @@
         }
       ],
       "video_only": true
+    },
+    {
+      "at": "2026-12-10T21:44:14+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap",
+              "x": 336,
+              "y": 957
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Stick it in"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 케이크를 고르고, 스틸 4에서 노래를 검색한 뒤 스틸 5~6에서 노래 초를 꽂는 과정이 오류나 개인정보 없이 이어져 게시글 내용과 맞아요. 화면은 영어지만 이 앱에는 한국어 버전이 없어서 다시 찍을 이유가 되지 않아요.",
+          "usage": {
+            "input_tokens": 7011,
+            "output_tokens": 689,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0365772
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -1956,6 +2051,22 @@
       "status": "published",
       "tweet_id": "2130278794325831730",
       "url": "https://x.com/booreokjam1/status/2130278794325831730"
+    },
+    {
+      "at": "2026-12-10T21:44:18+09:00",
+      "channel": "x",
+      "post_id": "1210-x",
+      "condition": "1인칭 제작기",
+      "via": "api",
+      "text": "같이 듣고 싶은 노래를 링크로만 보내기엔 좀 아쉬웠어요.\n\n그래서 노래를 초로 꽂은 케이크를 만들었어요. 받은 사람이 초를 불면 그 노래가 나와요.\n\n생일 케이크는 아니에요.\n\nhttps://dochi-and-co.vercel.app/someone-baked?utm_source=x&utm_content=d1210",
+      "link": "https://dochi-and-co.vercel.app/someone-baked?utm_source=x&utm_content=d1210",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "1인칭 제작기",
+      "video": "video/1210-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2131007093050106367",
+      "url": "https://x.com/booreokjam1/status/2131007093050106367"
     }
   ]
 }
