@@ -1565,6 +1565,132 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-10T21:19:59+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "hover",
+              "x": 188,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "깨진 화면이나 개인정보는 없고, 케이크를 고르는 장면(스틸 1~3)과 편집 화면(스틸 4~6)으로 앱이 쓰이는 모습도 보입니다. 하지만 'Pick a cake', 'Add Candle', 'Add Topper', 'Wrap & Send', 'Blow to listen' 같은 화면 문구가 모두 영어라서 한국어 게시글과 언어가 맞지 않습니다(스틸 1, 4).",
+          "usage": {
+            "input_tokens": 6907,
+            "output_tokens": 764,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.052993399999999996
+          },
+          "revision": {
+            "note": "I can't fix the language problem with a shot list. The English text ('Pick a cake', 'Add Candle', 'Blow to listen') is built into the app, and nothing on the screens switches the language, so the app needs Korean text or the video needs Korean captions. I removed the hover steps and made this take go further, so it shows what the owner asked for. It opens the cake, taps Add Candle and picks a song, then taps the candle to blow it out. Only the cake and Add Candle taps use known positions. The song-pick tap and the blow-out tap are guesses, because no take has reached those screens yet.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11040,
+              "output_tokens": 1663,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.09291459999999999
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 128,
+              "y": 1235
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "앱 화면 문구가 모두 영어(스틸 1의 \"Pick a cake\", 스틸 2의 \"Add Candle\"·\"Wrap & Send\", 스틸 3~6의 \"Which song?\")라 한국어 게시글과 언어가 맞지 않습니다. 또 스틸 3~6이 빈 노래 입력창에서 멈춰 있어 초를 꽂고 부는 장면이 나오지 않습니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 706,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0368386
+          }
+        }
+      ]
     }
   ],
   "publish": [
