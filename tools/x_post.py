@@ -99,6 +99,13 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
     tpl = prompt_body(d["check_prompt"])
     app = next(a for a in product["apps"] if a["slug"] == post["app"])
     steps = post["shots"]["steps"]
+    names = {"en": "English", "ko": "Korean"}
+    lang_name = names.get(post.get("lang", ""), "Korean")
+    ui_langs = app.get("ui_langs") or []   # apps whose interface exists only in these languages (config/products/*.yaml)
+    screen_lang_note = ""
+    if ui_langs and post.get("lang", "ko") not in ui_langs:
+        screen_lang_note = (f"Note: this app's interface exists only in {', '.join(names.get(l, l) for l in ui_langs)}; "
+                            f"it has no {lang_name} version.")
     results = []
     for k in range(tries):
         mp4 = week / "video" / f"{post['id']}_{k + 1}.mp4"
@@ -106,8 +113,7 @@ def make_video(week, post: dict, product: dict, record=None, frames=None, check_
                post.get("lang", ""))
         stills = frames(mp4, week / "video" / f"{post['id']}_{k + 1}_frames", 6)
         parsed, usage = check_call(lcfg, tpl.format(app_title=app["title"], post_text=post["x_text"], n=len(stills),
-                                   lang={"en": "English", "ko": "Korean"}.get(post.get("lang", ""), "Korean")),
-                                   stills, VideoCheck)
+                                   lang=lang_name, screen_lang_note=screen_lang_note), stills, VideoCheck)
         res = {"take": k + 1, "steps": steps, "verdict": parsed.verdict, "reasons": parsed.reasons, "usage": usage}
         results.append(res)
         if parsed.verdict == "pass":

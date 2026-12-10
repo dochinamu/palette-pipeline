@@ -622,25 +622,7 @@
     "steps": [
      {
       "do": "wait",
-      "ms": 1500
-     },
-     {
-      "do": "hover",
-      "x": 532,
-      "y": 840
-     },
-     {
-      "do": "wait",
-      "ms": 800
-     },
-     {
-      "do": "hover",
-      "x": 188,
-      "y": 500
-     },
-     {
-      "do": "wait",
-      "ms": 800
+      "ms": 1000
      },
      {
       "do": "tap",
@@ -652,17 +634,97 @@
       "ms": 1500
      },
      {
+      "do": "tap_text",
+      "text": [
+       "Add Candle"
+      ],
+      "ms": 700
+     },
+     {
       "do": "wait",
       "ms": 1500
      },
      {
+      "do": "tap",
+      "x": 360,
+      "y": 640
+     },
+     {
+      "do": "wait",
+      "ms": 1500
+     },
+     {
+      "do": "tap",
+      "x": 360,
+      "y": 620
+     },
+     {
       "do": "wait",
       "ms": 1200
+     },
+     {
+      "do": "tap",
+      "x": 360,
+      "y": 1228
+     },
+     {
+      "do": "type",
+      "text": "Yellow Coldplay"
+     },
+     {
+      "do": "wait",
+      "ms": 2500
      }
     ],
-    "note": "Only the cake picker is visible, so the plan stops at choosing a cake. It opens on the poster-style title and cake grid, briefly hovers two cakes, taps Cake 4 (the cream cake with red bows and cherries), then holds on the next screen. I can't see the candle and song screen or the blow-out moment, and the recipient's view probably only exists after the cake is sent, which I must not press. The shots the owner wants (song candles and blowing one out) therefore need a second plan once the post-selection screen is visible, ideally from an existing received-cake link opened directly. Typing song names was skipped because the input field and its position are unknown.",
+    "note": "Claude Code 2026-12-10 21:45: take 2 of the 21:19 run reached the song search (input 'Search songs' at 360,1228) and stopped on the empty field. This take goes the same way, then taps the field and types a song so the results show. Next: pick a result, stick the candle in and play it, once a dry run shows those screens.",
     "dropped": [],
-    "made_at": "2026-12-06T00:53:48+09:00"
+    "made_at": "2026-12-10T21:45:00+09:00",
+    "previous": {
+     "steps": [
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "hover",
+       "x": 532,
+       "y": 840
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      },
+      {
+       "do": "hover",
+       "x": 188,
+       "y": 500
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      },
+      {
+       "do": "tap",
+       "x": 532,
+       "y": 840
+      },
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "wait",
+       "ms": 1500
+      },
+      {
+       "do": "wait",
+       "ms": 1200
+      }
+     ],
+     "note": "Only the cake picker is visible, so the plan stops at choosing a cake. It opens on the poster-style title and cake grid, briefly hovers two cakes, taps Cake 4 (the cream cake with red bows and cherries), then holds on the next screen. I can't see the candle and song screen or the blow-out moment, and the recipient's view probably only exists after the cake is sent, which I must not press. The shots the owner wants (song candles and blowing one out) therefore need a second plan once the post-selection screen is visible, ideally from an existing received-cake link opened directly. Typing song names was skipped because the input field and its position are unknown.",
+     "dropped": [],
+     "made_at": "2026-12-06T00:53:48+09:00"
+    }
    }
   },
   {

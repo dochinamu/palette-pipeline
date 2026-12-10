@@ -34,6 +34,7 @@ apps:
   - slug: someone-baked
     url: https://someone-baked.vercel.app
     title: Someone Baked You a Playlist
+    ui_langs: [en]   # owner 2026-12-10: the app has no Korean interface; English screens are fine under Korean posts
     desc: "A slightly sweeter way to hand someone a playlist. (플레이리스트를 건네는 조금 더 다정한 방법)"
     notes: >
       Put songs on a cake as candles and give it to someone; when they blow out a candle, the song plays. Made for
@@ -111,7 +112,7 @@ team:
 
 director:
   prompt: prompts/x_director_v2.md
-  check_prompt: prompts/x_video_check_v2.md   # v2 2026-12-06: checks the screen language
+  check_prompt: prompts/x_video_check_v3.md   # v3 2026-12-10: apps with only an English screen (ui_langs) pass under Korean posts
   revise_prompt: prompts/x_director_revise_v1.md   # the director answers a "retry" from the video check
   viewport: [720, 1280]      # X's portrait size; mobile layout
   max_seconds: 18

@@ -550,3 +550,8 @@
 - 2026-12-07 03:55 (Claude Code) 사람이 솔로몬 글을 본인 일기(후배의 "언니, 포폴 정리는 어떻게 했어?")로 바꾸고, 두 개로 이어 올리기로 함(B안), 영상은 2/2. tools/x_post.py에 이어 쓰기(x_thread: 앞 글들은 그대로, 마지막 글에 링크와 영상, 다음 글은 앞 글의 답글), 삭제도 이어 쓴 글을 모두 지움, tools/x_api.create_post에 reply_to. 테스트 tests/test_x_thread.py. 12-07 21:04 예약 작업이 올림.
 - 2026-12-07 21:25 (Claude Code, 예약 작업 세션) 1207-x 첫 실행이 영상 업로드에서 403: 팔레트 토큰이 콘솔 버튼으로 받은 것이라 media.write가 없었음(12-05, 12-06 글은 글만이라 몰랐음). 사람이 x_auth --product palette로 토큰을 다시 받았는데 처음엔 브라우저가 @booreokjam1로 로그인돼 있어 21:11 재실행이 1207-x를 도치앤코 계정에 올림. x-delete(product=dochi)는 X_DOCHI 리프레시 토큰이 거절돼(HTTP 400) 실패, 사람이 앱에서 손으로 지우기로. run.json의 그 기록을 status wrong_account로 바꾸고 x-daily 다시 실행. 사람이 @palettekitchen_로 토큰 다시 받아 Secrets 갱신함. 남은 것: X_DOCHI 토큰 다시 받기(x_auth --product dochi), x_post.py 267줄 KeyError 'key'(게시 뒤 알림 줄에서 남).
 - 2026-12-07 21:20 (Claude Code, 예약 작업 세션) 사람: 1209-x 솔로몬 영상이 고민 쓰기에서 끝나고 병에 담는 장면이 없다고 함. 원인: dochi.yaml 솔로몬 notes와 과제 명세가 "보내기 금지, 고민 제출 금지"라 디렉터가 "병에 담기"를 뺌. 사람 결정: 지금은 애니메이션만 나오고 쌓이는 시험 고민은 나중에 지우면 되니 눌러도 됨. notes를 "병에 담기 누르고 애니메이션 끝까지"로, 바로 옆 공유하기 버튼은 never_press에 공유/share 추가로 막음, 명세 고침. 확인: resolve가 병에 담기는 남기고 공유하기는 뺌, 테스트 49개 통과(anthropic 모듈 없는 2개 제외). 이번 주 남은 Dochi 글에 솔로몬은 없어서 다음 솔로몬 글부터 적용.
+
+## 2026-12-10 · Claude Code · 케이크 앱 글(1210-x) 영상 점검 통과시키기
+- 막힌 곳: 1210-x가 영상 점검에서 두 번 retry. 케이크 앱(someone-baked)은 화면이 영어뿐인데 글은 한국어라 언어 불일치, 그리고 녹화가 빈 노래 검색 칸에서 멈춤.
+- 결정(사람, 21:40): 한글 화면이 없는 앱은 영어 화면을 허용.
+- 한 일: prompts/x_video_check_v3.md(새 버전), config/products/dochi.yaml에 someone-baked `ui_langs: [en]`, tools/x_post.py가 이 설정을 점검 프롬프트에 알려 줌. plan.json 1210-x 촬영 순서에 노래 검색 칸을 누르고 곡 이름을 치는 단계 추가(이전 순서는 previous에 남김). dry run으로 화면을 보면서 이어 고침.
