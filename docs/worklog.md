@@ -555,3 +555,5 @@
 - 막힌 곳: 1210-x가 영상 점검에서 두 번 retry. 케이크 앱(someone-baked)은 화면이 영어뿐인데 글은 한국어라 언어 불일치, 그리고 녹화가 빈 노래 검색 칸에서 멈춤.
 - 결정(사람, 21:40): 한글 화면이 없는 앱은 영어 화면을 허용.
 - 한 일: prompts/x_video_check_v3.md(새 버전), config/products/dochi.yaml에 someone-baked `ui_langs: [en]`, tools/x_post.py가 이 설정을 점검 프롬프트에 알려 줌. plan.json 1210-x 촬영 순서에 노래 검색 칸을 누르고 곡 이름을 치는 단계 추가(이전 순서는 previous에 남김). dry run으로 화면을 보면서 이어 고침.
+- 결과: dry run 2번(1차: 노래 검색 결과까지, 2차: 첫 곡을 골라 초를 꽂는 데까지, 둘 다 pass) 뒤 실제 실행에서 1210-x 게시됨(21:44 KST, 영상 점검 1차 pass). 초를 부는 장면은 마이크가 필요해 녹화에 넣지 않음.
+- 걸린 시간: 약 45분(ffmpeg 수정 포함).
