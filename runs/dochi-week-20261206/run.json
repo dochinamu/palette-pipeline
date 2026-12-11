@@ -1958,6 +1958,205 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-11T21:07:29+09:00",
+      "stage": "x_video",
+      "post_id": "1211-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 680,
+              "y": 34
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 674
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 480,
+              "y": 760
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 950,
+              "x2": 570,
+              "y2": 950,
+              "ms": 1400
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 380
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 300,
+              "x2": 200,
+              "y2": 1050,
+              "ms": 1600
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 300,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1~6이 모두 똑같은 시작 화면(제목, 'Step in' 버튼, 'Press and drag to walk')이라 낙엽을 밟는 실제 사용 장면이 한 번도 보이지 않습니다. 화면은 영어라 게시 언어와 맞고 깨지거나 개인적인 내용도 없으니, 'Step in'을 누른 뒤 낙엽 위를 걷는 장면이 담기도록 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6881,
+            "output_tokens": 716,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0519034
+          },
+          "revision": {
+            "note": "The old take tapped (360, 674), which is above the 'Step in' button. That button is really at (360, 712), so the take never left the start screen. I now tap (360, 712) and then tap and press-and-drag across the leaf floor several times, away from the bottom toolbar, so the stepping actually shows.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11398,
+              "output_tokens": 1293,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0869278
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 680,
+              "y": 34
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 712
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 480
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 500,
+              "y": 820
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 950,
+              "x2": 570,
+              "y2": 950,
+              "ms": 1400
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 380
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 300,
+              "x2": 200,
+              "y2": 1050,
+              "ms": 1600
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 300,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에 영어 UI(100-Point Leaves, Step in, Press and drag to walk)가 보여 게시 언어와 맞고, 오류나 개인정보도 없습니다. 스틸 2~6에서는 낙엽 사진 바닥을 밟을 때 생기는 발자국 흔적이 미세하게 바뀌는 게 보여, 앱을 실제로 쓰는 장면으로 판단했습니다.",
+          "usage": {
+            "input_tokens": 6881,
+            "output_tokens": 707,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0369112
+          }
+        }
+      ]
     }
   ],
   "publish": [
@@ -2067,6 +2266,22 @@
       "status": "published",
       "tweet_id": "2131007093050106367",
       "url": "https://x.com/booreokjam1/status/2131007093050106367"
+    },
+    {
+      "at": "2026-12-11T21:07:32+09:00",
+      "channel": "x",
+      "post_id": "1211-x",
+      "condition": "대비 숫자형",
+      "via": "api",
+      "text": "most leaves: 60 points, a bit soggy.\nthese: 100 points, every one.\n\ni made a floor out of my own photos of fallen leaves. step on a few and they crunch.\n\nhttps://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1211",
+      "link": "https://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1211",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "대비 숫자형",
+      "video": "video/1211-x_2.mp4",
+      "status": "published",
+      "tweet_id": "2131360231162785850",
+      "url": "https://x.com/booreokjam1/status/2131360231162785850"
     }
   ]
 }
