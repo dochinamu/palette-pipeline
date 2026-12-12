@@ -16,8 +16,10 @@ Make card photos and cards for the week folder in `$ARGUMENTS` (first word). If 
    `<week>/photos/<id>.prompt.txt` with the prompt.
 3. For each photo heading in photo_prompts.md (the cover `photos/<id>.png`, and meal cards `photos/<id>_<n>.png`)
    whose file does not exist yet, list the image you will generate with the Higgsfield
-   MCP tools (model, size 4:5, one image each) and the credit cost Higgsfield reports. Stop and wait for the owner's
-   approval in chat. If the Higgsfield tools are not available, stop and say so. Pick the cheapest image model that
+   MCP tools (model, size 4:5, one image each) and the credit cost Higgsfield reports. Also check the account's
+   remaining credits with the Higgsfield balance tool and show the total estimated cost next to the remaining
+   balance (owner, 2026-12-13). If the balance is lower than the total, say so before asking. Stop and wait for the
+   owner's approval in chat. If the Higgsfield tools are not available, stop and say so. Pick the cheapest image model that
    gives a natural photo; never a pricier one without asking.
 4. After approval, generate one image per post with the filled prompt from photo_prompts.md, exactly as written.
    Save it as `<week>/photos/<id>.png` (convert to PNG if needed) and keep the prompt and model in

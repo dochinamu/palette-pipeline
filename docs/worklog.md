@@ -570,3 +570,7 @@
 ## 2026-12-12 (Claude, 채팅 세션) X 워크플로를 main 기준으로
 - 한 일: x-daily, x-weekly, x-explore, x-delete, dochi-daily, dochi-weekly 6개가 v2-threads-hypothesis 대신 main을 꺼내 돌리고 결과도 main에 올리도록 바꿈.
 - 결정과 이유: v2를 main에 합쳤으니 브랜치를 하나로 씀(사람 결정). 다음 실행부터 적용.
+
+## 2026-12-13 (Claude, 채팅 세션) /card-photos에 남은 크레딧 표시
+- 한 일: 사진을 만들기 전 승인 단계에서 예상 크레딧 합계와 함께 Higgsfield 계정의 남은 크레딧도 보여 주고, 남은 크레딧이 모자라면 먼저 알리도록 명령 파일에 추가. 맥 로컬 파일도 같은 내용으로 고침.
+- 결정과 이유: 사람 결정. 비용을 보고 승인하려고.
