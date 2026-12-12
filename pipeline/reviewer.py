@@ -112,8 +112,8 @@ def verdict(checkpoints: dict, hyp: dict) -> dict:
     n = {c: len(v) for c, v in vals.items()}
     out = {"favoured": fav, "other": other, "n": n, "min_ratio": hyp["min_ratio"]}
     if min(n.values()) < hyp["min_posts_per_condition"]:
-        out.update(result="not_enough", text=f"판정 보류: 조건마다 {hyp['min_posts_per_condition']}개 이상 필요 "
-                                             f"(지금 {fav} {n[fav]}, {other} {n[other]})")
+        out.update(result="not_enough", text=f"Verdict on hold: needs {hyp['min_posts_per_condition']}+ posts per condition "
+                                             f"(now {fav} {n[fav]}, {other} {n[other]})")
         return out
     med = {c: statistics.median(x for _, x in v) for c, v in vals.items()}
     ratio = None if med[other] == 0 else round(med[fav] / med[other], 2)
@@ -125,9 +125,9 @@ def verdict(checkpoints: dict, hyp: dict) -> dict:
     ratio_txt = ratio if ratio is not None else ("∞" if med[fav] > 0 else "0/0")
     out.update(medians=med, ratio=ratio, pairs=len(pairs), favoured_wins=wins,
                result="supported" if supported else "not_supported",
-               text=("지지" if supported else "지지 안 됨") +
-                    f": 중앙값 {fav} {med[fav]} vs {other} {med[other]} (비율 {ratio if ratio is not None else '∞'}, "
-                    f"기준 {hyp['min_ratio']}), 짝 비교 {wins}/{len(pairs)}")
+               text=("Supported" if supported else "Not supported") +
+                    f": median {fav} {med[fav]} vs {other} {med[other]} (ratio {ratio if ratio is not None else '∞'}, "
+                    f"threshold {hyp['min_ratio']}), pairwise {wins}/{len(pairs)}")
     return out
 
 
@@ -139,28 +139,28 @@ def fmt(v):
 def report_md(week, plan, res: dict) -> str:
     e = cfg()
     hyp = e["hypothesis"]
-    L = [f"# {week.name} 리뷰 ({now_iso()})", "",
-         f"가설 {hyp['id']}: {hyp['statement'].strip()}", "",
-         f"**판정: {res['verdict']['text']}**", "",
-         f"글별 숫자 (판정은 게시 {hyp['checkpoint_hours']}시간 시점 값, 사람 = 그 글 링크로 앱에 들어온 사람 수)", "",
-         "| 글 | 조건 | 게시 | 지금 조회 | 지금 사람 | 바로 나감 | 시점값 조회 | 시점값 사람 | 1,000회당 |",
+    L = [f"# {week.name} review ({now_iso()})", "",
+         f"Hypothesis {hyp['id']}: {hyp['statement'].strip()}", "",
+         f"**Verdict: {res['verdict']['text']}**", "",
+         f"Per post (verdict uses the value {hyp['checkpoint_hours']}h after posting; people = app visitors via that post's link)", "",
+         "| Post | Condition | Posted | Views now | People now | Bounced | Views at checkpoint | People at checkpoint | Per 1,000 views |",
          "|---|---|---|---|---|---|---|---|---|"]
     for p in res["posts"]:
         cp = p.get("checkpoint") or {}
         if p["status"] != "posted":
-            L.append(f"| {p['id']} | {p['condition']} | 아직 | | | | | | |")
+            L.append(f"| {p['id']} | {p['condition']} | not yet | | | | | | |")
             continue
         L.append(f"| [{p['id']}]({p.get('permalink') or ''}) | {p['condition']} | {p['published_at'][5:16]} "
                  f"({p['age_h']}h) | {fmt(p.get('views'))} | {p['people']} | {p['bounced']} | "
                  f"{fmt(cp.get('views'))} | {fmt(cp.get('people'))} | {fmt(cp.get('per_1k'))} |")
-    L += ["", "채널별 (제외 규칙 적용 뒤, 실험 전 기록 포함)", "", "| 출처 | 방문 | 사람 |", "|---|---|---|"]
+    L += ["", "By channel (after exclusions, incl. pre-experiment visits)", "", "| Source | Visits | People |", "|---|---|---|"]
     for k, v in res["by_source"].items():
         L.append(f"| {k} | {v['visits']} | {v['people']} |")
-    L += ["", "실험 전 기준선 (판정에 안 씀)", "", "| utm_content | 사람 | 방문 |", "|---|---|---|"]
+    L += ["", "Pre-experiment baseline (not used for the verdict)", "", "| utm_content | People | Visits |", "|---|---|---|"]
     for k, v in res["baseline"].items():
         L.append(f"| {k} | {v['people']} | {v['visits']} |")
-    L += ["", "읽는 법: 사람이 0~3명 수준이면 숫자 하나로 결론 내지 말고 방향만 본다. "
-              "바로 나감은 15초 안에 나간 방문(문제 프레임이 낚시처럼만 작동하는지 보는 참고값).", ""]
+    L += ["", "How to read: with 0-3 people, look at direction only, not a single number. "
+              "Bounced = left within 15 seconds (a check on whether the problem frame works only as clickbait).", ""]
     return "\n".join(L)
 
 

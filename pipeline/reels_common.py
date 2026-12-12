@@ -5,6 +5,7 @@ line to run.json, so a whole reel can be inspected or re-run stage by stage.
 """
 import json
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -66,16 +67,36 @@ def log_stage(run: Path, stage: str, started: datetime | None = None, **info) ->
 
 
 def call_claude(cfg: dict, prompt: str, schema):
-    """One structured Claude call. Returns (parsed, usage_dict). Exits on refusal or empty output."""
+    """One structured Claude call, streamed so long answers are allowed and progress shows in the terminal.
+    Returns (parsed, usage_dict). Exits on refusal, a cut-off answer or empty output."""
     client = anthropic.Anthropic()
-    resp = client.messages.parse(
+    label = cfg.get("prompt", "Claude")
+    print(f"[Claude] Request sent: {label} (model={cfg['model']}, max {cfg.get('max_tokens', 16000):,} tokens)",
+          file=sys.stderr, flush=True)
+    t0 = time.monotonic()
+    last = 0.0
+    chars = 0
+    with client.messages.stream(
         model=cfg["model"],
         max_tokens=cfg.get("max_tokens", 16000),
         output_config={"effort": cfg["effort"]},
         messages=[{"role": "user", "content": prompt}],
         output_format=schema,
-    )
+    ) as stream:
+        for event in stream:
+            delta = getattr(event, "delta", None)
+            if getattr(delta, "type", "") == "text_delta":
+                chars += len(delta.text)
+            now = time.monotonic()
+            if now - last >= 2:
+                state = "Writing" if chars else "Thinking"
+                print(f"\r[Claude] {state}... {int(now - t0)}s, {chars:,} chars", end="", file=sys.stderr, flush=True)
+                last = now
+        resp = stream.get_final_message()
+    print(f"\r[Claude] Done: {int(time.monotonic() - t0)}s, {chars:,} chars          ", file=sys.stderr, flush=True)
     usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
+    if resp.stop_reason == "max_tokens":
+        sys.exit(f"Claude's answer was cut off at max_tokens. Raise max_tokens in config (usage={usage})")
     if resp.stop_reason == "refusal" or resp.parsed_output is None:
         sys.exit(f"Claude returned no usable output (stop_reason={resp.stop_reason}, usage={usage})")
     return resp.parsed_output, usage

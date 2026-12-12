@@ -1,0 +1,481 @@
+{
+  "_source": "week-20261209/plan.json",
+  "cards": [
+    {
+      "type": "photo",
+      "id": "1209-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "계란 한 판으로\n*매일 다르게* 먹는 법",
+      "sub": "",
+      "photo": "photos/1209-problem_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1209-problem_2",
+      "label": "",
+      "main": "계란국",
+      "sub": "맑은 국물에 계란이 몽글몽글 풀린 국",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1209-problem_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1209-problem_3",
+      "label": "",
+      "main": "계란말이",
+      "sub": "한 겹씩 말아 도톰하게 부친 계란말이",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1209-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1209-problem_4",
+      "label": "",
+      "main": "계란찜",
+      "sub": "숟가락이 쏙 들어가는 폭신한 계란찜",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1209-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1209-problem_5",
+      "label": "",
+      "main": "계란볶음밥",
+      "sub": "고슬고슬한 밥알에 고소한 계란이 어우러진 한 그릇",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1209-problem_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1209-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1209-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1209-problem_2.png",
+        "photos/1209-problem_3.png",
+        "photos/1209-problem_4.png",
+        "photos/1209-problem_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1210-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "오늘 고른 한 끼,\n*진짜 레시피*와 함께",
+      "sub": "",
+      "photo": "photos/1210-feature_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1210-feature_2",
+      "label": "",
+      "main": "초간단 시오콘부치즈두부",
+      "sub": "짭조름한 감칠맛에 치즈가 부드럽게 감기는 두부",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1210-feature_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1210-feature_3",
+      "label": "",
+      "main": "두부김치",
+      "sub": "따끈한 두부에 볶은 김치를 곁들인 익숙한 맛",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1210-feature_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1210-feature_4",
+      "label": "",
+      "main": "두부조림",
+      "sub": "양념이 속까지 배어 밥 한 숟갈이 절로 가는 반찬",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1210-feature_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1210-feature_5",
+      "label": "",
+      "main": "마파두부",
+      "sub": "얼얼하고 진한 소스에 부드러운 두부가 가득한 한 접시",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1210-feature_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1210-feature_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1210-feature_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1210-feature_2.png",
+        "photos/1210-feature_3.png",
+        "photos/1210-feature_4.png",
+        "photos/1210-feature_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1211-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "어묵 한 봉지로\n*정갈한 한 상*을 차리는 법",
+      "sub": "",
+      "photo": "photos/1211-problem_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1211-problem_2",
+      "label": "",
+      "main": "어묵탕",
+      "sub": "뜨끈한 국물에 어묵이 넉넉하게 담긴 한 그릇",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1211-problem_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1211-problem_3",
+      "label": "",
+      "main": "어묵볶음",
+      "sub": "간장 양념에 달큰하게 볶아 낸 기본 반찬",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1211-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1211-problem_4",
+      "label": "",
+      "main": "어묵 떡볶이",
+      "sub": "쫄깃한 떡과 어묵에 매콤달콤한 양념이 밴 한 접시",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1211-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1211-problem_5",
+      "label": "",
+      "main": "어묵김밥",
+      "sub": "짭조름한 어묵을 넣어 한 줄씩 말아 낸 김밥",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1211-problem_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1211-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1211-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1211-problem_2.png",
+        "photos/1211-problem_3.png",
+        "photos/1211-problem_4.png",
+        "photos/1211-problem_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1212-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "콩나물 한 봉지로\n*오늘 저녁*을 고르는 법",
+      "sub": "",
+      "photo": "photos/1212-feature_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1212-feature_2",
+      "label": "",
+      "main": "전자레인지 콩나물밥",
+      "sub": "아삭한 콩나물에 양념장을 슥 비벼 먹는 밥",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1212-feature_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1212-feature_3",
+      "label": "",
+      "main": "콩나물국",
+      "sub": "맑고 시원한 국물이 속을 편하게 데워 주는 국",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1212-feature_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1212-feature_4",
+      "label": "",
+      "main": "콩나물 무침",
+      "sub": "참기름 향이 고소하게 올라오는 아삭한 반찬",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1212-feature_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1212-feature_5",
+      "label": "",
+      "main": "콩나물 불고기",
+      "sub": "매콤한 고기와 아삭한 콩나물이 어우러진 한 판",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1212-feature_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1212-feature_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1212-feature_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1212-feature_2.png",
+        "photos/1212-feature_3.png",
+        "photos/1212-feature_4.png",
+        "photos/1212-feature_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1213-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "무 한 개 사 온 날\n*먼저* 해 먹을 것들",
+      "sub": "",
+      "photo": "photos/1213-problem_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1213-problem_2",
+      "label": "",
+      "main": "소고기뭇국",
+      "sub": "달큰한 무와 소고기가 우러난 맑은 국",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1213-problem_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1213-problem_3",
+      "label": "",
+      "main": "무생채",
+      "sub": "새콤매콤하게 무쳐 아삭함이 살아 있는 반찬",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1213-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1213-problem_4",
+      "label": "",
+      "main": "무조림",
+      "sub": "양념이 깊게 배어 부드럽게 무너지는 무",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1213-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1213-problem_5",
+      "label": "",
+      "main": "무밥",
+      "sub": "무의 단맛이 밥알마다 스민 따끈한 한 그릇",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1213-problem_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1213-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1213-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1213-problem_2.png",
+        "photos/1213-problem_3.png",
+        "photos/1213-problem_4.png",
+        "photos/1213-problem_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1214-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "참치 한 캔에서\n*네 가지 저녁*까지",
+      "sub": "",
+      "photo": "photos/1214-feature_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1214-feature_2",
+      "label": "",
+      "main": "참치김치찌개",
+      "sub": "잘 익은 김치와 참치가 어우러진 칼칼한 국물",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1214-feature_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1214-feature_3",
+      "label": "",
+      "main": "참치전",
+      "sub": "겉은 노릇하고 속은 촉촉한 동글동글한 전",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1214-feature_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1214-feature_4",
+      "label": "",
+      "main": "참치마요덮밥",
+      "sub": "고소한 참치마요에 김을 듬뿍 올린 한 그릇",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1214-feature_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1214-feature_5",
+      "label": "",
+      "main": "참치김밥",
+      "sub": "깻잎과 참치마요가 넉넉히 들어간 든든한 김밥",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1214-feature_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1214-feature_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1214-feature_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1214-feature_2.png",
+        "photos/1214-feature_3.png",
+        "photos/1214-feature_4.png",
+        "photos/1214-feature_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1215-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "묵은지 한 포기로\n차리는 *겨울 저녁*",
+      "sub": "",
+      "photo": "photos/1215-problem_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1215-problem_2",
+      "label": "",
+      "main": "묵은지 김치찌개",
+      "sub": "푹 익은 김치의 깊은 맛이 국물에 그대로 담긴 찌개",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1215-problem_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1215-problem_3",
+      "label": "",
+      "main": "묵은지 김치전",
+      "sub": "가장자리는 바삭하고 속은 쫀득한 한 장",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1215-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1215-problem_4",
+      "label": "",
+      "main": "묵은지 등갈비찜",
+      "sub": "부드럽게 익은 갈비에 묵은지가 감기는 든든한 찜",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1215-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1215-problem_5",
+      "label": "",
+      "main": "묵은지 김치볶음밥",
+      "sub": "새콤하게 볶은 김치 위에 반숙 계란을 올린 한 그릇",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1215-problem_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1215-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1215-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1215-problem_2.png",
+        "photos/1215-problem_3.png",
+        "photos/1215-problem_4.png",
+        "photos/1215-problem_5.png"
+      ]
+    }
+  ]
+}

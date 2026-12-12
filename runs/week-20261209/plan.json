@@ -1,0 +1,448 @@
+{
+  "week": "2026-12-09",
+  "hypothesis": "h1",
+  "posts": [
+    {
+      "date": "2026-12-09",
+      "condition": "problem",
+      "pillar": "trend",
+      "first_line_pattern": "everyone-has-done-this",
+      "threads_text": "계란 한 판 사 온 날부터 메뉴가 정해지는 거, 다들 겪어 봤지\n아침엔 계란프라이, 저녁엔 또 계란프라이\n며칠 지나면 계란 소리만 들어도 좀 물려\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 계란 남으면 뭐부터 해 먹어?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "계란 한 판으로\n*매일 다르게* 먹는 법",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of fresh raw brown eggs packed tightly together, filling the whole frame edge to edge, matte speckled shells with texture you could touch, soft natural window light, no bowl rim, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1209-problem_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "계란국",
+          "sub": "맑은 국물에 계란이 몽글몽글 풀린 국",
+          "photo_dish": "A bowl of Korean egg drop soup with scallions for one person, a bowl of white rice beside it",
+          "photo": "photos/1209-problem_2.png"
+        },
+        {
+          "label": "",
+          "main": "계란말이",
+          "sub": "한 겹씩 말아 도톰하게 부친 계란말이",
+          "photo_dish": "Sliced Korean rolled omelette with chopped vegetables on a small plate for one, a bowl of rice beside it",
+          "photo": "photos/1209-problem_3.png"
+        },
+        {
+          "label": "",
+          "main": "계란찜",
+          "sub": "숟가락이 쏙 들어가는 폭신한 계란찜",
+          "photo_dish": "Fluffy Korean steamed egg in a small earthenware pot for one person, a bowl of rice beside it",
+          "photo": "photos/1209-problem_4.png"
+        },
+        {
+          "label": "",
+          "main": "계란볶음밥",
+          "sub": "고슬고슬한 밥알에 고소한 계란이 어우러진 한 그릇",
+          "photo_dish": "A plate of Korean egg fried rice with scallions for one person",
+          "photo": "photos/1209-problem_5.png"
+        }
+      ],
+      "ig_caption": "계란 한 판을 사 오면 며칠은 계란 반찬이 이어지는데요. 같은 계란이어도 끓이고, 말고, 찌고, 볶으면 저녁마다 다른 기분의 한 끼가 되죠. 🍳\n\n부드러운 계란국부터 도톰한 계란말이, 폭신한 계란찜, 고슬고슬한 계란볶음밥까지 슬라이드에서 하나씩 만나 보세요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean egg drop soup with a bowl of rice",
+      "photo_scene": "A simple dinner for one on a small wooden table by a window in the evening, warm soft light",
+      "note": "계란이 이번 주 트렌드 1위라 골랐어요. 인스타 카드 메뉴는 앱 추천이 아니라 예시 메뉴예요.",
+      "id": "1209-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1209-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1209-problem.png",
+        "1209-problem_2.png",
+        "1209-problem_3.png",
+        "1209-problem_4.png",
+        "1209-problem_5.png",
+        "1209-problem_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "condition": "feature",
+      "pillar": "maker_story",
+      "first_line_pattern": "confession",
+      "threads_text": "솔직히 말하면, 내가 만든 앱은 레시피를 하나도 안 만들어\n오늘 먹고 싶은 한 끼를 고르거나 레시피 영상 링크를 넣으면 재료부터 읽어\n그 재료로 이어 먹을 다음 끼니를 찾고, 끼니마다 실제 유튜브 레시피 영상을 붙여\nAI는 메뉴 이름만 고르고, 요리법은 영상 속 사람들 거 그대로야\n먹는 게 즐거운 저녁이었으면 해서\n너는 레시피 볼 때 영상파야, 글파야?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "오늘 고른 한 끼,\n*진짜 레시피*와 함께",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of a fresh block of raw white tofu filling the whole frame edge to edge, soft smooth surface with tiny pores and a little moisture you could touch, soft natural light, no bowl rim, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1210-feature_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "초간단 시오콘부치즈두부",
+          "sub": "짭조름한 감칠맛에 치즈가 부드럽게 감기는 두부",
+          "photo_dish": "A small plate of tofu topped with melted cheese and salted kelp for one person, a bowl of rice beside it",
+          "photo": "photos/1210-feature_2.png"
+        },
+        {
+          "label": "",
+          "main": "두부김치",
+          "sub": "따끈한 두부에 볶은 김치를 곁들인 익숙한 맛",
+          "photo_dish": "Warm sliced tofu with stir-fried kimchi on a plate for one, a bowl of rice beside it",
+          "photo": "photos/1210-feature_3.png"
+        },
+        {
+          "label": "",
+          "main": "두부조림",
+          "sub": "양념이 속까지 배어 밥 한 숟갈이 절로 가는 반찬",
+          "photo_dish": "Korean braised tofu in soy chili sauce on a small plate for one, a bowl of rice beside it",
+          "photo": "photos/1210-feature_4.png"
+        },
+        {
+          "label": "",
+          "main": "마파두부",
+          "sub": "얼얼하고 진한 소스에 부드러운 두부가 가득한 한 접시",
+          "photo_dish": "Mapo tofu in a shallow bowl for one person, a bowl of white rice beside it",
+          "photo": "photos/1210-feature_5.png"
+        }
+      ],
+      "ig_caption": "레시피 영상을 보다가 저장만 해 둔 메뉴, 다들 하나쯤 있으시죠. 오늘 고른 한 끼를 넣으면 같은 재료로 이어 먹을 메뉴와 실제 레시피 영상을 함께 찾아볼 수 있어요.\n\n치즈를 올린 시오콘부치즈두부부터 두부김치, 두부조림, 마파두부까지 두부 한 모로 이어진 코스를 슬라이드에서 만나 보세요. 🥢\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Simple tofu topped with cheese and salted kelp",
+      "photo_scene": "A cozy desk-side dinner for one at night, a phone leaning on a cup nearby, warm lamp light",
+      "note": "앱이 실제로 만든 두부 코스를 썼어요. 기능 설명(링크 붙여넣기, 코스 쌓기)이 지금 버전과 맞는지 확인해 주세요.",
+      "id": "1210-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1210-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1210-feature.png",
+        "1210-feature_2.png",
+        "1210-feature_3.png",
+        "1210-feature_4.png",
+        "1210-feature_5.png",
+        "1210-feature_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "condition": "problem",
+      "pillar": "self_meal",
+      "first_line_pattern": "light provocation",
+      "threads_text": "같은 재료 사흘째면 상 차리는 것부터 귀찮아지지 않아?\n어묵 한 봉지 사면 며칠째 같은 어묵볶음이잖아\n그러다 보면 어느새 싱크대 앞에 서서 먹고 있고\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 혼자 먹을 때 상 차려, 아니면 그냥 서서 먹어?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "어묵 한 봉지로\n*정갈한 한 상*을 차리는 법",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of fresh flat Korean fish cake sheets layered on each other, filling the whole frame edge to edge, golden surface with fine bubbles and texture you could touch, soft natural light, no bowl rim, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1211-problem_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "어묵탕",
+          "sub": "뜨끈한 국물에 어묵이 넉넉하게 담긴 한 그릇",
+          "photo_dish": "A bowl of Korean fish cake soup with radish and scallions for one person, a bowl of rice beside it",
+          "photo": "photos/1211-problem_2.png"
+        },
+        {
+          "label": "",
+          "main": "어묵볶음",
+          "sub": "간장 양념에 달큰하게 볶아 낸 기본 반찬",
+          "photo_dish": "Korean stir-fried fish cake side dish on a small plate for one, a bowl of rice beside it",
+          "photo": "photos/1211-problem_3.png"
+        },
+        {
+          "label": "",
+          "main": "어묵 떡볶이",
+          "sub": "쫄깃한 떡과 어묵에 매콤달콤한 양념이 밴 한 접시",
+          "photo_dish": "A plate of tteokbokki with fish cakes for one person",
+          "photo": "photos/1211-problem_4.png"
+        },
+        {
+          "label": "",
+          "main": "어묵김밥",
+          "sub": "짭조름한 어묵을 넣어 한 줄씩 말아 낸 김밥",
+          "photo_dish": "Sliced Korean gimbap with fish cake filling on a plate for one",
+          "photo": "photos/1211-problem_5.png"
+        }
+      ],
+      "ig_caption": "혼자 먹는 저녁은 서서 간단히 넘기게 될 때가 많은데요. 어묵 한 봉지로도 국 하나, 반찬 하나를 나란히 놓으면 제법 정갈한 한 상이 되죠. 🥢\n\n뜨끈한 어묵탕부터 달큰한 어묵볶음, 매콤한 어묵 떡볶이, 한 줄 어묵김밥까지 슬라이드에서 하나씩 만나 보세요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean fish cake soup with rice and one side dish",
+      "photo_scene": "A neatly set small table for one with a placemat, spoon and chopsticks, warm evening light in a studio apartment",
+      "note": "어묵은 이번 주 트렌드 목록에서 골랐어요. 카드 메뉴는 앱 추천이 아닌 예시예요.",
+      "id": "1211-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1211-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1211-problem.png",
+        "1211-problem_2.png",
+        "1211-problem_3.png",
+        "1211-problem_4.png",
+        "1211-problem_5.png",
+        "1211-problem_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "condition": "feature",
+      "pillar": "tonight_pick",
+      "first_line_pattern": "either-or",
+      "threads_text": "콩나물밥 하나 고르면, 다음 끼니는 콩나물국일까 콩나물 불고기일까\n팔레트키친에 전자레인지 콩나물밥을 넣으면 같은 콩나물로 이어 먹을 메뉴를 찾아 줘\n콩나물국, 콩나물 무침, 콩나물 불고기, 메뉴마다 실제 유튜브 레시피 영상이 붙어 있어\n오늘 고른 한 끼부터 하나씩 담으면 코스가 돼\n먹는 게 즐거운 저녁이었으면 해서\n너는 오늘 국이야, 불고기야?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "콩나물 한 봉지로\n*오늘 저녁*을 고르는 법",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of fresh raw soybean sprouts piled loosely, filling the whole frame edge to edge, crisp pale stems and yellow heads with texture you could touch, soft natural light, no bowl rim, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1212-feature_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "전자레인지 콩나물밥",
+          "sub": "아삭한 콩나물에 양념장을 슥 비벼 먹는 밥",
+          "photo_dish": "A bowl of Korean bean sprout rice with seasoned soy sauce on the side for one person",
+          "photo": "photos/1212-feature_2.png"
+        },
+        {
+          "label": "",
+          "main": "콩나물국",
+          "sub": "맑고 시원한 국물이 속을 편하게 데워 주는 국",
+          "photo_dish": "A bowl of clear Korean bean sprout soup for one, a bowl of rice beside it",
+          "photo": "photos/1212-feature_3.png"
+        },
+        {
+          "label": "",
+          "main": "콩나물 무침",
+          "sub": "참기름 향이 고소하게 올라오는 아삭한 반찬",
+          "photo_dish": "Korean seasoned bean sprout side dish on a small plate, a bowl of rice beside it",
+          "photo": "photos/1212-feature_4.png"
+        },
+        {
+          "label": "",
+          "main": "콩나물 불고기",
+          "sub": "매콤한 고기와 아삭한 콩나물이 어우러진 한 판",
+          "photo_dish": "Spicy Korean pork bulgogi with bean sprouts in a shallow pan for one, a bowl of rice beside it",
+          "photo": "photos/1212-feature_5.png"
+        }
+      ],
+      "ig_caption": "오늘 저녁 메뉴를 정하는 일이 생각보다 오래 걸리죠. 콩나물 한 봉지로 시작하면 시원한 국으로 갈지, 매콤한 불고기로 갈지 고르는 재미가 생겨요.\n\n전자레인지로 짓는 콩나물밥부터 콩나물국, 콩나물 무침, 콩나물 불고기까지 팔레트키친에서 이어진 코스를 슬라이드에서 만나 보세요. 🥢\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean bean sprout rice made in a microwave",
+      "photo_scene": "A small dinner table for one in the evening with a bowl of bean sprout rice and a small dish of sauce",
+      "note": "앱이 실제로 만든 콩나물 코스를 그대로 썼어요. 코스 순서가 맞는지 확인해 주세요.",
+      "id": "1212-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1212-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1212-feature.png",
+        "1212-feature_2.png",
+        "1212-feature_3.png",
+        "1212-feature_4.png",
+        "1212-feature_5.png",
+        "1212-feature_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "condition": "problem",
+      "pillar": "groceries",
+      "first_line_pattern": "나만 그래",
+      "threads_text": "장 볼 때 무 한 개 집었다가 일주일 내내 뭇국 먹는 거, 나만 그래?\n1인분만 사고 싶은데 마트엔 늘 한 개, 한 봉지 단위야\n뭐부터 해 먹을지 못 정하면 결국 같은 맛만 반복돼\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 장 봐 오면 뭐부터 요리해?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "무 한 개 사 온 날\n*먼저* 해 먹을 것들",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of a fresh raw Korean radish skin, filling the whole frame edge to edge, smooth white surface fading into pale green with fine lines and texture you could touch, soft natural light, no bowl rim, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1213-problem_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "소고기뭇국",
+          "sub": "달큰한 무와 소고기가 우러난 맑은 국",
+          "photo_dish": "A bowl of Korean beef and radish soup for one person, a bowl of rice beside it",
+          "photo": "photos/1213-problem_2.png"
+        },
+        {
+          "label": "",
+          "main": "무생채",
+          "sub": "새콤매콤하게 무쳐 아삭함이 살아 있는 반찬",
+          "photo_dish": "Korean spicy radish salad on a small plate, a bowl of rice beside it",
+          "photo": "photos/1213-problem_3.png"
+        },
+        {
+          "label": "",
+          "main": "무조림",
+          "sub": "양념이 깊게 배어 부드럽게 무너지는 무",
+          "photo_dish": "Korean braised radish in soy sauce in a small bowl for one, a bowl of rice beside it",
+          "photo": "photos/1213-problem_4.png"
+        },
+        {
+          "label": "",
+          "main": "무밥",
+          "sub": "무의 단맛이 밥알마다 스민 따끈한 한 그릇",
+          "photo_dish": "A bowl of Korean radish rice with a small dish of seasoned soy sauce for one person",
+          "photo": "photos/1213-problem_5.png"
+        }
+      ],
+      "ig_caption": "혼자 장을 보면 무 한 개가 생각보다 크게 느껴지는데요. 사 온 날 무엇부터 해 먹을지 정해 두면 무 한 개가 여러 번의 맛있는 저녁이 되죠. 🥢\n\n맑은 소고기뭇국부터 아삭한 무생채, 부드러운 무조림, 따끈한 무밥까지 슬라이드에서 하나씩 만나 보세요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean beef and radish soup with rice",
+      "photo_scene": "A fridge-side counter just after grocery shopping, then a simple dinner for one with a bowl of soup on a small table",
+      "note": "무는 트렌드 목록에도 있고 지난주 앱에서 입력된 재료예요. 카드 메뉴는 앱 추천이 아닌 예시예요.",
+      "id": "1213-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1213-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1213-problem.png",
+        "1213-problem_2.png",
+        "1213-problem_3.png",
+        "1213-problem_4.png",
+        "1213-problem_5.png",
+        "1213-problem_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "condition": "feature",
+      "pillar": "trend",
+      "first_line_pattern": "reveal",
+      "threads_text": "요즘 참치 요리 영상이 많던데, 그중 하나만 골라 넣어 봐\n팔레트키친은 그 레시피를 읽고, 같은 참치로 이어 먹을 다음 끼니를 찾아\n끼니마다 실제 유튜브 레시피 영상이 같이 나와\n오늘 고른 한 끼가 마음에 들면 코스에 담아 두면 돼\n먹는 게 즐거운 저녁이었으면 해서\n너는 참치캔 따면 찌개야, 덮밥이야?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "참치 한 캔에서\n*네 가지 저녁*까지",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of flaked canned tuna, filling the whole frame edge to edge, soft pink flakes glistening with a little oil and texture you could touch, soft natural light, no bowl rim, no can, no table, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1214-feature_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "참치김치찌개",
+          "sub": "잘 익은 김치와 참치가 어우러진 칼칼한 국물",
+          "photo_dish": "A small pot of Korean tuna kimchi stew for one person, a bowl of rice beside it",
+          "photo": "photos/1214-feature_2.png"
+        },
+        {
+          "label": "",
+          "main": "참치전",
+          "sub": "겉은 노릇하고 속은 촉촉한 동글동글한 전",
+          "photo_dish": "Golden Korean tuna pancakes on a small plate for one, a bowl of rice beside it",
+          "photo": "photos/1214-feature_3.png"
+        },
+        {
+          "label": "",
+          "main": "참치마요덮밥",
+          "sub": "고소한 참치마요에 김을 듬뿍 올린 한 그릇",
+          "photo_dish": "A bowl of tuna mayo rice topped with seaweed flakes and scrambled egg for one person",
+          "photo": "photos/1214-feature_4.png"
+        },
+        {
+          "label": "",
+          "main": "참치김밥",
+          "sub": "깻잎과 참치마요가 넉넉히 들어간 든든한 김밥",
+          "photo_dish": "Sliced Korean tuna gimbap with perilla leaves on a plate for one",
+          "photo": "photos/1214-feature_5.png"
+        }
+      ],
+      "ig_caption": "찬장에 참치캔 하나쯤은 늘 있죠. 같은 참치여도 끓이고, 부치고, 비비고, 말면 저녁마다 다른 표정의 한 끼가 돼요.\n\n칼칼한 참치김치찌개부터 노릇한 참치전, 고소한 참치마요덮밥, 든든한 참치김밥까지 슬라이드에서 하나씩 만나 보세요. 🥢\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean tuna kimchi stew with rice",
+      "photo_scene": "A simple dinner for one at a small kitchen table at night, steam rising from a small pot",
+      "note": "참치는 이번 주 트렌드 조회 합계 1위예요. 카드 메뉴는 앱 추천이 아닌 예시라 앱이 만든 코스로 바꾸고 싶으면 알려 주세요.",
+      "id": "1214-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1214-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1214-feature.png",
+        "1214-feature_2.png",
+        "1214-feature_3.png",
+        "1214-feature_4.png",
+        "1214-feature_5.png",
+        "1214-feature_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "condition": "problem",
+      "pillar": "tonight_pick",
+      "first_line_pattern": "either-or",
+      "threads_text": "묵은지 남은 날 저녁, 또 김치찌개야 아니면 볶음밥이야?\n한 통 생기면 며칠째 찌개만 끓이게 되잖아\n맛있는 김치인데 사흘째엔 숟가락이 잘 안 가\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 오늘 저녁 찌개파야, 볶음밥파야?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "묵은지 한 포기로\n차리는 *겨울 저녁*",
+        "sub": "",
+        "photo_prompt": "A full-frame close-up of well-aged Korean napa cabbage kimchi leaves, filling the whole frame edge to edge, deep red seasoning and glossy translucent leaves with texture you could touch, soft natural light, no bowl rim, no table, no jar, no packaging, no hands, no text, no logos, looks like a real phone photo, portrait 4:5.",
+        "photo": "photos/1215-problem_cover.png"
+      },
+      "card_slides": [
+        {
+          "label": "",
+          "main": "묵은지 김치찌개",
+          "sub": "푹 익은 김치의 깊은 맛이 국물에 그대로 담긴 찌개",
+          "photo_dish": "A small pot of Korean aged kimchi stew with pork for one person, a bowl of rice beside it",
+          "photo": "photos/1215-problem_2.png"
+        },
+        {
+          "label": "",
+          "main": "묵은지 김치전",
+          "sub": "가장자리는 바삭하고 속은 쫀득한 한 장",
+          "photo_dish": "A crispy Korean kimchi pancake on a plate for one, a small dish of dipping sauce beside it",
+          "photo": "photos/1215-problem_3.png"
+        },
+        {
+          "label": "",
+          "main": "묵은지 등갈비찜",
+          "sub": "부드럽게 익은 갈비에 묵은지가 감기는 든든한 찜",
+          "photo_dish": "Korean braised pork ribs with aged kimchi in a shallow bowl for one, a bowl of rice beside it",
+          "photo": "photos/1215-problem_4.png"
+        },
+        {
+          "label": "",
+          "main": "묵은지 김치볶음밥",
+          "sub": "새콤하게 볶은 김치 위에 반숙 계란을 올린 한 그릇",
+          "photo_dish": "A plate of Korean kimchi fried rice topped with a sunny side up egg for one person",
+          "photo": "photos/1215-problem_5.png"
+        }
+      ],
+      "ig_caption": "묵은지 한 통이 생기면 한동안 김치찌개가 이어지는데요. 같은 묵은지여도 부치고, 찌고, 볶으면 오늘 저녁을 고르는 재미가 생기죠. 🥢\n\n깊은 맛의 묵은지 김치찌개부터 바삭한 김치전, 든든한 등갈비찜, 반숙 계란을 올린 김치볶음밥까지 슬라이드에서 하나씩 만나 보세요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "photo_dish": "Korean aged kimchi stew with rice",
+      "photo_scene": "A warm winter evening dinner for one at a small table by a frosted window, steam rising from the stew",
+      "note": "묵은지는 이번 주 트렌드 목록에서 골랐어요. 카드 메뉴는 앱 추천이 아닌 예시예요.",
+      "id": "1215-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1215-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "carousel": [
+        "1215-problem.png",
+        "1215-problem_2.png",
+        "1215-problem_3.png",
+        "1215-problem_4.png",
+        "1215-problem_5.png",
+        "1215-problem_6.png"
+      ]
+    }
+  ],
+  "source": "pipeline/week_plan.py, prompts/week_plan_v9.md, claude-opus-5-5, 2026-12-09T23:17:35+09:00, material from week-20261202/collect.md"
+}

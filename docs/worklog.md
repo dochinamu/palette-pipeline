@@ -557,3 +557,8 @@
 - 한 일: prompts/x_video_check_v3.md(새 버전), config/products/dochi.yaml에 someone-baked `ui_langs: [en]`, tools/x_post.py가 이 설정을 점검 프롬프트에 알려 줌. plan.json 1210-x 촬영 순서에 노래 검색 칸을 누르고 곡 이름을 치는 단계 추가(이전 순서는 previous에 남김). dry run으로 화면을 보면서 이어 고침.
 - 결과: dry run 2번(1차: 노래 검색 결과까지, 2차: 첫 곡을 골라 초를 꽂는 데까지, 둘 다 pass) 뒤 실제 실행에서 1210-x 게시됨(21:44 KST, 영상 점검 1차 pass). 초를 부는 장면은 마이크가 필요해 녹화에 넣지 않음.
 - 걸린 시간: 약 45분(ffmpeg 수정 포함).
+
+## 2026-12-12 (Claude, 채팅 세션) 레포 공개 준비
+- 한 일: 맥에 커밋 안 된 v2 변경 중 원격에서 안 바뀐 파일(week_plan.py, reviewer.py, reels_common.py, threads_post.py)을 반영, experiment.yaml은 max_tokens 두 줄만 반영(원격의 X 관련 수정은 유지). runs/week-20261209 계획과 카드 이미지 추가. 영어 README를 맨 앞에 두고 기존 한국어 README는 docs/README_ko.md로 옮김. 리뷰 판정 문구가 영어로 바뀐 것에 맞춰 test_reviewer.py 한 줄 수정(61개 통과).
+- 결정과 이유: 보고서에 레포 링크를 넣고 교수님이 볼 수 있게 public으로 바꾸기로 함(사람 결정). X 코드는 그대로 둠(사람 결정). 공개 전에 전체 기록에서 키 패턴을 검사했고 걸린 것 없음.
+- 걸린 시간: 약 30분

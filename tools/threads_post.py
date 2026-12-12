@@ -32,7 +32,7 @@ def compose(post: dict, link_position: str) -> tuple[str, str | None]:
 
 def confirm(lines: list[str]) -> bool:
     print("\n".join(lines))
-    print("\n게시하려면 yes 를 입력하세요 (다른 입력은 취소): ", end="", flush=True)
+    print("\nType yes to post (anything else cancels): ", end="", flush=True)
     try:
         return input().strip() == "yes"
     except EOFError:
@@ -77,24 +77,24 @@ def main():
     pub = load_settings("threads")["publish"]
     text, attachment = compose(post, pub["link_position"])
     issues = text_issues(post["threads_text"])
-    lines = [f"=== Threads 게시 확인: {post['id']} ({post['condition']}) ===", "-" * 40, text, "-" * 40,
-             f"링크: {post['link']} ({'미리보기 카드' if attachment else '바로 아래 답글' if pub['link_position'] == 'reply' else '본문 끝'})",
-             f"주제: {pub.get('topic_tag') or '없음'}",
-             *(["답글: " + pub["reply_text"].format(link=post["link"]).replace("\n", " / ")]
+    lines = [f"=== Threads post preview: {post['id']} ({post['condition']}) ===", "-" * 40, text, "-" * 40,
+             f"Link: {post['link']} ({'preview card' if attachment else 'reply right below' if pub['link_position'] == 'reply' else 'end of post'})",
+             f"Topic: {pub.get('topic_tag') or 'none'}",
+             *(["Reply: " + pub["reply_text"].format(link=post["link"]).replace("\n", " / ")]
                if pub["link_position"] == "reply" else []),
-             f"글자 수: {len(text)} / {pub['max_chars']}"]
+             f"Characters: {len(text)} / {pub['max_chars']}"]
     if issues:
-        lines.append("규칙 점검: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
+        lines.append("Rule check: " + ", ".join(f"[{i['level']}] {i['what']}" for i in issues))
     blocked = [i for i in issues if i["level"] == "block"]
     if len(text) > pub["max_chars"]:
         blocked.append({"what": "too long"})
     if args.dry:
         print("\n".join(lines))
-        print("\n(--dry: 아무것도 보내지 않았어요)")
+        print("\n(--dry: nothing was sent)")
         return
     if blocked:
         print("\n".join(lines))
-        sys.exit("block 항목이 있어 게시하지 않아요. plan.json 글을 고친 뒤 다시 실행하세요.")
+        sys.exit("Blocked by a rule, so nothing was posted. Fix the post in plan.json and run again.")
 
     th = Threads()
     me = th.me()
@@ -105,7 +105,7 @@ def main():
     if args.approved_in_chat:
         print("\n".join(lines) + "\n(채팅에서 받은 승인으로 게시)")
     elif not confirm(lines):
-        print("취소함. 아무것도 보내지 않았어요.")
+        print("Cancelled. Nothing was sent.")
         return
     review_s = round(time.time() - t0, 1)
 
@@ -137,7 +137,7 @@ def main():
             print(f"  답글 게시 실패(본문은 올라감): {e}")
     log(week, "publish", {**entry, "status": "published", "media_id": mid, "permalink": info.get("permalink"),
                           "published_at": info.get("timestamp"), **reply})
-    print(f"\n게시됨: {mid}\n  시각 {info.get('timestamp')}\n  링크 {info.get('permalink')}")
+    print(f"\nPosted: {mid}\n  time {info.get('timestamp')}\n  link {info.get('permalink')}")
     if reply.get("reply_media_id"):
         print(f"  링크 답글: {reply['reply_media_id']}")
 
