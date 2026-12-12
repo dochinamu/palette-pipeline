@@ -47,7 +47,7 @@ week_plan:
   prompt: prompts/week_plan_v9.md   # v9 (12-02 23:50): meal cards picked by Claude (popular everyday dishes), app course only if given. v8 (never used): app courses only.   # v7 (12-02 19:12): posts end on the experience (owner's value). v6: carousel. v5: pillars. v4: last week. v3: card voice
   card_voice: config/card_voice.md   # Instagram card and caption voice, with the owner's references (edit this file)
   # Words not to use for now, anywhere (owner). Checked as "warn" on every text, and given to the prompt.
-  avoid_words: [양배추]              # 2026-12-02 01:59 owner: "양배추는 당분간 언급하지 말자"
+  avoid_words: []                    # 2026-12-13 owner: 양배추 경고 해제 (12-02부터 "양배추는 당분간 언급하지 말자"였음)
   n_posts: 7
   # Alternate so that day-of-week and the account's growth spread evenly over both conditions
   order: [problem, feature, problem, feature, problem, feature, problem]
