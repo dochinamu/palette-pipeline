@@ -1,5 +1,5 @@
 # Dochi & Co. X team, once a week (docs/tasks/dochi_x.md): scout, team meeting, director (shot lists).
-# Lives on main because schedules run only from the default branch; works on v2-threads-hypothesis.
+# Lives on main and works on main (code merged from v2-threads-hypothesis on 2026-12-12).
 name: dochi-weekly
 
 on:
@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v2-threads-hypothesis
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -83,6 +83,6 @@ jobs:
           git add -A runs/ config/x_voice_dochi.md docs/hypotheses.md
           if ! git diff --cached --quiet; then
             git commit -m "dochi-weekly ${{ steps.when.outputs.start }}: 팀 회의와 촬영 계획 (Actions)"
-            git pull --rebase -q origin v2-threads-hypothesis
-            git push origin HEAD:v2-threads-hypothesis
+            git pull --rebase -q origin main
+            git push origin HEAD:main
           fi

@@ -566,3 +566,7 @@
 ## 2026-12-12 (Claude, 채팅 세션) v2를 main에 합침
 - 한 일: v2-threads-hypothesis를 main에 병합. 워크플로 파일은 main 쪽을 그대로 씀(예약 실행은 main의 워크플로로 돌고, 결과는 지금처럼 v2 브랜치에 올라감). worklog는 두 쪽 기록을 합침.
 - 결정과 이유: 보고서 링크를 레포 기본 주소로 두고, 첫 화면에 v2 README가 보이게 하려고(사람 결정).
+
+## 2026-12-12 (Claude, 채팅 세션) X 워크플로를 main 기준으로
+- 한 일: x-daily, x-weekly, x-explore, x-delete, dochi-daily, dochi-weekly 6개가 v2-threads-hypothesis 대신 main을 꺼내 돌리고 결과도 main에 올리도록 바꿈.
+- 결정과 이유: v2를 main에 합쳤으니 브랜치를 하나로 씀(사람 결정). 다음 실행부터 적용.

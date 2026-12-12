@@ -1,7 +1,7 @@
 # X marketing team, once a week (docs/tasks/x_pipeline.md, pipeline/x_scout.py, pipeline/x_team.py).
 # Owner 2026-12-05 23:20: run it in GitHub Actions so Claude can run the whole week alone (no time limit, Mac may sleep).
 # GitHub runs schedules only from the default branch, so this file also lives on main; it always works on the
-# v2-threads-hypothesis branch and commits the week folder back there.
+# main branch and commits the week folder back there.
 name: x-weekly
 
 on:
@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v2-threads-hypothesis
+          ref: main
       - id: g
         run: |
           GO=true
@@ -64,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v2-threads-hypothesis
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -102,6 +102,6 @@ jobs:
           git add -A runs/ config/x_voice.md docs/hypotheses.md
           if ! git diff --cached --quiet; then
             git commit -m "x-weekly ${{ steps.when.outputs.start }}: 팀 회의 결과 (Actions)"
-            git pull --rebase -q origin v2-threads-hypothesis
-            git push origin HEAD:v2-threads-hypothesis
+            git pull --rebase -q origin main
+            git push origin HEAD:main
           fi

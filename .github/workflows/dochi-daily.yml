@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v2-threads-hypothesis
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -120,6 +120,6 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "dochi-daily: 게시 기록 (Actions)"
-            git pull --rebase -q origin v2-threads-hypothesis
-            git push origin HEAD:v2-threads-hypothesis
+            git pull --rebase -q origin main
+            git push origin HEAD:main
           fi
