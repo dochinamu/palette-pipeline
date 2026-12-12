@@ -1,0 +1,15 @@
+{
+  "source": "runs/week-20261202/cards.json",
+  "cards": 6,
+  "lint": [],
+  "status": "rendered",
+  "files": [
+    "1202-problem.png",
+    "1202-problem_2.png",
+    "1202-problem_3.png",
+    "1202-problem_4.png",
+    "1202-problem_5.png",
+    "1202-problem_6.png"
+  ],
+  "seconds": 2.3
+}

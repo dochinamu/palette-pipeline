@@ -1,0 +1,32 @@
+[
+ {
+  "i": 0,
+  "tag": "a",
+  "type": "",
+  "text": "Solomon",
+  "x": 138,
+  "y": 61,
+  "w": 83,
+  "h": 26
+ },
+ {
+  "i": 1,
+  "tag": "button",
+  "type": "button",
+  "text": "TELL THE SEA 눌러서 쓰기",
+  "x": 360,
+  "y": 685,
+  "w": 528,
+  "h": 1062
+ },
+ {
+  "i": 2,
+  "tag": "button",
+  "type": "button",
+  "text": "sound off",
+  "x": 680,
+  "y": 1240,
+  "w": 40,
+  "h": 40
+ }
+]

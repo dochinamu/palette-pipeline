@@ -1,0 +1,36 @@
+# Account: @superdochi, the owner's own Threads account, where she also posts other side projects (owner, 2026-12-02).
+# The reviewer only looks at posts carrying this experiment's UTM links, so other posts are ignored.
+# Settings for tools/threads_api.py, tools/threads_post.py and the Threads part of pipeline/reviewer.py.
+# Secrets stay in .env: THREADS_TOKEN (long-lived, about 60 days), THREADS_USER_ID. Never commit them.
+# Token: Meta app with the Threads use case, permissions threads_basic, threads_content_publish, threads_manage_insights.
+# Docs read 2026-12-02: developers.facebook.com/docs/threads (posts, insights).
+
+host: https://graph.threads.net
+api_version: v1.0
+
+token:
+  refresh_days_before: 14
+  required_scopes: [threads_basic, threads_content_publish, threads_manage_insights, threads_read_replies]  # read_replies only if config/experiment.yaml collect.replies is on (off since 12-02)
+
+publish:
+  # Meta asks to wait about 30 s between creating a container and publishing it.
+  wait_before_publish_seconds: 30
+  max_chars: 500
+  # Where the app link goes. Fixed for the whole experiment (it is one of the things held constant).
+  # "text": link on its own line at the end of the text; Threads also shows it as a preview card. Same result whether
+  #         the post is made by API or by hand in the app, so the experiment can mix both. (chosen 2026-12-02)
+  # "attachment": clean text, link only as a preview card. API only, so hand-made posts would differ.
+  # "reply": the post itself has no link; the app link goes in a reply right under it (owner, 2026-12-03 19:15,
+  #          from 1203-feature on, both conditions). 1202-problem went out with the link in the text.
+  link_position: reply
+  reply_text: "써 보고 싶으면 여기서\n{link}"
+  max_links: 5
+  # Topic (shown as a community chip on the post). Fixed for the whole experiment, same for both conditions
+  # (owner, 2026-12-02 20:58, before any numbers). Hand-made posts in the app must pick the same topic.
+  # 1202-problem went out without a topic (posted 20:50, before this was decided).
+  topic_tag: 집밥
+
+review:
+  media_metrics: [views, likes, replies, reposts, quotes, shares]
+  user_metrics: [clicks, followers_count]
+  list_limit: 50          # how many recent posts to scan when matching posts to the plan

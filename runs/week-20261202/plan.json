@@ -1,0 +1,328 @@
+{
+  "week": "2026-12-02",
+  "hypothesis": "h1",
+  "source": "Claude (claude.ai 대화, 2026-12-02 새벽)가 prompts/week_plan_v1.md와 같은 조건, threads-post 스킬 원칙으로 직접 씀. week_plan.py API 호출 아님(키 없음). 사람이 고르고 고칠 초안",
+  "posts": [
+    {
+      "date": "2026-12-02",
+      "condition": "problem",
+      "first_line_pattern": "공감 저격",
+      "threads_text": "자취하면 같은 재료로 사흘 먹는 거 국룰 아님?\n콩나물 한 봉지 사면 첫날은 맛있고\n둘째 날부터는 그냥 숙제가 됨\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n다들 질릴 때 보통 뭐로 바꿔 먹어?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "콩나물 한 봉지로\n사흘을 *챙겨 먹는* 법",
+        "sub": "",
+        "photo": "photos/1202-problem_cover.png",
+        "photo_prompt": "A close-up photo that fills the whole frame with a big pile of fresh raw soybean sprouts (kongnamul): pale yellow bean heads and long white stems tangled together, a few loose brown seed coats, slightly moist and crisp. Shot from above at a slight angle, soft natural daylight, gentle shadows between the stems, warm and calm tones. Only the sprouts, edge to edge: no bowl rim, no table, no packaging, no hands, no text, no logos. Looks like a real phone photo at a market or kitchen counter, not a studio shoot. Portrait 4:5."
+      },
+      "ig_caption": "혼자 사는 집 냉장고에는 콩나물 한 봉지가 자주 남아요. 같은 콩나물이어도 끓이고, 무치고, 볶고, 밥에 올리면 저녁마다 다른 한 끼가 되죠. 🥢\n\n속을 풀어 주는 콩나물국부터 매콤한 콩나물 불고기, 참기름 향 고소한 콩나물밥까지 슬라이드에서 하나씩 만나 보세요.\n\n오늘 먹고 싶은 한 끼는 프로필 링크에서 골라 보세요.",
+      "photo_dish": "kongnamul-bap (soybean sprout rice) with seasoned soy sauce, and a small bowl of kongnamul-guk",
+      "photo_scene": "a small table by the window",
+      "note": "콩나물은 예시(양배추는 당분간 안 씀, 12-02). 실제로 질려 본 재료가 있으면 그걸로 바꾸기 / 12-02 21:40: 인스타는 한 장에 한 끼. 메뉴는 사람이 앱에서 받은 '전자레인지 콩나물밥 코스' 5끼 그대로(앱 화면과 유튜브 썸네일은 안 씀) / 23:25 표지는 콩나물만 가득한 사진(안쪽 끼니 사진과 구도가 겹쳐서). 이전 표지 photos/1202-problem.png는 그대로 둠 / 23:35 사람이 인스타 앱에서 캡션 첫 두 문장 사이 줄바꿈을 지움(plan.json도 맞춤) / 23:50 사람이 앱에서 캡션의 AI 문장 지움",
+      "id": "1202-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1202-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "",
+          "main": "콩나물국",
+          "sub": "속을 개운하게 풀어 주는 맑은 국",
+          "photo": "photos/1202-problem_2.png",
+          "photo_dish": "kongnamul-guk, a clear soybean sprout soup with sliced green onion and a few slices of red chili, a small bowl of rice beside it"
+        },
+        {
+          "label": "",
+          "main": "콩나물 무침",
+          "sub": "아삭한 식감 그대로, 곁에 두기 좋은 반찬",
+          "photo": "photos/1202-problem_3.png",
+          "photo_dish": "kongnamul-muchim, seasoned soybean sprouts with sesame seeds and chopped green onion in a small bowl, next to a bowl of rice"
+        },
+        {
+          "label": "",
+          "main": "콩나물 불고기",
+          "sub": "매콤한 양념에 아삭함이 더해진 한 접시",
+          "photo": "photos/1202-problem_4.png",
+          "photo_dish": "kongnamul-bulgogi, spicy red stir-fried pork with plenty of soybean sprouts and green onion on a plate, a bowl of rice beside it"
+        },
+        {
+          "label": "",
+          "main": "초간단 콩나물밥",
+          "sub": "참기름 향으로 고소하게 마무리하는 한 끼",
+          "photo": "photos/1202-problem_5.png",
+          "photo_dish": "a simple bowl of soybean sprout rice topped with a little seasoned minced beef and a drizzle of sesame oil, soy sauce seasoning on the side"
+        }
+      ],
+      "carousel": [
+        "1202-problem.png",
+        "1202-problem_2.png",
+        "1202-problem_3.png",
+        "1202-problem_4.png",
+        "1202-problem_5.png",
+        "1202-problem_6.png"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "condition": "feature",
+      "first_line_pattern": "단정형",
+      "threads_text": "먹고 싶은 메뉴 하나만 고르면\n같은 재료로 해 먹을 다음 메뉴까지 골라 볼 수 있게 만들었어\n오늘 제육볶음 해 먹으면 내일은 같은 앞다리살로 김치찌개, 이런 식\n메뉴마다 진짜 레시피 영상도 같이 떠\n먹는 게 즐거운 저녁이었으면 해서\n너는 요즘 뭐 제일 자주 해 먹어?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "메뉴 하나만 고르면\n다음 끼니는 *정해집니다*",
+        "sub": "같은 재료로 해 먹을 메뉴를 레시피 영상과 함께",
+        "photo": "photos/1203-feature.png"
+      },
+      "ig_caption": "먹고 싶은 메뉴 하나만 고르면 그 재료로 다음 끼니까지 이어 드려요.\n써 보는 건 프로필 링크에서.",
+      "photo_dish": "kimchi fried rice with a fried egg on top",
+      "photo_scene": "a low folding table, evening",
+      "note": "12-03 19:20 사람: 문장만 고치기(앱 주인공, '다음 끼니까지 이어 주는' 빼기, 댓글 달기 쉬운 질문). 제육볶음→앞다리살김치찌개는 앱이 실제로 낸 이어 먹을 메뉴(12-03 캡처).",
+      "id": "1203-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1203-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "이렇게 써요",
+          "main": "먹고 싶은 메뉴\n*하나*를 고르면",
+          "sub": "레시피 영상에서 재료를 읽어 와요"
+        },
+        {
+          "label": "그다음엔",
+          "main": "같은 재료로\n*다음 끼니*를 찾아요",
+          "sub": "메뉴마다 실제 레시피 영상과 함께"
+        }
+      ],
+      "carousel": [
+        "1203-feature.png",
+        "1203-feature_2.png",
+        "1203-feature_3.png",
+        "1203-feature_4.png"
+      ],
+      "threads_text_before_1203": "먹고 싶은 메뉴 하나 고르면 다음 끼니까지 이어 주는 앱 만들었어\n오늘 고른 메뉴의 재료를 보고\n같은 재료로 해 먹을 다음 메뉴를 찾아 줌\n메뉴마다 진짜 레시피 영상도 같이\n먹는 게 즐거운 저녁이었으면 해서\n이런 거 있으면 써 볼 것 같아?"
+    },
+    {
+      "date": "2026-12-04",
+      "condition": "problem",
+      "first_line_pattern": "고백형",
+      "threads_text": "나만 냉장고 앞에서 또 이거냐 하는 줄 알았음\n두부 한 모 사면 찌개, 부침, 또 찌개\n재료는 남았는데 먹고 싶은 게 없음\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 같은 재료 몇 끼째에 질려?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "두부 한 모로\n*세 끼*를 먹는 사람들",
+        "sub": "찌개, 부침, 그리고 다시 찌개",
+        "photo": "photos/1204-problem.png"
+      },
+      "ig_caption": "두부 한 모로 찌개, 부침, 그리고 다시 찌개.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
+      "photo_dish": "dubu-jorim (Korean braised tofu) with a bowl of rice and one side dish",
+      "photo_scene": "a small table in a studio apartment, warm lamp light",
+      "note": "두부는 예시. 실제 경험으로 바꿔도 됨",
+      "id": "1204-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1204-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "두부 한 모면",
+          "main": "찌개, 부침,\n그리고 *다시 찌개*",
+          "sub": "재료는 남았는데 먹고 싶은 게 없어요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+          "main": "남은 두부로\n*뭘* 해 먹을지"
+        }
+      ],
+      "carousel": [
+        "1204-problem.png",
+        "1204-problem_2.png",
+        "1204-problem_3.png",
+        "1204-problem_4.png"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "condition": "feature",
+      "first_line_pattern": "양자택일",
+      "threads_text": "레시피 하나 보고 끝나는 앱 vs 다음 끼니까지 알려 주는 앱\n내가 만든 건 뒤쪽이야\n처음 한 끼를 고르면\n그 재료로 이어서 해 먹을 메뉴를 영상이랑 같이 찾아 줌\n먹는 게 즐거운 저녁이었으면 해서\n너라면 어느 쪽 써?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "레시피 앱과는\n조금 *다릅니다*",
+        "sub": "한 끼를 고르면 그 재료로 이어 먹을 메뉴까지",
+        "photo": "photos/1205-feature.png"
+      },
+      "ig_caption": "레시피 하나 보고 끝나는 게 아니라, 그 재료로 이어서 해 먹을 메뉴까지 찾아 드려요.\n써 보는 건 프로필 링크에서.",
+      "photo_dish": "bibimbap in a single bowl with a fried egg",
+      "photo_scene": "a small table by the window, evening",
+      "note": "",
+      "id": "1205-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1205-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "레시피는 보통",
+          "main": "한 끼 보고\n*끝*나요",
+          "sub": "남은 재료는 다시 고민거리로"
+        },
+        {
+          "label": "팔레트키친은",
+          "main": "그 재료로\n*이어 먹을* 메뉴까지",
+          "sub": "한 끼를 고르면 다음 끼니를 영상과 함께 찾아 드려요"
+        }
+      ],
+      "carousel": [
+        "1205-feature.png",
+        "1205-feature_2.png",
+        "1205-feature_3.png",
+        "1205-feature_4.png"
+      ],
+      "x_text": "레시피 하나 보고 끝나는 앱 vs 다음 끼니까지 알려 주는 앱\n내가 만든 건 뒤쪽\n처음 한 끼를 고르면 그 재료로 이어 먹을 메뉴를 영상이랑 찾아 줌\n너라면 어느 쪽 써?",
+      "x_text_note": "owner picked option A (2026-12-05 18:15), shortened from threads_text for X"
+    },
+    {
+      "date": "2026-12-06",
+      "condition": "problem",
+      "first_line_pattern": "단정형 도발",
+      "threads_text": "계란 한 판 사면 그때부터 식단은 계란이 정함\n계란말이, 계란밥, 다시 계란말이\n메뉴가 아니라 재료가 끼니를 정해 버림\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 어떤 재료 살 때 제일 망설여져?",
+      "card": {
+        "kicker": "1인 가구 장보기의 흔한 결말",
+        "main": "계란 한 판 산 날부터\n*식단*은 정해져 있다",
+        "sub": "계란말이, 계란밥, 다시 계란말이",
+        "photo": "photos/1206-problem.png"
+      },
+      "ig_caption": "계란 한 판을 사면 그 주의 식단은 계란이 정해요.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
+      "photo_dish": "gyeran-bap: rice with a soft fried egg, soy sauce and sesame oil, with kimchi on the side",
+      "photo_scene": "a small table in a studio apartment, evening",
+      "note": "",
+      "id": "1206-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1206-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "계란 한 판을 사면",
+          "main": "계란말이, 계란밥,\n*다시* 계란말이",
+          "sub": "메뉴가 아니라 재료가 끼니를 정해요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+          "main": "남은 계란으로\n*뭘* 해 먹을지"
+        }
+      ],
+      "carousel": [
+        "1206-problem.png",
+        "1206-problem_2.png",
+        "1206-problem_3.png",
+        "1206-problem_4.png"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "condition": "feature",
+      "first_line_pattern": "고백형",
+      "threads_text": "다음 끼니 뭐 먹을지 고민하는 거 앱한테 넘기려고 만들었어\n먹고 싶은 거 하나 고르면\n그 재료가 다시 쓰이는 메뉴를 골라 줌\n고른 메뉴들은 코스처럼 쌓임\n먹는 게 즐거운 저녁이었으면 해서\n끼니 고민할 때 제일 귀찮은 게 뭐야?",
+      "card": {
+        "kicker": "팔레트키친이 하는 일",
+        "main": "다음 끼니 고민,\n*이제는* 이렇게 합니다",
+        "sub": "먹고 싶은 메뉴 하나면 재료가 다시 쓰이는 메뉴까지",
+        "photo": "photos/1207-feature.png"
+      },
+      "ig_caption": "먹고 싶은 메뉴 하나만 고르면 그 재료가 다시 쓰이는 메뉴를 골라 드려요.\n써 보는 건 프로필 링크에서.",
+      "photo_dish": "yakgwa (Korean honey cookies) on a small plate with a cup of barley tea",
+      "photo_scene": "a small table by the window, late evening",
+      "note": "이번 주 디저트 사진은 이 날 하나",
+      "id": "1207-feature",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1207-feature",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "먹고 싶은 거 하나",
+          "main": "메뉴 하나만\n*고르면*",
+          "sub": "그 재료가 다시 쓰이는 메뉴를 골라 드려요"
+        },
+        {
+          "label": "고른 메뉴는",
+          "main": "*코스*처럼\n쌓여요",
+          "sub": "다음 끼니 고민을 덜어 드려요"
+        }
+      ],
+      "carousel": [
+        "1207-feature.png",
+        "1207-feature_2.png",
+        "1207-feature_3.png",
+        "1207-feature_4.png"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "condition": "problem",
+      "first_line_pattern": "반전 예고",
+      "threads_text": "자취 요리에서 제일 힘든 건 요리가 아니라 질림임\n같은 애호박으로 볶음, 전, 다시 볶음\n맛없는 게 아니라 그냥 지겨운 거\n그래서 남은 재료로 오늘 먹고 싶은 한 끼를 찾아 주는 걸 만들었어\n버티는 저녁 말고, 먹는 게 즐거운 저녁\n너는 질리면 그냥 먹는 편이야, 바꾸는 편이야?",
+      "card": {
+        "kicker": "혼자 사는 집 냉장고 이야기",
+        "main": "애호박 반 개 남았을 때\n다들 *뭐* 해 먹나요?",
+        "sub": "볶음, 전, 그리고 다시 볶음",
+        "photo": "photos/1208-problem.png"
+      },
+      "ig_caption": "같은 애호박으로 볶음, 전, 그리고 다시 볶음.\n같은 재료로 다른 끼니 찾는 법은 프로필 링크에서.",
+      "photo_dish": "aehobak-bokkeum (stir-fried Korean zucchini) with a bowl of rice",
+      "photo_scene": "a small table in a studio apartment, warm lamp light",
+      "note": "12-08 글은 48시간 지표가 발표 뒤에 나옴. 발표에는 12-07까지",
+      "id": "1208-problem",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=threads&utm_medium=social&utm_campaign=h1&utm_content=1208-problem",
+      "checks": {
+        "threads_text": [],
+        "card": [],
+        "ig_caption": []
+      },
+      "pillar": "one_ingredient",
+      "card_slides": [
+        {
+          "label": "애호박 반 개가 남으면",
+          "main": "볶음, 전,\n그리고 *다시 볶음*",
+          "sub": "맛없는 게 아니라 그냥 지겨운 거예요"
+        },
+        {
+          "label": "다들 어떻게 하나요",
+          "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+          "main": "남은 애호박으로\n*뭘* 해 먹을지"
+        }
+      ],
+      "carousel": [
+        "1208-problem.png",
+        "1208-problem_2.png",
+        "1208-problem_3.png",
+        "1208-problem_4.png"
+      ]
+    }
+  ],
+  "card_voice": "인스타 카드와 캡션 말투는 config/card_voice.md (사용자 레퍼런스 12-02). 스레드 글은 반말 그대로",
+  "carousel_note": "12-02 18:40 사용자 결정으로 캐러셀(표지 사진 + 글자 카드 2장 + 마지막 장). 글자 카드는 Claude가 대화에서 씀, 사람 검토 전",
+  "value_note": "12-02 19:12 사용자: 가치는 '밥을 만족스럽고 즐겁게 잘 챙겨 먹는 경험'. 문제 글은 앱 소개 두 줄(같은 문장), 기능 글은 마지막 질문 앞에 같은 한 줄"
+}

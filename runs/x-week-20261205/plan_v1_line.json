@@ -1,0 +1,561 @@
+{
+  "week": "2026-12-05",
+  "kind": "x",
+  "made_at": "2026-12-05T21:49:50+09:00",
+  "source": "pipeline/x_week.py, prompts/x_patterns_v1.md, prompts/x_write_v1.md, prompts/x_review_v1.md, claude-opus-5-5",
+  "patterns": [
+    {
+      "name": "짧은 개발일지형",
+      "first_line": "The first line is either the project name with a running tag such as a date or build mark, or a single plain sentence saying what is being built right now.",
+      "structure": "Very short, one to three lines of body text. The post reports one concrete change or feature in progress, sometimes with a small exclamation about the feeling behind it, followed by a blank line and a long block of hashtags mixing local-language and English dev tags.",
+      "product_mention": "The product is the subject from the first word. The name sits in the opening line, often in brackets, and the post never explains what the app is overall. It assumes followers are tracking the series.",
+      "ending": "Ends with a hashtag block and an attached image or clip as the last element. Some versions place a labelled store or page link just before the hashtags.",
+      "skeleton": "[emoji][product name][update tag]\n\n[what changed or what I'm building today in one or two lines][short excited aside]\n\n([link label]\n[link])\n\n[hashtag block: dev community tags + genre tags]\n[image or short clip]",
+      "why": "Posting small, regular progress with a visual and community hashtags lets a tiny account show up repeatedly in dev-community feeds without needing a strong hook each time.",
+      "refs": [
+        "2129114970755633582",
+        "2128773406720184494",
+        "2129162936237367663",
+        "2128792360125694040",
+        "2129004526728556633"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "괄호 제목 머리말",
+      "first_line": "The opening line is a standalone title set off by brackets, angle brackets, quotes or an emoji. It works like a headline or a series label rather than a sentence.",
+      "structure": "Title line, blank line, then the body in short paragraphs or short broken lines. The body often opens with a framing sentence that sets the context before getting to the point.",
+      "product_mention": "Where a product is involved, it is either named inside the bracketed title or introduced as the topic the title announces. The rest of the post elaborates on it.",
+      "ending": "Often cut off mid-thought by the length limit or closed with an image. Some include a question to the reader in the middle of the body.",
+      "skeleton": "[bracketed title: topic or series name]\n\n[one-line framing of the situation]\n[question or claim that sets up the point]\n\n[details in short lines]\n[image (optional)]",
+      "why": "A bracketed title makes the post scannable and recognizable as a recurring format, which helps a small account build an identity quickly.",
+      "refs": [
+        "2128811518766817386",
+        "2129121078568206516",
+        "2129144406670553526",
+        "2129114970755633582",
+        "2128773406720184494"
+      ],
+      "authors": 4
+    },
+    {
+      "name": "주장 후 번호 정리",
+      "first_line": "The first line makes a strong, slightly alarming or definitive claim, sometimes with a time cue or a framing of cause, that the reader may want to check or argue with.",
+      "structure": "Hook claim in one or two lines, an optional line telling who should read it, then a numbered or dashed list. Items may have sub-markers such as circled numbers. Lines are short and stacked vertically.",
+      "product_mention": "No product appears in the visible part. The format builds authority on a topic the maker's audience cares about, and a product can be slotted in as one list item or at the end.",
+      "ending": "Usually truncated with the list continuing, inviting readers to expand or open a thread. Sometimes ends on an attached image.",
+      "skeleton": "[bold claim about a change or cause in one or two lines]\n\n[who needs to read this / why it matters]\n\n1. [first point heading]\n- [supporting detail]\n- [supporting detail]\n2. [second point heading]\n...",
+      "why": "A claim people want to verify, plus a tidy list, earns bookmarks and shares even from people who do not follow the account.",
+      "refs": [
+        "2129097627275022394",
+        "2129104718932910441",
+        "2129133694875275338"
+      ],
+      "authors": 3
+    },
+    {
+      "name": "남의 이야기 전달형",
+      "first_line": "The opening relays something that happened elsewhere, such as a stranger's viral reaction, a new service launch or a summary of other people's reviews. It is told in a hearsay or reporting voice and often carries a figure.",
+      "structure": "Report line first, then a step-by-step retelling in short paragraphs or short broken lines. The voice is casual reported speech, as in 'they say' or 'apparently'. Quoted reactions are used as evidence.",
+      "product_mention": "The featured product belongs to someone else and is the subject throughout. A maker can adapt the form by relaying a user's reaction to her own app in the same voice.",
+      "ending": "Often cut off mid-story to create curiosity, or ends with an attached image or screenshot.",
+      "skeleton": "[someone/somewhere did or said X, with a striking figure]\n\n[what exactly they did, quoted or paraphrased]\n[what happened next, told as hearsay]\n\n[a quoted reaction or verdict]\n[image or screenshot]",
+      "why": "Borrowing an already-interesting story or social proof gives a small account a ready-made hook without having to make claims about itself.",
+      "refs": [
+        "2127363626923397335",
+        "2129144406670553526",
+        "2129121078568206516",
+        "2129133694875275338"
+      ],
+      "authors": 4
+    }
+  ],
+  "posts": [
+    {
+      "id": "1205-x",
+      "date": "2026-12-05",
+      "condition": "괄호 제목 머리말",
+      "x_text": "[매일 해 먹는 밥에도 고르는 재미를]\n\n오늘 제일 먹고 싶은 한 끼를 고르면\n그 재료로 이어지는 다음 끼니를 찾아주는 앱을 만들었어요.\n저녁이 조금 더 기다려지게요.",
+      "fact": "한 끼를 고르면 같은 재료를 다시 쓰는 다음 끼니를 추천해 줌",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "chosen_from": "c1"
+    },
+    {
+      "id": "1206-x",
+      "date": "2026-12-06",
+      "condition": "남의 이야기 전달형",
+      "x_text": "앱에 시오콘부치즈두부를 첫 끼로 넣었더니\n두부김치, 두부조림, 마파두부가 다음 메뉴로 왔어요.\n전부 실제 유튜브 레시피 영상과 함께요.\n며칠 저녁이 벌써 기대돼요.",
+      "fact": "앱이 실제로 만든 두부 코스, 추천마다 실제 유튜브 영상이 붙음",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.0,
+        "common_chars": 2,
+        "block": false
+      },
+      "chosen_from": "c4"
+    },
+    {
+      "id": "1207-x",
+      "date": "2026-12-07",
+      "condition": "주장 후 번호 정리",
+      "x_text": "보고 저장만 한 레시피, 다 해 먹어도 돼요.\n\n1. 먹고 싶던 레시피를 전부 넣기\n2. 오늘 제일 당기는 걸 요리하기\n3. 남은 재료로 이어지는 다음 한 끼까지 맛있게",
+      "fact": "레시피를 넣고 한 끼를 고르면 같은 재료로 다음 끼니를 추천",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "chosen_from": "c7"
+    },
+    {
+      "id": "1208-x",
+      "date": "2026-12-08",
+      "condition": "남의 이야기 전달형",
+      "x_text": "콩나물밥 하나 골랐을 뿐인데\n앱이 콩나물 무침, 콩나물국, 초간단 콩나물밥을 이어 왔어요.\n하나하나 레시피 영상까지요.\n오늘 밤은 뭐부터 먹을지 고르는 재미가 있어요.",
+      "fact": "앱이 실제로 만든 전자레인지 콩나물밥 코스, 실제 유튜브 영상 제공",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.016,
+        "common_chars": 4,
+        "block": false
+      },
+      "chosen_from": "c10"
+    },
+    {
+      "id": "1209-x",
+      "date": "2026-12-09",
+      "condition": "괄호 제목 머리말",
+      "x_text": "[레시피는 영상 그대로, 메뉴는 AI가]\n\n앱의 AI는 메뉴 이름만 골라요.\n레시피는 실제 유튜브 영상 그대로라서\n따라 만든 한 끼를 마음 편히 즐길 수 있어요.",
+      "fact": "AI는 메뉴 이름만 고르고 레시피를 지어내지 않음",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.011,
+        "common_chars": 4,
+        "block": false
+      },
+      "chosen_from": "c15"
+    },
+    {
+      "id": "1210-x",
+      "date": "2026-12-10",
+      "condition": "짧은 개발일지형",
+      "x_text": "[팔레트 키친] 혼자 만드는 레시피 앱\n\n먹고 싶은 한 끼를 고르면 그 재료로 이어지는 끼니를 찾아줘요.\n나를 위한 한 끼, 잘 해 먹자는 마음으로요.",
+      "fact": "한 사람이 만드는 앱, 한 끼를 고르면 같은 재료로 다음 끼니 추천",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "chosen_from": "c18"
+    },
+    {
+      "id": "1211-x",
+      "date": "2026-12-11",
+      "condition": "주장 후 번호 정리",
+      "x_text": "다음 끼니는 이미 산 재료 안에 있어요.\n\n1. 시오콘부치즈두부로 첫 끼\n2. 다음은 두부조림\n3. 그다음은 두부김치\n\n앱이 이어준 메뉴로 저녁마다 맛있게.",
+      "fact": "앱이 실제로 만든 두부 코스",
+      "verdict": "pass",
+      "issues": [],
+      "originality": {
+        "ref": "2129144406670553526",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "chosen_from": "c21"
+    }
+  ],
+  "skipped_days": [],
+  "candidates": [
+    {
+      "cid": "c1",
+      "day": 1,
+      "pattern": "괄호 제목 머리말",
+      "text": "[매일 해 먹는 밥에도 고르는 재미를]\n\n오늘 제일 먹고 싶은 한 끼를 고르면\n그 재료로 이어지는 다음 끼니를 찾아주는 앱을 만들었어요.\n저녁이 조금 더 기다려지게요.",
+      "fact": "한 끼를 고르면 같은 재료를 다시 쓰는 다음 끼니를 추천해 줌",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c2",
+      "day": 1,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 12월 5일\n\n전자레인지 콩나물밥 하나 골랐더니\n다음 끼니로 콩나물국, 콩나물 무침이 이어졌어요.\n이번 주 저녁이 즐거워질 것 같아요.",
+      "fact": "앱이 실제로 만든 전자레인지 콩나물밥 코스",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129097627275022394",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c3",
+      "day": 1,
+      "pattern": "주장 후 번호 정리",
+      "text": "저녁 메뉴 고민, 첫 끼만 정하면 반은 끝나요.\n\n1. 오늘 제일 먹고 싶은 걸 하나 고르기\n2. 같은 재료로 이어지는 다음 끼니 받기\n3. 맛있게 먹기",
+      "fact": "한 끼를 고르고 '이 재료로 다음 끼니 찾기'로 다음 메뉴를 추천받음",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c4",
+      "day": 2,
+      "pattern": "남의 이야기 전달형",
+      "text": "앱에 시오콘부치즈두부를 첫 끼로 넣었더니\n두부김치, 두부조림, 마파두부가 다음 메뉴로 왔어요.\n전부 실제 유튜브 레시피 영상과 함께요.\n며칠 저녁이 벌써 기대돼요.",
+      "fact": "앱이 실제로 만든 두부 코스, 추천마다 실제 유튜브 영상이 붙음",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.0,
+        "common_chars": 2,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c5",
+      "day": 2,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 만드는 중\n\n레시피 영상 링크를 붙여넣으면 앱이 레시피를 읽어요.\n저장만 해둔 그 영상이 오늘 저녁이 될 수 있게요.",
+      "fact": "레시피 영상 링크를 붙여넣으면 앱이 레시피를 읽음",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127235668887965894",
+        "jaccard3": 0.019,
+        "common_chars": 5,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c6",
+      "day": 2,
+      "pattern": "괄호 제목 머리말",
+      "text": "<AI는 메뉴 이름만 골라요>\n\n레시피는 지어내지 않아요.\n추천마다 실제 유튜브 레시피 영상이 붙어 있어서\n믿고 따라 만드는 한 끼가 돼요.",
+      "fact": "앱의 AI는 메뉴 이름만 고르고 레시피를 지어내지 않음, 실제 유튜브 영상 제공",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127363626923397335",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c7",
+      "day": 3,
+      "pattern": "주장 후 번호 정리",
+      "text": "보고 저장만 한 레시피, 다 해 먹어도 돼요.\n\n1. 먹고 싶던 레시피를 전부 넣기\n2. 오늘 제일 당기는 걸 요리하기\n3. 남은 재료로 이어지는 다음 한 끼까지 맛있게",
+      "fact": "레시피를 넣고 한 끼를 고르면 같은 재료로 다음 끼니를 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c8",
+      "day": 3,
+      "pattern": "괄호 제목 머리말",
+      "text": "[콩나물로 이어지는 코스]\n\n전자레인지 콩나물밥으로 시작하면\n콩나물국, 콩나물 불고기까지 앱이 이어줘요.\n끼니마다 맛이 달라서 매번 즐거워요.",
+      "fact": "앱이 실제로 만든 전자레인지 콩나물밥 코스",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.016,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c9",
+      "day": 3,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 12월 7일\n\n고른 끼니는 차곡차곡 쌓여 하나의 코스가 돼요.\n한 주 저녁이 한눈에 보이면 좀 설레요.",
+      "fact": "고른 끼니가 코스로 쌓임",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129098495403655596",
+        "jaccard3": 0.013,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c10",
+      "day": 4,
+      "pattern": "남의 이야기 전달형",
+      "text": "콩나물밥 하나 골랐을 뿐인데\n앱이 콩나물 무침, 콩나물국, 초간단 콩나물밥을 이어 왔어요.\n하나하나 레시피 영상까지요.\n오늘 밤은 뭐부터 먹을지 고르는 재미가 있어요.",
+      "fact": "앱이 실제로 만든 전자레인지 콩나물밥 코스, 실제 유튜브 영상 제공",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.016,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c11",
+      "day": 4,
+      "pattern": "괄호 제목 머리말",
+      "text": "[오늘 뭐 먹지]\n\n제일 먹고 싶은 한 끼만 고르세요.\n이 재료로 다음 끼니 찾기를 누르면 다음 메뉴가 이어져요.\n내일 저녁도 기대되게요.",
+      "fact": "'이 재료로 다음 끼니 찾기' 버튼으로 같은 재료의 다음 끼니 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "verdict": "fix",
+      "issues": [
+        {
+          "rule": "Korean",
+          "quote": "이 재료로 다음 끼니 찾기를 누르면",
+          "why": "The button name has no quotation marks, so it blends into the sentence. Readers may take '이 재료로' as pointing at some ingredient rather than at a button label."
+        }
+      ]
+    },
+    {
+      "cid": "c12",
+      "day": 4,
+      "pattern": "주장 후 번호 정리",
+      "text": "두부를 사면 저녁이 며칠 즐거워져요.\n\n1. 시오콘부치즈두부로 첫 끼\n2. 두부김치\n3. 두부조림\n4. 마파두부\n\n앱이 실제로 이어준 코스예요.",
+      "fact": "앱이 실제로 만든 두부 코스",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129097627275022394",
+        "jaccard3": 0.0,
+        "common_chars": 2,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c13",
+      "day": 5,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 12월 9일\n\n이 재료로 다음 끼니 찾기를 누르면\n실제 유튜브 레시피 영상과 함께 다음 메뉴가 와요.\n오늘 저녁 다음이 기다려지는 버튼이에요.",
+      "fact": "'이 재료로 다음 끼니 찾기'로 실제 유튜브 영상이 붙은 다음 메뉴 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129097627275022394",
+        "jaccard3": 0.018,
+        "common_chars": 5,
+        "block": false
+      },
+      "verdict": "fix",
+      "issues": [
+        {
+          "rule": "Korean",
+          "quote": "오늘 저녁 다음이 기다려지는 버튼이에요",
+          "why": "'오늘 저녁 다음' is an awkward, unclear phrase."
+        },
+        {
+          "rule": "Korean",
+          "quote": "이 재료로 다음 끼니 찾기를 누르면",
+          "why": "The button name is unquoted and reads as part of the sentence."
+        }
+      ]
+    },
+    {
+      "cid": "c14",
+      "day": 5,
+      "pattern": "남의 이야기 전달형",
+      "text": "시오콘부치즈두부로 첫 끼를 정했더니\n앱이 다음 메뉴로 마파두부를 골라 왔어요.\n순한 맛 다음에 얼얼한 맛.\n이어서 먹는 재미가 이런 거구나 싶어요.",
+      "fact": "앱이 실제로 만든 두부 코스(첫 끼 시오콘부치즈두부, 다음 마파두부)",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.0,
+        "common_chars": 2,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c15",
+      "day": 5,
+      "pattern": "괄호 제목 머리말",
+      "text": "[레시피는 영상 그대로, 메뉴는 AI가]\n\n앱의 AI는 메뉴 이름만 골라요.\n레시피는 실제 유튜브 영상 그대로라서\n따라 만든 한 끼를 마음 편히 즐길 수 있어요.",
+      "fact": "AI는 메뉴 이름만 고르고 레시피를 지어내지 않음",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.011,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c16",
+      "day": 6,
+      "pattern": "주장 후 번호 정리",
+      "text": "레시피 영상 링크 하나면 오늘 저녁이 정해져요.\n\n1. 보고 반한 영상 링크 붙여넣기\n2. 앱이 레시피 읽기\n3. 같은 재료로 다음 끼니까지 고르기",
+      "fact": "영상 링크를 붙여넣으면 레시피를 읽고 같은 재료로 다음 끼니 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127235668887965894",
+        "jaccard3": 0.013,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "fix",
+      "issues": [
+        {
+          "rule": "End on the experience, not the feature",
+          "quote": "3. 같은 재료로 다음 끼니까지 고르기",
+          "why": "The post ends on a feature step rather than on the pleasure of the meal."
+        }
+      ]
+    },
+    {
+      "cid": "c17",
+      "day": 6,
+      "pattern": "괄호 제목 머리말",
+      "text": "<콩나물 불고기>\n\n콩나물밥 코스에서 앱이 골라준 메뉴예요.\n밥, 국, 무침 다음에 불고기라니\n같은 재료인데 저녁마다 새로워요.",
+      "fact": "앱이 실제로 만든 전자레인지 콩나물밥 코스의 콩나물 불고기",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.0,
+        "common_chars": 2,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c18",
+      "day": 6,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 혼자 만드는 레시피 앱\n\n먹고 싶은 한 끼를 고르면 그 재료로 이어지는 끼니를 찾아줘요.\n나를 위한 한 끼, 잘 해 먹자는 마음으로요.",
+      "fact": "한 사람이 만드는 앱, 한 끼를 고르면 같은 재료로 다음 끼니 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.01,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "cid": "c19",
+      "day": 7,
+      "pattern": "괄호 제목 머리말",
+      "text": "[이번 주말 저녁]\n\n저장해둔 레시피를 다 넣고\n오늘 제일 당기는 걸 하나 고르면\n남은 재료로 갈 다음 끼니가 이어져요.\n주말 저녁도 맛있게요.",
+      "fact": "레시피를 넣고 한 끼를 고르면 같은 재료로 다음 끼니 추천",
+      "code_issues": [],
+      "originality": {
+        "ref": "2127499555323470208",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "verdict": "fix",
+      "issues": [
+        {
+          "rule": "Korean",
+          "quote": "남은 재료로 갈 다음 끼니",
+          "why": "'갈' sounds unnatural here. A native writer would say something like '남은 재료로 만들 다음 끼니'."
+        }
+      ]
+    },
+    {
+      "cid": "c20",
+      "day": 7,
+      "pattern": "짧은 개발일지형",
+      "text": "[팔레트 키친] 12월 11일\n\n매일 해 먹는 밥에도 고르는 재미를\n\n한 끼를 고르면 같은 재료로 이어지는 다음 끼니가 코스로 쌓여요.",
+      "fact": "추천된 끼니를 골라 코스로 쌓음",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129114970755633582",
+        "jaccard3": 0.011,
+        "common_chars": 4,
+        "block": false
+      },
+      "verdict": "fix",
+      "issues": [
+        {
+          "rule": "End on the experience, not the feature",
+          "quote": "코스로 쌓여요.",
+          "why": "The post closes on the stacking mechanic rather than on an enjoyable meal or evening."
+        }
+      ]
+    },
+    {
+      "cid": "c21",
+      "day": 7,
+      "pattern": "주장 후 번호 정리",
+      "text": "다음 끼니는 이미 산 재료 안에 있어요.\n\n1. 시오콘부치즈두부로 첫 끼\n2. 다음은 두부조림\n3. 그다음은 두부김치\n\n앱이 이어준 메뉴로 저녁마다 맛있게.",
+      "fact": "앱이 실제로 만든 두부 코스",
+      "code_issues": [],
+      "originality": {
+        "ref": "2129144406670553526",
+        "jaccard3": 0.006,
+        "common_chars": 3,
+        "block": false
+      },
+      "verdict": "pass",
+      "issues": []
+    }
+  ]
+}

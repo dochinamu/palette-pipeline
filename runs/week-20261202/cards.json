@@ -1,0 +1,313 @@
+{
+  "_source": "week-20261202/plan.json",
+  "cards": [
+    {
+      "type": "photo",
+      "id": "1202-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "콩나물 한 봉지로\n사흘을 *챙겨 먹는* 법",
+      "sub": "",
+      "photo": "photos/1202-problem_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_2",
+      "label": "",
+      "main": "콩나물국",
+      "sub": "속을 개운하게 풀어 주는 맑은 국",
+      "page": 2,
+      "pages": 6,
+      "photo": "photos/1202-problem_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_3",
+      "label": "",
+      "main": "콩나물 무침",
+      "sub": "아삭한 식감 그대로, 곁에 두기 좋은 반찬",
+      "page": 3,
+      "pages": 6,
+      "photo": "photos/1202-problem_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_4",
+      "label": "",
+      "main": "콩나물 불고기",
+      "sub": "매콤한 양념에 아삭함이 더해진 한 접시",
+      "page": 4,
+      "pages": 6,
+      "photo": "photos/1202-problem_4.png"
+    },
+    {
+      "type": "meal",
+      "id": "1202-problem_5",
+      "label": "",
+      "main": "초간단 콩나물밥",
+      "sub": "참기름 향으로 고소하게 마무리하는 한 끼",
+      "page": 5,
+      "pages": 6,
+      "photo": "photos/1202-problem_5.png"
+    },
+    {
+      "type": "end",
+      "id": "1202-problem_6",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 6,
+      "pages": 6,
+      "photo": "photos/1202-problem_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      },
+      "tiles": [
+        "photos/1202-problem_2.png",
+        "photos/1202-problem_3.png",
+        "photos/1202-problem_4.png",
+        "photos/1202-problem_5.png"
+      ]
+    },
+    {
+      "type": "photo",
+      "id": "1203-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "메뉴 하나만 고르면\n다음 끼니는 *정해집니다*",
+      "sub": "같은 재료로 해 먹을 메뉴를 레시피 영상과 함께",
+      "photo": "photos/1203-feature.png"
+    },
+    {
+      "type": "scene",
+      "id": "1203-feature_2",
+      "label": "이렇게 써요",
+      "main": "먹고 싶은 메뉴\n*하나*를 고르면",
+      "sub": "레시피 영상에서 재료를 읽어 와요",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1203-feature_3",
+      "label": "그다음엔",
+      "main": "같은 재료로\n*다음 끼니*를 찾아요",
+      "sub": "메뉴마다 실제 레시피 영상과 함께",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1203-feature_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1203-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    },
+    {
+      "type": "photo",
+      "id": "1204-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "두부 한 모로\n*세 끼*를 먹는 사람들",
+      "sub": "찌개, 부침, 그리고 다시 찌개",
+      "photo": "photos/1204-problem.png"
+    },
+    {
+      "type": "scene",
+      "id": "1204-problem_2",
+      "label": "두부 한 모면",
+      "main": "찌개, 부침,\n그리고 *다시 찌개*",
+      "sub": "재료는 남았는데 먹고 싶은 게 없어요",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1204-problem_3",
+      "label": "다들 어떻게 하나요",
+      "main": "남은 두부로\n*뭘* 해 먹을지",
+      "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1204-problem_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1204-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    },
+    {
+      "type": "photo",
+      "id": "1205-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "레시피 앱과는\n조금 *다릅니다*",
+      "sub": "한 끼를 고르면 그 재료로 이어 먹을 메뉴까지",
+      "photo": "photos/1205-feature.png"
+    },
+    {
+      "type": "scene",
+      "id": "1205-feature_2",
+      "label": "레시피는 보통",
+      "main": "한 끼 보고\n*끝*나요",
+      "sub": "남은 재료는 다시 고민거리로",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1205-feature_3",
+      "label": "팔레트키친은",
+      "main": "그 재료로\n*이어 먹을* 메뉴까지",
+      "sub": "한 끼를 고르면 다음 끼니를 영상과 함께 찾아 드려요",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1205-feature_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1205-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    },
+    {
+      "type": "photo",
+      "id": "1206-problem",
+      "kicker": "1인 가구 장보기의 흔한 결말",
+      "main": "계란 한 판 산 날부터\n*식단*은 정해져 있다",
+      "sub": "계란말이, 계란밥, 다시 계란말이",
+      "photo": "photos/1206-problem.png"
+    },
+    {
+      "type": "scene",
+      "id": "1206-problem_2",
+      "label": "계란 한 판을 사면",
+      "main": "계란말이, 계란밥,\n*다시* 계란말이",
+      "sub": "메뉴가 아니라 재료가 끼니를 정해요",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1206-problem_3",
+      "label": "다들 어떻게 하나요",
+      "main": "남은 계란으로\n*뭘* 해 먹을지",
+      "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1206-problem_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1206-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    },
+    {
+      "type": "photo",
+      "id": "1207-feature",
+      "kicker": "팔레트키친이 하는 일",
+      "main": "다음 끼니 고민,\n*이제는* 이렇게 합니다",
+      "sub": "먹고 싶은 메뉴 하나면 재료가 다시 쓰이는 메뉴까지",
+      "photo": "photos/1207-feature.png"
+    },
+    {
+      "type": "scene",
+      "id": "1207-feature_2",
+      "label": "먹고 싶은 거 하나",
+      "main": "메뉴 하나만\n*고르면*",
+      "sub": "그 재료가 다시 쓰이는 메뉴를 골라 드려요",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1207-feature_3",
+      "label": "고른 메뉴는",
+      "main": "*코스*처럼\n쌓여요",
+      "sub": "다음 끼니 고민을 덜어 드려요",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1207-feature_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1207-feature.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    },
+    {
+      "type": "photo",
+      "id": "1208-problem",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "애호박 반 개 남았을 때\n다들 *뭐* 해 먹나요?",
+      "sub": "볶음, 전, 그리고 다시 볶음",
+      "photo": "photos/1208-problem.png"
+    },
+    {
+      "type": "scene",
+      "id": "1208-problem_2",
+      "label": "애호박 반 개가 남으면",
+      "main": "볶음, 전,\n그리고 *다시 볶음*",
+      "sub": "맛없는 게 아니라 그냥 지겨운 거예요",
+      "page": 2,
+      "pages": 4
+    },
+    {
+      "type": "scene",
+      "id": "1208-problem_3",
+      "label": "다들 어떻게 하나요",
+      "main": "남은 애호박으로\n*뭘* 해 먹을지",
+      "sub": "오늘 저녁도 즐겁게 잘 먹고 싶으니까",
+      "page": 3,
+      "pages": 4
+    },
+    {
+      "type": "end",
+      "id": "1208-problem_4",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 4,
+      "pages": 4,
+      "photo": "photos/1208-problem.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    }
+  ]
+}

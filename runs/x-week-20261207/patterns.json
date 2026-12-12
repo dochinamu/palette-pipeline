@@ -1,0 +1,36 @@
+{
+  "made_at": "2026-12-06T22:39:25+09:00",
+  "patterns": [
+    {
+      "name": "한 줄 + 사진",
+      "first_line": "A short, casual everyday line, like talking to friends: a greeting or a description of what is in the picture. No hook, no number, no question.",
+      "structure": "Mostly 1 line (one post runs to a short paragraph). The text just introduces or labels the image. The image is attached at the very end, after the text. No hashtags. In the one longer post, links sit on their own lines just before the image.",
+      "product_mention": "None in these posts. None of the samples promotes an app. If you use this format, the image would have to carry the product (for example, a screenshot of the app in use) while the line stays casual.",
+      "ending": "Ends on the image itself, with no question, call to action, or closing line.",
+      "skeleton": "[a casual line describing a moment or the image]\n[image attached]",
+      "why": "For a small account, a light line plus an image is quick to read and doesn't feel like an ad, so it's easy to like or reply to, but note that none of the samples are app posts, so this is weak evidence for promotion.",
+      "refs": [
+        "2127924350733209738",
+        "2129551656631283719",
+        "2129532130942411028"
+      ],
+      "authors": 3
+    },
+    {
+      "name": "권유 없는 마무리",
+      "first_line": "Starts straight into the content (a scene, a mood, a greeting) without setting up a problem or making a claim.",
+      "structure": "Length varies from 1 line to a short dialogue or paragraph. The tone is chatty and personal, as if sharing with followers rather than announcing something. There are no hashtags and no list layout.",
+      "product_mention": "None in the samples. Nothing is sold or pitched. The post is pure sharing.",
+      "ending": "The post simply stops after the content (an image, a link, or the last line of the scene). There is no question, no 'try it', and no follow request.",
+      "skeleton": "[a moment or story told plainly]\n(optional: [an image or link])",
+      "why": "Posts that don't ask for anything feel like fan or friend content rather than marketing, which may earn more goodwill and shares on a small account, though again none of the samples promote a product.",
+      "refs": [
+        "2127924350733209738",
+        "2129551656631283719",
+        "2127434939838890223",
+        "2129532130942411028"
+      ],
+      "authors": 4
+    }
+  ]
+}

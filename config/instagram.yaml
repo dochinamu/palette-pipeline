@@ -25,7 +25,8 @@ publish:
   # AI self-disclosure (is_ai_generated). Reels here are made from generated footage; cards are template renders.
   ai_generated:
     reel: true
-    carousel: false
+    carousel: true    # 2026-12-02: v2 carousels (--carousel-post) carry AI food photos. 1202-problem went out without the label (was false)
+    image: true       # v2 photo cards use AI-generated food photos (prompts/card_photo_v1.md)
   reel_share_to_feed: true
   reel_duration_sec: [3, 900]
   carousel_items: [2, 20]
@@ -33,9 +34,10 @@ publish:
   caption_max_hashtags: 30
   status_poll_seconds: 15
   status_timeout_seconds: 600
-  # Carousel images must be reachable at a public URL (Meta fetches them). No host is set up yet:
-  # the owner chooses one first. Until then pass --image-base-url where card_XX.png are already served.
-  image_host: null
+  # Images must be reachable at a public URL (Meta fetches them).
+  # v2 (2026-12-02): single photo cards are uploaded to this public Supabase Storage bucket of the app's project
+  # (tools/image_host.py creates it on first use). Carousels still take --image-base-url.
+  image_host: pipeline-cards
 
 review:
   # Checkpoints after the publish time. `python -m tools.review <run> --due` runs only those that are due and not yet recorded.

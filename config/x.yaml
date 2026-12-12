@@ -1,0 +1,135 @@
+# X (Twitter) for tools/x_api.py, tools/x_post.py, pipeline/x_scout.py, pipeline/x_week.py. Account: @palettekitchen_
+# (owner made it 2026-12-05). A Dochi & Co. account can use the same developer app later with its own tokens; it posts
+# only about its own product.
+# Secrets stay in .env: X_OAUTH2_ACCESS_TOKEN (about 2 hours), X_OAUTH2_REFRESH_TOKEN (rotates on every refresh),
+# X_CLIENT_ID, X_CLIENT_SECRET. Scopes chosen 2026-12-05: tweet.read, tweet.write, users.read, offline.access (no DM,
+# no likes or follows). media.write was not offered in the console, so v1 posts text and a link only.
+# Apps made after 2026-12-01 cannot use OAuth 1.0a (console, 2026-12-05).
+# Billing is pay per use (docs.x.com pricing). Third-party price lists read 2026-12-05: about $0.015 per post,
+# about $0.20 per post with a link, about $0.005 per post read. The console is the source; check it before raising volume.
+
+host: https://api.x.com
+token_url: https://api.x.com/2/oauth2/token
+
+# tools/x_auth.py (browser login, PKCE). The callback must match the app's settings in the developer console.
+auth:
+  redirect_uri: http://127.0.0.1:8000/callback
+  scopes: [tweet.read, tweet.write, users.read, offline.access, media.write]
+
+publish:
+  # X counts most CJK characters as 2 and any URL as 23 (weighted length). Korean posts fit about 125 characters
+  # with a link. A post over the limit is blocked; write a shorter `x_text` for that post in plan.json.
+  max_weighted: 280
+  url_weight: 23
+  # "text": the app link on its own last line; X shows it as a card. Same as posting by hand.
+  link_position: text
+  account_url: https://x.com/palettekitchen_
+
+# Scout (pipeline/x_scout.py). Owner 2026-12-05 18:17: automatic search; she corrects or adds later in
+# docs/references/x/manual.md (links with notes, ranked first).
+# search (owner, 2026-12-05 21:45: on). The use case written at sign-up says we do not search other people's posts and
+# is binding; the console has no place to edit it and no public policy form exists for pay-per-use accounts (checked
+# 2026-12-05: help.x.com/forms/platform redirects home; docs.x.com support lists only enterprise and billing forms).
+# The owner chose to search anyway at this small volume and to note the decision in the report. false = manual.md only.
+scout:
+  search: true
+  queries:
+    # X matches whole words split by spaces, so Korean endings (만들었어요) do not match a stem; use nouns.
+    # 22:34 owner: references must be home-cooking posts readers loved, not app launches or indie dev logs
+    - "(자취요리 OR 자취밥 OR 혼밥 OR 집밥) lang:ko -is:retweet -is:reply"
+    - "(저녁메뉴 OR 오늘저녁 OR 레시피) lang:ko -is:retweet -is:reply"
+    - "(냉장고 OR 장보기 OR 남은재료) 요리 lang:ko -is:retweet -is:reply"
+  per_query: 25          # posts per query (10..100 per request)
+  max_posts: 100         # hard cap per run, all queries and manual links together
+  min_engagement: 20     # likes + reposts + replies + quotes; below this a found post is not a "promoted well" example
+  top_n: 30
+  per_author: 2
+  keep_text_days: 14     # older x_refs.json files lose their "text" fields (metrics stay); docs/tasks/x_pipeline.md
+
+# Weekly writing (pipeline/x_week.py). Prompts are English files in prompts/ (new version file to change).
+week:
+  model: claude-opus-5-5
+  effort: medium
+  max_tokens: 16000
+  prompts: {patterns: prompts/x_patterns_v1.md, write: prompts/x_write_v1.md, review: prompts/x_review_v1.md}
+  min_pattern_authors: 3       # a pattern counts only if at least this many different accounts show it
+  candidates_per_day: 3
+  max_draft_weighted: 240      # X weighted length of the text before the link (Korean counts 2)
+  originality: {min_common_chars: 12, max_jaccard3: 0.30}   # code check against every reference post
+
+# Marketing team (pipeline/x_team.py; owner 2026-12-05 22:47: agents that discuss and check each other, not one line).
+# Calls per week: patterns 1 (skipped if patterns.json exists), writers 2, panel 4, revisions 2, panel 4, editor 1.
+team:
+  # owner 2026-12-06 00:48: first week all Opus (panel included); look at the meeting notes before moving the panel to Sonnet
+  model: claude-opus-5-5
+  effort: medium
+  max_tokens: 16000
+  # v2 2026-12-06 22:00: owner found week 1 posts poor (one tofu course everywhere, the app "finding" menus, lenient panel)
+  # 22:34: an idea round first (ideas_per_day scenes, reader and growth pick ideas_picked), writers write those
+  ideas_per_day: 10
+  ideas_picked: 3
+  prompts: {ideas: prompts/x_team_ideas_v3.md, idea_pick: prompts/x_team_idea_pick_v1.md,
+            writer: prompts/x_team_writer_v4.md, review: prompts/x_team_review_v3.md,
+            revise: prompts/x_team_revise_v1.md, editor: prompts/x_team_editor_v3.md}
+  candidates_per_writer_per_day: 2
+  writers:
+    - key: a
+      role: 카피라이터 A
+      angle: "start from a moment the reader knows (standing at the fridge, scrolling recipes they saved and never cook) and land on the meal they will enjoy tonight"
+    - key: b
+      role: 카피라이터 B
+      angle: "show what the app concretely does, with a real course or real options the app produced, so the reader sees it in one glance"
+  panel:
+    - key: brand
+      role: 브랜드 담당 (brand guardian)
+      focus: "the owner's brand rules by meaning; app claims match what the app really does and the listed menus (options are options, not a fixed course); no invented facts; brand name written 팔레트키친"
+    - key: reader
+      role: 독자 (a Korean reader in their 20s or 30s who lives alone and scrolls X at night)
+      focus: "judge as that reader: would you stop scrolling at the first line, do you understand it at once, would you tap the link, does it feel like an ad, is any Korean awkward"
+    - key: growth
+      role: 그로스 담당 (growth marketer for a tiny new account)
+      focus: "does the first line hook on its own, does the post give a concrete reason to open the app now, does it fit how posts look on X (length, line breaks, the pattern it names)"
+    - key: copy
+      role: 표절 감시 (copy watch)
+      focus: "each candidate comes with the closest post by someone else; would a reader of that post feel this candidate copied it (wording, specific idea or example, order)? Sharing a general form is fine"
+  blocking_roles: [brand, copy, reader]   # reader added 2026-12-06: a post a reader would scroll past does not go out
+
+# Post formats by day (owner 2026-12-06 22:58: not only "use case" scenes; she chose to try the screen recording first).
+# The order repeats day by day from format_start. Add more keys from formats_available when the owner picks them.
+format_start: 2026-12-07
+format_order: [screen]
+formats_available:
+  scene: "One small evening scene of the reader, with the person's own moment with the app in one natural line."
+  screen: >
+    A short silent screen recording of the app goes with the post: a first-time visitor opens Palette Kitchen, taps
+    "예시부터 볼래요", and sees the example 양배추 코스 (성시경 양배추볶음, then 양배추계란덮밥 reusing 양배추 and 간장,
+    then 양배추라면 reusing 양배추 and 청양고추). The text sets up what the viewer is about to see in a line or two,
+    in the reader's terms (one ingredient becoming several meals they would enjoy); the video shows the app. Name
+    only the dishes in that course when you mention dishes.
+  maker: "The maker's own story: why she built it or what she changed this week. Real facts only; leave [blanks]."
+  useful: "A list worth saving (one ingredient, a few dinners this week), with Palette Kitchen as where it came from."
+  question: "A short question about tonight's dinner (A or B). Replies are answered by the owner, never by the pipeline."
+
+# Screen recordings for Palette Kitchen posts (format "screen"). Opened with utm_source=recording so these visits are
+# skipped when counting traffic (config/exclusions.json skip_utm_sources).
+palette_video:
+  name: 팔레트키친
+  apps:
+    - slug: palette-kitchen
+      url: "https://palette-kitchen-app.vercel.app/?utm_source=recording"
+      title: Palette Kitchen
+      notes: "First visit: three choices; 예시부터 볼래요 shows an example course without signing in or using AI."
+      viewport: [390, 844, 2]
+  never_press: [로그인, 양배추로 시작하기, 담기, 인스타그램, 메일로 의견 보내기]
+  director:
+    check_prompt: prompts/x_video_check_v2.md
+    revise_prompt: prompts/x_director_revise_v1.md
+    viewport: [390, 844, 2]
+    max_seconds: 14
+    settle_ms: 2500
+  shots:
+    screen:
+      - {do: wait, ms: 1800}
+      - {do: tap_text, text: ["예시부터 볼래요"], ms: 2500}
+      - {do: wait, ms: 2600}   # 23:35: the course is a still page; a shorter hold keeps the clip from dragging
+

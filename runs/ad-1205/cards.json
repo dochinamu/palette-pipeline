@@ -1,0 +1,57 @@
+{
+  "_source": "ad-1205/plan.json",
+  "cards": [
+    {
+      "type": "photo",
+      "id": "1205-ad",
+      "kicker": "혼자 사는 집 냉장고 이야기",
+      "main": "두부 반 모가 남은 날\n*오늘*은 뭘 먹을까요?",
+      "sub": "",
+      "photo": "photos/1205-ad_cover.png"
+    },
+    {
+      "type": "meal",
+      "id": "1205-ad_2",
+      "label": "",
+      "main": "두부김치",
+      "sub": "볶은 김치에 따뜻한 두부를 곁들여서",
+      "page": 2,
+      "pages": 5,
+      "photo": "photos/1205-ad_2.png"
+    },
+    {
+      "type": "meal",
+      "id": "1205-ad_3",
+      "label": "",
+      "main": "시오콘부치즈두부",
+      "sub": "치즈를 올려 데우기만 하면 되는 한 그릇",
+      "page": 3,
+      "pages": 5,
+      "photo": "photos/1205-ad_3.png"
+    },
+    {
+      "type": "meal",
+      "id": "1205-ad_4",
+      "label": "",
+      "main": "내 냉장고엔\n*다른 재료*가 있다면",
+      "sub": "남은 재료 하나로 오늘 먹고 싶은 한 끼를 골라 보세요",
+      "page": 4,
+      "pages": 5,
+      "photo": "photos/1205-ad_4.png"
+    },
+    {
+      "type": "end",
+      "id": "1205-ad_5",
+      "main": "매일 해 먹는 밥에도 *고르는 재미*를",
+      "sub": "",
+      "page": 5,
+      "pages": 5,
+      "photo": "photos/1205-ad_cover.png",
+      "box": {
+        "name": "팔레트키친",
+        "desc": "오늘 먹고 싶은 한 끼 고르기",
+        "button": "앱 열기"
+      }
+    }
+  ]
+}

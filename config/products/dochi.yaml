@@ -1,0 +1,119 @@
+# Dochi & Co. on X (docs/tasks/dochi_x.md). Owner 2026-12-05 23:58 / 12-06 00:05: the same marketing team for the
+# apps on https://dochi-and-co.vercel.app, on another X account, a screen recording on every post, Korean and English
+# on alternate days, one post a day. App facts below come from the app list in dochinamu/dochi-and-co (dochi.js APPS)
+# and from what the owner said about each app; edit "notes" to tell the director what must be shown.
+
+name: Dochi & Co.
+account_prefix: X_DOCHI_           # .env and GitHub Secrets: X_DOCHI_OAUTH2_ACCESS_TOKEN, X_DOCHI_OAUTH2_REFRESH_TOKEN
+scout_account_prefix: X_           # searching other posts reads through the Palette Kitchen account (same developer app)
+week_dir: runs/dochi-week-{yyyymmdd}
+utm_content: "d{mmdd}"
+link: "https://dochi-and-co.vercel.app/{slug}?utm_source=x&utm_content={content}"
+languages: [ko, en]                 # alternate by day (owner: both, to see which brings people)
+voice_file: config/x_voice_dochi.md # patterns found for this product ("자동") and the owner's notes ("사람")
+manual_refs: docs/references/x/manual_dochi.md
+video: true                         # record the app for every post (pipeline/x_director.py, tools/screen_record.py)
+
+description: >
+  Dochi & Co. ("Silly yet ingenious", Korean tagline "실없지만 기발한 것들을 만들어요") is a page where one maker,
+  @superdochii, shows the small web toys she vibe-coded. Each app opens at dochi-and-co.vercel.app/<slug>, where
+  visitors can also like it and leave a comment. Posts introduce one app at a time, with a short screen recording.
+
+brand_rules: |
+  ## Voice
+  Playful, light, a little dry, never loud. The maker speaks as herself (Korean: "만들었어요" in a casual but polite
+  tone; English: plain, lowercase-friendly, no marketing words). The joke is in the idea, not in hype.
+  ## Never
+  - Features the app does not have, user counts, reviews, press, awards, rankings.
+  - Hype words ("viral", "everyone is using", "game changer", "대박", "역대급").
+  - Exclamation marks, middle dots, long dashes, emoji in the text.
+  - Copying another maker's post, joke or video.
+  - Presenting a silly app as useful in a serious way, or mocking the people who use it.
+
+apps:
+  - slug: someone-baked
+    url: https://someone-baked.vercel.app
+    title: Someone Baked You a Playlist
+    ui_langs: [en]   # owner 2026-12-10: the app has no Korean interface; English screens are fine under Korean posts
+    desc: "A slightly sweeter way to hand someone a playlist. (플레이리스트를 건네는 조금 더 다정한 방법)"
+    notes: >
+      Put songs on a cake as candles and give it to someone; when they blow out a candle, the song plays. Made for
+      sharing a song you want to listen to together or one that reminds you of someone, not a birthday app.
+      Vintage poster mood, 2D cake image. Show: the cake with song candles, blowing one out.
+  - slug: 100-leaves
+    url: https://100-leaves.vercel.app
+    title: "100점 낙엽 / 100-Point Leaves"
+    desc: "We gathered only the 100-point leaves, just for you. Feel the crunch. (당신을 위해 100점 낙엽만 모아 왔어요)"
+    notes: >
+      A floor of fallen leaves made from her own photos; you step on them and they crunch. The idea is the
+      boyfriend who brought back only the perfect leaves. Show: the leaf floor and stepping on several leaves.
+  - slug: world-table
+    url: https://world-table-six.vercel.app
+    title: World Table
+    # owner 2026-12-06 22:17: too much empty space at 720x1280. A phone-width page (390 CSS px, 2x) that is only as
+    # tall as the page's content (photo, title, details, page buttons) leaves no empty band.
+    viewport: [390, 720, 2]   # 600 made the app shrink the photo; the white band under the details is the app's own layout
+    desc: "The meal you had today is a view someone out there is curious about. (오늘 당신이 먹은 밥도 누군가에겐 궁금한 풍경이에요)"
+    notes: >
+      Meal photos from around the world in a book you page through, with the city's local time. Show: turning pages.
+      Never upload a photo.
+  - slug: haidilao
+    url: https://haidilao-sauce-bar.vercel.app
+    title: "하이디라오 소스바 / Haidilao Sauce Bar"
+    desc: "Make Haidilao sauces at a pretend sauce bar, recipe on the side. (레시피 보면서 하이디라오 소스 만들어 보기)"
+    notes: >
+      A pretend sauce bar: pick a recipe, then add sauces from the drawn sauce containers to your bowl. Show: picking a
+      recipe and adding two or three sauces.
+  - slug: solomon
+    url: https://solomon-teal.vercel.app
+    title: Solomon
+    desc: "Leave your worry here. In a few days, it comes back as someone else's story. (당신의 고민을 맡겨 주세요. 며칠 뒤, 남의 이야기가 되어 돌아옵니다)"
+    notes: >
+      A message-in-a-bottle idea: you write a worry, and the next night it comes back by email as a letter from someone
+      across the sea, and you can write back. (2026-12-06: changed from a week to the next night; the old 1209 draft
+      still said a week.) Show the page, typing a short made-up worry, then pressing "병에 담기" and holding on the
+      bottle animation until it ends. Never press share (공유하기) and never type an email.
+      (owner 2026-12-07 21:20: 병에 담기 only plays the animation for now; test worries that pile up get deleted later.)
+
+# Things the recording must never press (likes, comments, sending, uploads, sign-ins leave a trace).
+never_press: [좋아요, 댓글, 보내기, 보내, 제출, 올리기, 업로드, 로그인, 가입, 공유, like, comment, send, submit, upload, post, login, log in, sign, share]
+
+scout:
+  queries:
+    - "(\"I made\" OR \"I built\") (website OR site OR \"web toy\") -is:retweet -is:reply lang:en"
+    - "(silly OR useless OR tiny) website made -is:retweet -is:reply lang:en"
+    - "(웹사이트 OR 사이트) (만들었 OR 만들어 봤) -is:retweet -is:reply lang:ko"
+    - "(바이브코딩 OR 사이드프로젝트 OR 웹장난감) -is:retweet -is:reply lang:ko"
+
+team:
+  prompts: {writer: prompts/x_team_writer_dochi_v1.md, review: prompts/x_team_review_dochi_v1.md,
+            revise: prompts/x_team_revise_dochi_v1.md, editor: prompts/x_team_editor_dochi_v1.md}
+  writers:
+    - key: a
+      role: copywriter A
+      angle: "the silly idea itself, told as a tiny story or a single odd sentence that makes someone want to try it"
+    - key: b
+      role: copywriter B
+      angle: "what you see and do in the first five seconds of the app, matching the screen recording"
+  panel:
+    - key: brand
+      role: brand guardian for Dochi & Co.
+      focus: "Dochi & Co. voice and rules by meaning; every claim matches the app's description and notes; no hype"
+    - key: reader
+      role: a reader on X who loves finding fun little websites (Korean or English, matching the post's language)
+      focus: "would you stop scrolling, is the idea clear at once, would you tap to try it, does it sound like an ad, is the language natural"
+    - key: growth
+      role: growth marketer for a tiny new account
+      focus: "first line works alone, a concrete reason to open the app now, fits X (length, line breaks, the named pattern), works with a muted screen recording"
+    - key: copy
+      role: copy watch
+      focus: "each candidate comes with the closest post by someone else; would a reader of that post feel this one copied it (wording, specific joke or example, order)? Sharing a general form is fine"
+  blocking_roles: [brand, copy]
+
+director:
+  prompt: prompts/x_director_v2.md
+  check_prompt: prompts/x_video_check_v3.md   # v3 2026-12-10: apps with only an English screen (ui_langs) pass under Korean posts
+  revise_prompt: prompts/x_director_revise_v1.md   # the director answers a "retry" from the video check
+  viewport: [720, 1280]      # X's portrait size; mobile layout
+  max_seconds: 18
+  settle_ms: 2500             # wait after load before recording starts counting

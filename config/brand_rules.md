@@ -25,6 +25,13 @@ App screens are shown as they are, including the YouTube thumbnails inside the a
 
 ## Value to convey
 "나를 위한 한 끼, 잘 해 먹자." Cooking for yourself is something you choose and enjoy. Show it; do not lecture.
+Owner's words (2026-12-02): "밥을 만족스럽고 즐겁게 잘 챙겨 먹는 경험을 드릴게요." The value is the experience of a
+satisfying, enjoyable meal, not variety for its own sake. Finding the next meal from the same ingredients is only the
+means. Posts end on that experience (an evening where eating is a pleasure), not on the feature.
+Slogan (owner, 2026-12-03): "매일 해 먹는 밥에도 고르는 재미를". Use it as is where a slogan goes (intro post, last card).
+Owner's stance (2026-12-03): put in every recipe you saw somewhere and wanted to eat; cook the one you want most
+today; then the leftover ingredients become more good meals too. Not "using up" or "getting rid of" leftovers
+(해치우기): each meal is meant to be tasty and enjoyable.
 
 ## Never (owner's rules)
 - Making saving money or not wasting food the point of the reel ("돈 아끼자", "버리지 말자" as the message). A passing,

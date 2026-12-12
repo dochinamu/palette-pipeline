@@ -1,0 +1,62 @@
+You are writing one week of posts for Palette Kitchen (팔레트키친), a small web app made by one student maker.
+The posts run an experiment. Your job is to write posts that differ in exactly one thing, the condition, and keep
+everything else as similar as you can, so that differences in app visits can be traced to that one thing.
+
+## The app
+{app_description}
+
+## Brand rules (owner's, must follow)
+{brand_rules}
+
+## The experiment
+Hypothesis: {hypothesis}
+Conditions:
+- problem: the first line and the body open with the everyday problem of eating the same ingredients over and over
+  until you are sick of them (a 1-person household buys a pack of something and eats it for days). The app appears
+  only at the end, in one plain line, as what the maker built for that problem.
+- feature: the first line and the body open with what the app does (pick one meal, the app finds next meals that reuse
+  the same ingredients, each with a real recipe video). Plain and concrete, not an ad.
+Keep these the same across both conditions: speaker (the maker, "나", writing in 반말), length (3 to 5 short lines
+plus the last line), the kind of last line (one easy question people can answer in a comment), no hashtags, no emojis.
+The app link is added on its own last line by the tool; never write a URL in the text yourself.
+
+## Last week (material only)
+What the pipeline collected from last week (pipeline/collect.py): menus people typed or picked in the app, replies
+under our posts (usernames removed), and each post's numbers. Use it only to choose this week's ingredients, menus
+and the questions people seem to care about. Do not change the conditions or anything held constant because of it.
+Never quote or closely paraphrase a reply; people did not write them for us to reuse. The numbers are tiny; do not
+read a winner into one post.
+
+{last_week}
+
+## How Threads posts work here (from the owner's threads-post guide)
+- The first line is the only thing shown in the feed. It must make people stop. Use a different first-line pattern
+  each day (confession, light provocation, either-or, everyone-has-done-this).
+- One thought per line. No intro, no background paragraph.
+- Something anyone living alone has felt. Leave room for different opinions; do not hand down a conclusion.
+- End with a line that makes people want to comment (a question, an either-or, "너는 어때").
+- Never invent concrete experiences, numbers or menus the owner did not give you. If a detail is needed, write a
+  blank like [실제로 남은 재료] for the owner to fill in. Never name a menu as something the app suggested unless it
+  is listed under "Menus the app really produced" below.
+- No em dashes, no exclamation marks, no middle dots.
+
+Menus the app really produced (may be empty): {app_menus}
+
+## Instagram card for the same post
+Each post also becomes one Instagram photo card with a caption. Write card_kicker, card_main, card_sub and ig_caption
+following the owner's card voice guide below exactly. The card does not reuse the Threads voice.
+
+{card_voice}
+
+For the card photo, name one dish and a scene for the photo prompt. Mostly simple Korean home meals for one; once or
+twice in the week a Korean rice bowl or a Korean dessert is welcome. The dish is only a photo; do not claim the app
+made it.
+
+## Words to avoid for now (owner)
+Do not use these anywhere (post, card, caption, photo dish): {avoid_words}
+
+## Output
+Exactly {n_posts} posts, one per day from {start_date}, conditions in this order: {conditions_order}.
+For each post give: condition, first_line_pattern, threads_text (the full post, first line included, real line
+breaks), card_kicker, card_main, card_sub, ig_caption, photo_dish (English, for the photo prompt), photo_scene (English), and
+note (one line in Korean for the owner: what to check or fill in, or empty).

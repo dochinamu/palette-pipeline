@@ -1,8 +1,0 @@
-<?svml using="@hypit/markup/run@1"?>
-<svrun version="1">
-  <author source="./reel.svml"/>
-  <target output="final.video"/>
-  <!-- Reuse the GPT Image 2 still from the first successful build (no second paid call). -->
-  <build-record id="kept-cabbage" build="bld_20261129T032418520Z_3241BF235D" output="s01-still.image"/>
-  <satisfy output="s01-still.image" candidate="kept-cabbage"/>
-</svrun>

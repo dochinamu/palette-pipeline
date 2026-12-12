@@ -1,0 +1,147 @@
+{
+  "run": "x-week-20261205",
+  "stages": [
+    {
+      "at": "2026-12-05T21:49:50+09:00",
+      "stage": "x_week",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 5442,
+          "output_tokens": 2558
+        },
+        "write": {
+          "input_tokens": 3263,
+          "output_tokens": 6574
+        },
+        "review": {
+          "input_tokens": 8918,
+          "output_tokens": 2593
+        }
+      },
+      "verdicts": {
+        "c1": "pass",
+        "c2": "pass",
+        "c3": "pass",
+        "c4": "pass",
+        "c5": "pass",
+        "c6": "pass",
+        "c7": "pass",
+        "c8": "pass",
+        "c9": "pass",
+        "c10": "pass",
+        "c11": "fix",
+        "c12": "pass",
+        "c13": "fix",
+        "c14": "pass",
+        "c15": "pass",
+        "c16": "fix",
+        "c17": "pass",
+        "c18": "pass",
+        "c19": "fix",
+        "c20": "fix",
+        "c21": "pass"
+      }
+    },
+    {
+      "at": "2026-12-05T23:48:48+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "write_a": {
+          "input_tokens": 3346,
+          "output_tokens": 5054
+        },
+        "write_b": {
+          "input_tokens": 3329,
+          "output_tokens": 4695
+        },
+        "panel1_brand": {
+          "input_tokens": 13388,
+          "output_tokens": 6635
+        },
+        "panel1_reader": {
+          "input_tokens": 13401,
+          "output_tokens": 6092
+        },
+        "panel1_growth": {
+          "input_tokens": 13388,
+          "output_tokens": 7235
+        },
+        "panel1_copy": {
+          "input_tokens": 13384,
+          "output_tokens": 3021
+        },
+        "revise_a": {
+          "input_tokens": 12329,
+          "output_tokens": 5632
+        },
+        "revise_b": {
+          "input_tokens": 11933,
+          "output_tokens": 6508
+        },
+        "panel2_brand": {
+          "input_tokens": 15715,
+          "output_tokens": 6022
+        },
+        "panel2_reader": {
+          "input_tokens": 15728,
+          "output_tokens": 6698
+        },
+        "panel2_growth": {
+          "input_tokens": 15715,
+          "output_tokens": 5760
+        },
+        "panel2_copy": {
+          "input_tokens": 15711,
+          "output_tokens": 3464
+        },
+        "editor": {
+          "input_tokens": 19935,
+          "output_tokens": 1995
+        }
+      },
+      "picked": {
+        "2026-12-05": "a1",
+        "2026-12-06": "b3",
+        "2026-12-07": "b5",
+        "2026-12-08": "a7",
+        "2026-12-09": "a10",
+        "2026-12-10": "a11",
+        "2026-12-11": "a13"
+      }
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-05T23:55:15+09:00",
+      "channel": "x",
+      "post_id": "1205-x",
+      "condition": "괄호 제목 머리말",
+      "via": "api",
+      "text": "[저장만 해둔 레시피]\n\n먹고 싶어서 저장한 영상, 몇 개나 해 드셨나요\n팔레트키친에 다 넣어두고\n오늘 제일 당기는 한 끼부터 골라보세요\n\n매일 해 먹는 밥에도 고르는 재미를\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1205",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1205",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "괄호 제목 머리말",
+      "status": "published",
+      "tweet_id": "2129228111715729465",
+      "url": "https://x.com/palettekitchen_/status/2129228111715729465"
+    },
+    {
+      "at": "2026-12-06T21:48:01+09:00",
+      "channel": "x",
+      "post_id": "1206-x",
+      "condition": "주장 후 번호 정리",
+      "via": "api",
+      "text": "두부 한 모로 이번 주 저녁이 즐거워져요.\n\n첫 끼는 초간단 시오콘부치즈두부.\n팔레트키친이 찾아준 다음 끼니 선택지\n1. 두부김치\n2. 두부조림\n3. 마파두부\n\n오늘은 어떤 맛으로 골라 볼까요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1206",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1206",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "주장 후 번호 정리",
+      "status": "published",
+      "tweet_id": "2129558480348500238",
+      "url": "https://x.com/palettekitchen_/status/2129558480348500238"
+    }
+  ]
+}

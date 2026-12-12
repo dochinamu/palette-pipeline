@@ -1,0 +1,6 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: 46cb5944-89c6-4831-804b-a60a521c5d9e
+credits: 1 (quote)
+generated: 2026-12-05
+
+A close-up photo of half a block of fresh firm white tofu (dubu) on a small wooden cutting board, the clean cut face toward the camera, a few drops of water on the surface, the other half of the block not shown. Shot slightly from above, soft natural daylight from a window, gentle shadows, warm and calm tones. Only the tofu and the board, filling most of the frame: no knife, no hands, no packaging, no text, no logos. Looks like a real phone photo on a home kitchen counter, not a studio shoot. Portrait 4:5.

@@ -23,3 +23,11 @@ runs/**/*.woff2
 runs/**/*.sqlite*
 .claude/settings.local.json
 samples/out/*.png
+.pytest_cache/
+.venv-linux/
+# other people's words (replies) and app inputs; local only
+runs/**/collect.json
+runs/**/collect.md
+runs/**/trends.json
+runs/**/x_refs.json
+runs/**/*.log

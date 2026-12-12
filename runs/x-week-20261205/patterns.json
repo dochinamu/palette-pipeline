@@ -1,0 +1,71 @@
+{
+ "made_at": "2026-12-05T21:49:50+09:00",
+ "from": "plan_v1_line.json (x_week 1차 리서처 결과 재사용)",
+ "patterns": [
+  {
+   "name": "짧은 개발일지형",
+   "first_line": "The first line is either the project name with a running tag such as a date or build mark, or a single plain sentence saying what is being built right now.",
+   "structure": "Very short, one to three lines of body text. The post reports one concrete change or feature in progress, sometimes with a small exclamation about the feeling behind it, followed by a blank line and a long block of hashtags mixing local-language and English dev tags.",
+   "product_mention": "The product is the subject from the first word. The name sits in the opening line, often in brackets, and the post never explains what the app is overall. It assumes followers are tracking the series.",
+   "ending": "Ends with a hashtag block and an attached image or clip as the last element. Some versions place a labelled store or page link just before the hashtags.",
+   "skeleton": "[emoji][product name][update tag]\n\n[what changed or what I'm building today in one or two lines][short excited aside]\n\n([link label]\n[link])\n\n[hashtag block: dev community tags + genre tags]\n[image or short clip]",
+   "why": "Posting small, regular progress with a visual and community hashtags lets a tiny account show up repeatedly in dev-community feeds without needing a strong hook each time.",
+   "refs": [
+    "2129114970755633582",
+    "2128773406720184494",
+    "2129162936237367663",
+    "2128792360125694040",
+    "2129004526728556633"
+   ],
+   "authors": 4
+  },
+  {
+   "name": "괄호 제목 머리말",
+   "first_line": "The opening line is a standalone title set off by brackets, angle brackets, quotes or an emoji. It works like a headline or a series label rather than a sentence.",
+   "structure": "Title line, blank line, then the body in short paragraphs or short broken lines. The body often opens with a framing sentence that sets the context before getting to the point.",
+   "product_mention": "Where a product is involved, it is either named inside the bracketed title or introduced as the topic the title announces. The rest of the post elaborates on it.",
+   "ending": "Often cut off mid-thought by the length limit or closed with an image. Some include a question to the reader in the middle of the body.",
+   "skeleton": "[bracketed title: topic or series name]\n\n[one-line framing of the situation]\n[question or claim that sets up the point]\n\n[details in short lines]\n[image (optional)]",
+   "why": "A bracketed title makes the post scannable and recognizable as a recurring format, which helps a small account build an identity quickly.",
+   "refs": [
+    "2128811518766817386",
+    "2129121078568206516",
+    "2129144406670553526",
+    "2129114970755633582",
+    "2128773406720184494"
+   ],
+   "authors": 4
+  },
+  {
+   "name": "주장 후 번호 정리",
+   "first_line": "The first line makes a strong, slightly alarming or definitive claim, sometimes with a time cue or a framing of cause, that the reader may want to check or argue with.",
+   "structure": "Hook claim in one or two lines, an optional line telling who should read it, then a numbered or dashed list. Items may have sub-markers such as circled numbers. Lines are short and stacked vertically.",
+   "product_mention": "No product appears in the visible part. The format builds authority on a topic the maker's audience cares about, and a product can be slotted in as one list item or at the end.",
+   "ending": "Usually truncated with the list continuing, inviting readers to expand or open a thread. Sometimes ends on an attached image.",
+   "skeleton": "[bold claim about a change or cause in one or two lines]\n\n[who needs to read this / why it matters]\n\n1. [first point heading]\n- [supporting detail]\n- [supporting detail]\n2. [second point heading]\n...",
+   "why": "A claim people want to verify, plus a tidy list, earns bookmarks and shares even from people who do not follow the account.",
+   "refs": [
+    "2129097627275022394",
+    "2129104718932910441",
+    "2129133694875275338"
+   ],
+   "authors": 3
+  },
+  {
+   "name": "남의 이야기 전달형",
+   "first_line": "The opening relays something that happened elsewhere, such as a stranger's viral reaction, a new service launch or a summary of other people's reviews. It is told in a hearsay or reporting voice and often carries a figure.",
+   "structure": "Report line first, then a step-by-step retelling in short paragraphs or short broken lines. The voice is casual reported speech, as in 'they say' or 'apparently'. Quoted reactions are used as evidence.",
+   "product_mention": "The featured product belongs to someone else and is the subject throughout. A maker can adapt the form by relaying a user's reaction to her own app in the same voice.",
+   "ending": "Often cut off mid-story to create curiosity, or ends with an attached image or screenshot.",
+   "skeleton": "[someone/somewhere did or said X, with a striking figure]\n\n[what exactly they did, quoted or paraphrased]\n[what happened next, told as hearsay]\n\n[a quoted reaction or verdict]\n[image or screenshot]",
+   "why": "Borrowing an already-interesting story or social proof gives a small account a ready-made hook without having to make claims about itself.",
+   "refs": [
+    "2127363626923397335",
+    "2129144406670553526",
+    "2129121078568206516",
+    "2129133694875275338"
+   ],
+   "authors": 4
+  }
+ ]
+}

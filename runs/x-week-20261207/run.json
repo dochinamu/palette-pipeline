@@ -1,0 +1,735 @@
+{
+  "run": "x-week-20261207",
+  "stages": [
+    {
+      "at": "2026-12-06T22:42:44+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 3229,
+          "output_tokens": 1191,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.037819200000000004
+        },
+        "ideas": {
+          "input_tokens": 3255,
+          "output_tokens": 3622,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09847199999999998
+        },
+        "idea_pick": {
+          "input_tokens": 4465,
+          "output_tokens": 740,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.050512
+        },
+        "write_a": {
+          "input_tokens": 4982,
+          "output_tokens": 1699,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0629548
+        },
+        "write_b": {
+          "input_tokens": 4965,
+          "output_tokens": 1695,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.06273880000000001
+        },
+        "panel1_brand": {
+          "input_tokens": 6678,
+          "output_tokens": 2784,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0979498
+        },
+        "panel1_reader": {
+          "input_tokens": 6691,
+          "output_tokens": 2975,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10187380000000001
+        },
+        "panel1_growth": {
+          "input_tokens": 6679,
+          "output_tokens": 2629,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09485779999999999
+        },
+        "panel1_copy": {
+          "input_tokens": 6674,
+          "output_tokens": 2867,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09957780000000001
+        },
+        "revise_a": {
+          "input_tokens": 7075,
+          "output_tokens": 1832,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08219499999999999
+        },
+        "revise_b": {
+          "input_tokens": 7007,
+          "output_tokens": 1849,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08199100000000001
+        },
+        "panel2_brand": {
+          "input_tokens": 7600,
+          "output_tokens": 3164,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11292579999999999
+        },
+        "panel2_reader": {
+          "input_tokens": 7613,
+          "output_tokens": 2914,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10802980000000001
+        },
+        "panel2_growth": {
+          "input_tokens": 7599,
+          "output_tokens": 3972,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1290778
+        },
+        "panel2_copy": {
+          "input_tokens": 7594,
+          "output_tokens": 2032,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0902378
+        },
+        "panel3_brand": {
+          "input_tokens": 6179,
+          "output_tokens": 1850,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0752778
+        },
+        "panel3_reader": {
+          "input_tokens": 6194,
+          "output_tokens": 2166,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08171780000000001
+        },
+        "panel3_growth": {
+          "input_tokens": 6180,
+          "output_tokens": 2231,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0829058
+        },
+        "panel3_copy": {
+          "input_tokens": 6176,
+          "output_tokens": 1726,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0727738
+        },
+        "editor": {
+          "input_tokens": 6659,
+          "output_tokens": 508,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0528004
+        }
+      },
+      "picked": {
+        "2026-12-07": "b1"
+      }
+    },
+    {
+      "at": "2026-12-06T22:51:07+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "ideas": {
+          "input_tokens": 3559,
+          "output_tokens": 3441,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08640300000000001
+        },
+        "idea_pick": {
+          "input_tokens": 4524,
+          "output_tokens": 866,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0427712
+        },
+        "write_a": {
+          "input_tokens": 5270,
+          "output_tokens": 2470,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0806788
+        },
+        "write_b": {
+          "input_tokens": 5253,
+          "output_tokens": 2370,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.07854280000000001
+        },
+        "panel1_brand": {
+          "input_tokens": 6344,
+          "output_tokens": 3169,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10297779999999998
+        },
+        "panel1_reader": {
+          "input_tokens": 6356,
+          "output_tokens": 3371,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10711379999999998
+        },
+        "panel1_growth": {
+          "input_tokens": 6343,
+          "output_tokens": 2952,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0986298
+        },
+        "panel1_copy": {
+          "input_tokens": 6341,
+          "output_tokens": 2155,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0826738
+        },
+        "revise_a": {
+          "input_tokens": 7816,
+          "output_tokens": 2608,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.103643
+        },
+        "revise_b": {
+          "input_tokens": 5713,
+          "output_tokens": 1342,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.061499000000000005
+        },
+        "panel2_brand": {
+          "input_tokens": 6761,
+          "output_tokens": 2899,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1009138
+        },
+        "panel2_reader": {
+          "input_tokens": 6774,
+          "output_tokens": 2518,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0933978
+        },
+        "panel2_growth": {
+          "input_tokens": 6760,
+          "output_tokens": 2799,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0989058
+        },
+        "panel2_copy": {
+          "input_tokens": 6758,
+          "output_tokens": 2120,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0853098
+        },
+        "panel3_brand": {
+          "input_tokens": 6678,
+          "output_tokens": 2928,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1008298
+        },
+        "panel3_reader": {
+          "input_tokens": 6690,
+          "output_tokens": 2188,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0861258
+        },
+        "panel3_growth": {
+          "input_tokens": 6675,
+          "output_tokens": 2815,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0985458
+        },
+        "panel3_copy": {
+          "input_tokens": 6672,
+          "output_tokens": 1763,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0774818
+        },
+        "editor": {
+          "input_tokens": 7481,
+          "output_tokens": 506,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0593364
+        }
+      },
+      "picked": {
+        "2026-12-07": "a1"
+      }
+    },
+    {
+      "at": "2026-12-06T22:56:22+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "ideas": {
+          "input_tokens": 4132,
+          "output_tokens": 3106,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.084287
+        },
+        "idea_pick": {
+          "input_tokens": 4906,
+          "output_tokens": 717,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.042847199999999995
+        },
+        "write_a": {
+          "input_tokens": 5358,
+          "output_tokens": 2310,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0781828
+        },
+        "write_b": {
+          "input_tokens": 5340,
+          "output_tokens": 2574,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0833188
+        },
+        "panel1_brand": {
+          "input_tokens": 6709,
+          "output_tokens": 3089,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1042978
+        },
+        "panel1_reader": {
+          "input_tokens": 6723,
+          "output_tokens": 2875,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10012979999999999
+        },
+        "panel1_growth": {
+          "input_tokens": 6711,
+          "output_tokens": 3106,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10465379999999999
+        },
+        "panel1_copy": {
+          "input_tokens": 6705,
+          "output_tokens": 2433,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0911458
+        },
+        "revise_a": {
+          "input_tokens": 6173,
+          "output_tokens": 2334,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.085019
+        },
+        "revise_b": {
+          "input_tokens": 7519,
+          "output_tokens": 2767,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.104447
+        },
+        "panel2_brand": {
+          "input_tokens": 6870,
+          "output_tokens": 2521,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0942258
+        },
+        "panel2_reader": {
+          "input_tokens": 6883,
+          "output_tokens": 3292,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1097498
+        },
+        "panel2_growth": {
+          "input_tokens": 6869,
+          "output_tokens": 2334,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0904778
+        },
+        "panel2_copy": {
+          "input_tokens": 6866,
+          "output_tokens": 1760,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.07897380000000001
+        },
+        "editor": {
+          "input_tokens": 8227,
+          "output_tokens": 407,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0633244
+        }
+      },
+      "picked": {
+        "2026-12-07": "b1"
+      }
+    },
+    {
+      "at": "2026-12-06T23:06:58+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "ideas": {
+          "input_tokens": 4328,
+          "output_tokens": 3099,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.08571500000000001
+        },
+        "idea_pick": {
+          "input_tokens": 5009,
+          "output_tokens": 641,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0421512
+        },
+        "write_a": {
+          "input_tokens": 5552,
+          "output_tokens": 2244,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0784148
+        },
+        "write_b": {
+          "input_tokens": 5536,
+          "output_tokens": 1882,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0710468
+        },
+        "panel1_brand": {
+          "input_tokens": 7204,
+          "output_tokens": 2993,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10633780000000001
+        },
+        "panel1_reader": {
+          "input_tokens": 7215,
+          "output_tokens": 3952,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1256058
+        },
+        "panel1_growth": {
+          "input_tokens": 7204,
+          "output_tokens": 4424,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.13495780000000002
+        },
+        "panel1_copy": {
+          "input_tokens": 7201,
+          "output_tokens": 3345,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1133538
+        },
+        "revise_a": {
+          "input_tokens": 8077,
+          "output_tokens": 2586,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.105291
+        },
+        "revise_b": {
+          "input_tokens": 7775,
+          "output_tokens": 2235,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.095855
+        },
+        "panel2_brand": {
+          "input_tokens": 8076,
+          "output_tokens": 3161,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1166738
+        },
+        "panel2_reader": {
+          "input_tokens": 8090,
+          "output_tokens": 3000,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1135658
+        },
+        "panel2_growth": {
+          "input_tokens": 8078,
+          "output_tokens": 3500,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1234698
+        },
+        "panel2_copy": {
+          "input_tokens": 8072,
+          "output_tokens": 2321,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.09984180000000001
+        },
+        "editor": {
+          "input_tokens": 8976,
+          "output_tokens": 724,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0756564
+        }
+      },
+      "picked": {
+        "2026-12-07": "b1"
+      }
+    },
+    {
+      "at": "2026-12-06T23:10:57+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "ideas": {
+          "input_tokens": 4430,
+          "output_tokens": 3097,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.086491
+        },
+        "idea_pick": {
+          "input_tokens": 4618,
+          "output_tokens": 570,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.037603199999999996
+        },
+        "write_a": {
+          "input_tokens": 5574,
+          "output_tokens": 2075,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.07521080000000001
+        },
+        "write_b": {
+          "input_tokens": 5559,
+          "output_tokens": 2023,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0740508
+        },
+        "panel1_brand": {
+          "input_tokens": 7134,
+          "output_tokens": 3489,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11569779999999999
+        },
+        "panel1_reader": {
+          "input_tokens": 7148,
+          "output_tokens": 3627,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.11856979999999999
+        },
+        "panel1_growth": {
+          "input_tokens": 7136,
+          "output_tokens": 3344,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1128138
+        },
+        "panel1_copy": {
+          "input_tokens": 7129,
+          "output_tokens": 2770,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1012778
+        },
+        "revise_a": {
+          "input_tokens": 8084,
+          "output_tokens": 2748,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.108587
+        },
+        "revise_b": {
+          "input_tokens": 7949,
+          "output_tokens": 2580,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10414699999999999
+        },
+        "panel2_brand": {
+          "input_tokens": 7820,
+          "output_tokens": 2866,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10872580000000001
+        },
+        "panel2_reader": {
+          "input_tokens": 7832,
+          "output_tokens": 2874,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10898179999999999
+        },
+        "panel2_growth": {
+          "input_tokens": 7821,
+          "output_tokens": 3374,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.1188938
+        },
+        "panel2_copy": {
+          "input_tokens": 7817,
+          "output_tokens": 2501,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.10140180000000001
+        },
+        "editor": {
+          "input_tokens": 9189,
+          "output_tokens": 1072,
+          "via": "claude_code_subscription",
+          "est_cost_usd": 0.0843204
+        }
+      },
+      "picked": {
+        "2026-12-07": "a2"
+      }
+    },
+    {
+      "at": "2026-12-06T23:12:49+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 3500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 시작 화면에서 스틸 2의 '양배추 코스'(성시경 양배추볶음→양배추계란덮밥→양배추라면)로 넘어가 앱을 쓰는 순간이 보이고, 오류나 로그인 벽은 없으며 화면 문구도 게시글과 같은 한국어입니다. 성시경은 게시글에도 나오는 공인이라 개인정보 문제는 아니지만, 스틸 2~6이 같은 화면에 머물러 있어 영상이 다소 정적입니다.",
+          "usage": {
+            "input_tokens": 7331,
+            "output_tokens": 932,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.049753599999999995
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-07T20:00:16+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "1번 스틸의 Palette Kitchen 시작 화면에서 2~6번 스틸의 '양배추 코스'(성시경 양배추볶음, 양배추계란덮밥, 양배추라면)로 넘어가 앱을 쓰는 장면이 보이고, 오류나 개인정보 없이 화면 문구가 모두 한국어라 게시글과 맞습니다. 다만 2~6번 스틸이 같은 화면에 머물러 있어 영상이 다소 정적입니다.",
+          "usage": {
+            "input_tokens": 7331,
+            "output_tokens": 888,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.058709399999999995
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T21:11:32+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 한국어 홈 화면에서 스틸 2~6의 '양배추 코스' 화면으로 넘어가며, 글에 나온 성시경 양배추볶음과 양배추계란덮밥이 그대로 보이고 오류나 개인정보는 없습니다. 다만 스틸 2~6이 같은 화면에 머물러 있어 사용하는 장면이 조금 정적입니다.",
+          "usage": {
+            "input_tokens": 7323,
+            "output_tokens": 898,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.049017399999999996
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T21:23:14+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "예시부터 볼래요"
+              ],
+              "ms": 2500
+            },
+            {
+              "do": "wait",
+              "ms": 2600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 시작 화면에서 스틸 2~6의 '양배추 코스'(성시경 양배추볶음, 양배추계란덮밥 등) 화면으로 넘어가 앱을 쓰는 장면이 보이고, 오류나 로그인 벽은 없으며 버튼과 제목 등 UI 문구가 모두 한국어라 게시글과 맞습니다. 다만 스틸 2~6이 같은 화면에 머물러 있어 보는 재미는 조금 약합니다.",
+          "usage": {
+            "input_tokens": 7331,
+            "output_tokens": 926,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.044423199999999996
+          }
+        }
+      ]
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-07T21:11:35+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "권유 없는 마무리",
+      "via": "api",
+      "text": "몇 달 전에 저장만 해 둔 성시경 양배추볶음 영상, 오늘 밤엔 진짜 해 먹으려고요.\n팔레트키친에 그 영상을 넣고 오늘 한 끼로 골랐어요.\n내일 저녁은 남은 양배추로 계란덮밥, 생각만 해도 군침 돌아요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "권유 없는 마무리",
+      "video": "video/1207-x_1.mp4",
+      "status": "wrong_account",
+      "tweet_id": "2129911696525246896",
+      "url": "https://x.com/booreokjam1/status/2129911696525246896",
+      "note": "posted with the Dochi & Co. token (@booreokjam1) by mistake on 2026-12-07; owner deletes it by hand; reposted to @palettekitchen_"
+    },
+    {
+      "at": "2026-12-07T21:23:17+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "권유 없는 마무리",
+      "via": "api",
+      "text": "몇 달 전에 저장만 해 둔 성시경 양배추볶음 영상, 오늘 밤엔 진짜 해 먹으려고요.\n팔레트키친에 그 영상을 넣고 오늘 한 끼로 골랐어요.\n내일 저녁은 남은 양배추로 계란덮밥, 생각만 해도 군침 돌아요.\n\nhttps://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "link": "https://palette-kitchen-app.vercel.app/?utm_source=x&utm_content=x1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "권유 없는 마무리",
+      "video": "video/1207-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129914643430645950",
+      "url": "https://x.com/palettekitchen_/status/2129914643430645950"
+    }
+  ]
+}

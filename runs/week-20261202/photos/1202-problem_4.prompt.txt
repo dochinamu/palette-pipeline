@@ -1,0 +1,12 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: c641844a-25a3-466a-9a55-b04a2aa81cd3
+credits: 1 (quote)
+generated: 2026-12-02
+
+A candid phone photo of simple Korean home food for one person: kongnamul-bulgogi, spicy red stir-fried pork with plenty of soybean sprouts and green onion on a plate, a bowl of rice beside it.
+Setting: a small table by the window, in a studio apartment in Seoul, warm indoor light.
+Everyday dishes, one portion, food a real person would make for themselves after work.
+Place the food in the upper two thirds of the frame; keep the bottom third calm (table surface or cloth) so text can sit on it.
+Slightly imperfect, lived-in, not a restaurant or studio shoot.
+No people, no hands, no text, no logos, no packaging brands, no cartoon characters.
+Portrait 4:5.

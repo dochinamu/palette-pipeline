@@ -1,0 +1,45 @@
+{
+ "url": "https://palette-kitchen-app.vercel.app/?utm_source=recording",
+ "elements": [
+  {
+   "i": 0,
+   "tag": "button",
+   "type": "button",
+   "text": "로그인",
+   "x": 342,
+   "y": 36,
+   "w": 64,
+   "h": 36
+  },
+  {
+   "i": 1,
+   "tag": "button",
+   "type": "button",
+   "text": "먹고 싶은 메뉴가 있어요",
+   "x": 195,
+   "y": 287,
+   "w": 342,
+   "h": 66
+  },
+  {
+   "i": 2,
+   "tag": "button",
+   "type": "button",
+   "text": "사 둔 재료가 있어요",
+   "x": 195,
+   "y": 364,
+   "w": 342,
+   "h": 66
+  },
+  {
+   "i": 3,
+   "tag": "button",
+   "type": "button",
+   "text": "예시부터 볼래요",
+   "x": 195,
+   "y": 442,
+   "w": 342,
+   "h": 66
+  }
+ ]
+}

@@ -1,0 +1,2287 @@
+{
+  "run": "dochi-week-20261206",
+  "stages": [
+    {
+      "at": "2026-12-06T00:52:50+09:00",
+      "stage": "x_team",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "patterns": {
+          "input_tokens": 5216,
+          "output_tokens": 2925
+        },
+        "write_a": {
+          "input_tokens": 4024,
+          "output_tokens": 3860
+        },
+        "write_b": {
+          "input_tokens": 4015,
+          "output_tokens": 4654
+        },
+        "panel1_brand": {
+          "input_tokens": 9991,
+          "output_tokens": 3892
+        },
+        "panel1_reader": {
+          "input_tokens": 10012,
+          "output_tokens": 4931
+        },
+        "panel1_growth": {
+          "input_tokens": 9999,
+          "output_tokens": 5496
+        },
+        "panel1_copy": {
+          "input_tokens": 10001,
+          "output_tokens": 2770
+        },
+        "revise_a": {
+          "input_tokens": 10985,
+          "output_tokens": 3813
+        },
+        "revise_b": {
+          "input_tokens": 9618,
+          "output_tokens": 4083
+        },
+        "panel2_brand": {
+          "input_tokens": 10949,
+          "output_tokens": 4028
+        },
+        "panel2_reader": {
+          "input_tokens": 10970,
+          "output_tokens": 4280
+        },
+        "panel2_growth": {
+          "input_tokens": 10957,
+          "output_tokens": 4765
+        },
+        "panel2_copy": {
+          "input_tokens": 10959,
+          "output_tokens": 2831
+        },
+        "editor": {
+          "input_tokens": 16553,
+          "output_tokens": 2608
+        }
+      },
+      "picked": {
+        "2026-12-06": "b2",
+        "2026-12-07": "a3",
+        "2026-12-08": "b6",
+        "2026-12-09": "a7",
+        "2026-12-10": "b9",
+        "2026-12-11": "b11",
+        "2026-12-12": "a14"
+      }
+    },
+    {
+      "at": "2026-12-06T00:53:58+09:00",
+      "stage": "x_director",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "1206-x": {
+          "input_tokens": 2976,
+          "output_tokens": 385
+        },
+        "1207-x": {
+          "input_tokens": 2948,
+          "output_tokens": 411
+        },
+        "1208-x": {
+          "input_tokens": 5950,
+          "output_tokens": 396
+        },
+        "1209-x": {
+          "input_tokens": 2844,
+          "output_tokens": 613
+        },
+        "1210-x": {
+          "input_tokens": 3494,
+          "output_tokens": 543
+        },
+        "1211-x": {
+          "input_tokens": 2955,
+          "output_tokens": 370
+        },
+        "1212-x": {
+          "input_tokens": 3007,
+          "output_tokens": 447
+        }
+      }
+    },
+    {
+      "at": "2026-12-06T00:56:48+09:00",
+      "stage": "x_video",
+      "post_id": "1206-x",
+      "checks": [
+        {
+          "take": 1,
+          "verdict": "pass",
+          "reasons": "1번 스틸에 '100점 낙엽' 시작 화면과 '밟아보기' 버튼이 보이고, 2~6번 스틸에서는 낙엽 바닥에 밟은 자국이 점점 늘어나 실제로 사용하는 모습이 담겼습니다. 오류나 개인정보는 없으며, 하단의 'made by' 표기는 앱 자체 크레딧입니다. 다만 변화가 은은해서 영상만으로는 '바삭함'이 잘 전달되지 않을 수 있습니다.",
+          "usage": {
+            "input_tokens": 2452,
+            "output_tokens": 439
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T01:03:18+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "verdict": "retry",
+          "reasons": "깨진 화면이나 오류는 없고, 1번 스틸의 표지에서 2번 스틸의 TANTANMEN 페이지로 넘어가는 장면은 보입니다. 하지만 3~6번 스틸은 Los Angeles와 현지 시간 텍스트가 실수로 드래그 선택된 채 같은 페이지에 멈춰 있어서, 글에서 말하는 \"페이지를 넘기며 여러 도시의 식사를 보는\" 모습이 거의 드러나지 않습니다. 여러 페이지를 넘기는 장면으로 다시 녹화해 주세요(2번 스틸의 'From sunny'는 앱 자체 샘플인지 실제 사용자 이름인지 확인이 필요합니다).",
+          "usage": {
+            "input_tokens": 6577,
+            "output_tokens": 1046,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0572804
+          }
+        },
+        {
+          "take": 2,
+          "verdict": "retry",
+          "reasons": "스틸 1의 표지에서 스틸 2의 첫 페이지로 넘어가는 장면은 있지만, 스틸 2~6은 모두 같은 Tiramisu Croffle 페이지에 멈춰 있어 게시글이 내세우는 '페이지 넘기기'가 한 번도 나오지 않습니다. 게다가 스틸 3~6에는 실수로 생긴 파란 텍스트 선택 표시까지 남아 있으니, 여러 도시의 페이지를 넘기는 장면으로 다시 녹화해 주세요.",
+          "usage": {
+            "input_tokens": 6561,
+            "output_tokens": 988,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.042412599999999995
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T01:08:25+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 218,
+              "y": 32
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 477,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1의 표지에서 '이슈 열기'를 누른 뒤 스틸 2~6은 모두 같은 Roeselare 과일 타르트 페이지(현지 시각 5:07 pm)에 멈춰 있어, 게시글이 말하는 '페이지를 넘기며 여러 도시의 식사를 보는' 모습이 한 번도 나오지 않습니다. 오류나 개인정보 문제는 없으니 'Next page'로 여러 도시를 넘기는 장면을 담아 다시 녹화해 주세요.",
+          "usage": {
+            "input_tokens": 6569,
+            "output_tokens": 823,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0391688
+          },
+          "revision": {
+            "note": "The stills showed that swiping doesn't turn pages, so the take stayed on the Roeselare fruit tart. I swapped all the swipes for taps on the 'Next page' button at the bottom (312, 804), five in a row with a pause after each, so the take pages through several cities and their local times. I also dropped the extra tap at the top of the cover and kept the tap on 'Open the issue'.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10747,
+              "output_tokens": 1086,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.08020060000000001
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 460,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 312,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 World Table 표지가 보이고, 스틸 2~5에서 서울과 브뤼셀의 음식 사진과 현지 시각이 담긴 페이지를 넘기는 모습이 보여 게시글 내용과 일치합니다. 오류, 빈 화면, 개인정보 노출은 없으며(보낸 사람은 momo, yuzu 같은 닉네임뿐), 스틸 6은 스틸 5와 같은 화면에 머물러 있지만 문제가 되지는 않습니다.",
+          "usage": {
+            "input_tokens": 6577,
+            "output_tokens": 753,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.037825
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T01:37:52+09:00",
+      "stage": "x_video",
+      "post_id": "1206-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 674
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 400
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 520,
+              "y": 1050
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 700,
+              "x2": 570,
+              "y2": 800,
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 480,
+              "y": 300
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 250,
+              "y": 1100
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 500,
+              "x2": 180,
+              "y2": 620,
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에 '100점 낙엽' 시작 화면과 '밟아보기' 버튼이 보이고, 스틸 2~6에는 낙엽 사진 바닥과 가운데의 옅은 밟은 자국이 보여 앱이 사용되는 장면이 담겨 있습니다. 오류나 개인정보 노출은 없지만, 스틸 2~6이 거의 같아 움직임이 적고 무음이라 바삭한 소리는 전해지지 않습니다.",
+          "usage": {
+            "input_tokens": 6667,
+            "output_tokens": 891,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0446902
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T21:50:33+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 218,
+              "y": 32
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 477,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "1번 스틸에는 World Table 표지가 정상적으로 나오고, 2번 스틸에서 첫 페이지(서울, 9:49 pm 하프앤하프 피자)가 열려 오류나 개인정보 문제는 없습니다. 다만 2~6번 스틸이 모두 같은 페이지에 멈춰 있어 글에서 말하는 '페이지 넘기기'와 여러 도시의 현지 시간이 전혀 보이지 않으므로, 몇 페이지를 넘기는 장면을 넣어 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6577,
+            "output_tokens": 878,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.05392040000000001
+          },
+          "revision": {
+            "note": "I replaced the swipes with taps on the \"Next page\" button at (315, 804), because the stills show swiping never turned the page and that button is how the book moves forward. I also took out the first tap at the top, so the take now opens the issue from the cover and turns five pages to show several cities and their local times.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10765,
+              "output_tokens": 1141,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0813744
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 453,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 315,
+              "y": 804
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 WORLD TABLE 표지에서 시작해 스틸 2~5에서 반반 피자, 푸딩 빙수 등 도시별 현지 시각이 적힌 음식 페이지를 넘기는 모습이 게시글 내용과 정확히 맞고, 오류·빈 화면·개인정보 노출은 없습니다(보낸 사람 momo, dal 등은 앱 콘텐츠 속 닉네임으로 보임). 다만 스틸 5와 6이 같은 페이지이고 모든 스틸에서 화면 아래 절반이 비어 있어, 잘라내면 X에서 더 보기 좋을 것 같습니다.",
+          "usage": {
+            "input_tokens": 6561,
+            "output_tokens": 859,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.039832599999999996
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T21:58:08+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 218,
+              "y": 32
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 477,
+              "y": 788
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 600,
+              "y": 640,
+              "x2": 120,
+              "y2": 640,
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 World Table 표지가 보이고, 스틸 2에서는 표지를 넘겨 첫 페이지(Custard Danish, Roeselare 현지 시각 1:57 pm)가 열려 있어 앱이 실제로 쓰이는 장면이 담겼으며, 화면 문구도 영어라 게시글 언어와 맞고 오류나 개인정보는 보이지 않습니다. 다만 스틸 2~6이 모두 같은 페이지에 머물러 있어 게시글이 말하는 '페이지 넘기기'는 표지를 여는 한 번만 보이므로, 더 넘기는 장면이 있으면 더 눈길을 끌 것입니다.",
+          "usage": {
+            "input_tokens": 6757,
+            "output_tokens": 924,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0457192
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:22:19+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1~6이 모두 똑같은 WORLD TABLE 표지 화면이고, 페이지를 넘기거나 도시별 현지 시간이 나오는 장면이 하나도 없어 앱을 실제로 쓰는 모습이 보이지 않습니다. 화면 문구는 영어(EN)라 게시물 언어와 맞지만, 앱이 화면 왼쪽 위 일부에만 작게 나오고 나머지는 회색 빈 공간이니 페이지를 넘기는 장면을 넣어 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6679,
+            "output_tokens": 823,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.038582399999999996
+          },
+          "revision": {
+            "note": "The old take looked for \"Open the issue\" and \"Next page\" buttons, which don't exist. The cover only has EN and KO buttons, so the take stayed on the cover the whole time. Now each page turn is a right-to-left swipe across the page, with one tap on the right edge in case the book turns pages by tap instead, and nothing is uploaded. The check also said the app filled only the top-left corner of the frame, with grey everywhere else; a shot list can't change that, so the recording size still needs fixing separately.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 9965,
+              "output_tokens": 1315,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0696014
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 365,
+              "y": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "drag",
+              "x": 340,
+              "y": 420,
+              "x2": 50,
+              "y2": 420
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1부터 6까지 모두 같은 WORLD TABLE 표지만 보이고, 게시글의 핵심인 페이지 넘기기나 도시별 현지 시간 페이지는 한 번도 나오지 않습니다. 또한 앱이 화면 왼쪽 위 일부에만 작게 표시되고 나머지는 회색 빈 공간이어서, 페이지를 넘기는 장면이 들어가도록 앱이 화면을 채운 상태로 다시 녹화해야 합니다(화면 문구는 영어로 게시글 언어와 일치).",
+          "usage": {
+            "input_tokens": 6679,
+            "output_tokens": 810,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.03832239999999999
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:24:58+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 표지부터 스틸 2~5의 페이지 넘김까지 World Table 앱이 깨진 화면이나 오류 없이 사용되는 모습이 보이고, 'Next page', 'Local time' 같은 화면 문구가 게시글과 같은 영어입니다. 'From' 칸의 pip·sundays·biscuit·yuzu는 앱 자체의 샘플 닉네임으로 보여 개인정보로 판단하지 않았으며, 음식 사진과 현지 시간이 함께 나오는 화면도 시선을 끕니다.",
+          "usage": {
+            "input_tokens": 6835,
+            "output_tokens": 771,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0387904
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:27:18+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 World Table 표지에 이어 스틸 2~5에서 'Next page'로 페이지를 넘기며 도시별 음식 사진과 현지 시각이 보여 게시글 내용과 맞습니다. 화면 문구(Back, Next page, Local time 등)는 영어이고, 오류나 개인정보 노출은 없습니다(yuzu, pip 등은 앱 샘플 닉네임으로 보임).",
+          "usage": {
+            "input_tokens": 6523,
+            "output_tokens": 690,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.034674399999999994
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-06T22:36:50+09:00",
+      "stage": "x_video",
+      "post_id": "1207-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Open the issue",
+                "펼쳐 보기"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Next page",
+                "다음 장"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1600
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 표지부터 스틸 2~5까지 책장을 넘기며 도시별 현지 시각이 붙은 음식 사진이 나오고, 화면 문구(Next page, Back, Local time 등)도 게시글처럼 영어입니다. 오류나 개인정보는 보이지 않으며, \"From\"에 나오는 pip, sunny 같은 이름은 앱 자체 콘텐츠의 사진 출처 표기로 판단했습니다.",
+          "usage": {
+            "input_tokens": 6827,
+            "output_tokens": 745,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.038214200000000004
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T23:45:50+09:00",
+      "stage": "x_video",
+      "post_id": "1209-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 520
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "깨진 화면이나 개인정보는 없고 화면도 한국어라 게시글 언어와 맞지만, 스틸 1~2는 첫 화면, 스틸 3~6은 빈 편지지 화면에서 그대로 멈춰 있습니다. 고민을 적거나 '적어 볼게요' 버튼을 누르는 실제 사용 장면이 없어 앱을 너무 적게 보여 줍니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 961,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0470086
+          },
+          "revision": {
+            "note": "The last take tapped the bare paper at y=520, and that tap never gave the hidden note field focus, so nothing got typed. This time I tap the '적어 볼게요' button at the bottom of the letter first so the writing field opens, then tap into it and type a short worry, without pressing send or entering an email.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 10343,
+              "output_tokens": 1421,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0852442
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1164
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "고장 화면이나 개인정보는 보이지 않습니다. 2번 스틸에는 Solomon 소개 문구가 한국어로 나오고, 3~6번 스틸에서는 '바다 건너 누군가에게' 편지지에 고민을 입력하는 장면과 '병에 담기' 버튼이 보여 앱 사용 모습이 잘 드러납니다. 1번 스틸의 영문 타이틀 'TELL THE SEA'를 빼면 화면 문구가 대부분 한국어라 게시글 언어와 맞습니다.",
+          "usage": {
+            "input_tokens": 6899,
+            "output_tokens": 764,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0381094
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-07T21:06:36+09:00",
+      "stage": "x_video",
+      "post_id": "1209-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 1120
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 685
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1164
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "type",
+              "text": "다들 앞서가는데 나만 뒤처지는 것 같아요."
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 360,
+              "y": 900
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1의 Solomon 시작 화면에서 스틸 2~6의 편지 작성 화면까지 앱이 정상적으로 보이고, 스틸 4~6에서 고민을 직접 입력하는 모습이 나옵니다. '적어 볼게요', '병에 담기' 같은 버튼이 한국어라 게시물 언어와 맞고, 오류나 개인정보도 보이지 않습니다.",
+          "usage": {
+            "input_tokens": 7125,
+            "output_tokens": 697,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0525472
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-08T21:30:14+09:00",
+      "stage": "x_video",
+      "post_id": "1208-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 184,
+              "y": 140
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 73,
+              "y": 140
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 434,
+              "y": 660
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 278,
+              "y": 796
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 232,
+              "y": 469
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 486,
+              "y": 796
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "scroll",
+              "dy": 400
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "scroll",
+              "dy": -400
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1~2에서는 한국어 화면에 소스 통과 레시피가 보이고, 스틸 3~6에서는 소스를 담으면서 그릇이 채워지고 '5가지 남았어요' 다음 '4가지 남았어요'로 바뀌어 실제로 쓰는 장면이 나와요. 오류나 개인정보는 없고 화면 언어도 게시글과 같은 한국어예요.",
+          "usage": {
+            "input_tokens": 6929,
+            "output_tokens": 654,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0508836
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-09T21:06:54+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "hover",
+              "x": 188,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "앱 화면의 버튼과 문구가 모두 영어라서(예: 스틸 1의 'Pick a cake', 스틸 3~6의 'Add Candle', 'Add Topper', 'Wrap & Send', 'Blow to listen') 한국어 게시글과 언어가 맞지 않습니다. 또 스틸 3~6이 거의 같은 화면이라 초를 꽂거나 불어서 노래가 나오는 장면이 하나도 보이지 않습니다.",
+          "usage": {
+            "input_tokens": 6883,
+            "output_tokens": 700,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0515448
+          },
+          "revision": {
+            "note": "I dropped the hovers and the long waits on an unchanged screen. The new take opens the cake, taps Add Candle, picks a song, drags the candle onto the cake and taps it to blow it out, so the candle and the song playing are shown. The song list and candle positions are estimates, because no still shows those screens. The English wording is not fixed: the stills show no language setting, so the post or the app text has to change instead.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11030,
+              "output_tokens": 1598,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0915736
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 128,
+              "y": 1235
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "drag",
+              "x": 360,
+              "y": 640,
+              "x2": 360,
+              "y2": 600
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 600
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "화면의 UI 문구가 영어(\"Pick a cake\", \"Which song?\", \"Song or artist\", \"Blow to listen\")라서 한국어 게시글과 언어가 맞지 않습니다. 또 2~6번 스틸이 노래 입력창에서 멈춘 채 똑같아서, 초를 꽂거나 불어서 노래를 듣는 장면이 나오지 않습니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 679,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0362986
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T21:19:59+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "hover",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "hover",
+              "x": 188,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "깨진 화면이나 개인정보는 없고, 케이크를 고르는 장면(스틸 1~3)과 편집 화면(스틸 4~6)으로 앱이 쓰이는 모습도 보입니다. 하지만 'Pick a cake', 'Add Candle', 'Add Topper', 'Wrap & Send', 'Blow to listen' 같은 화면 문구가 모두 영어라서 한국어 게시글과 언어가 맞지 않습니다(스틸 1, 4).",
+          "usage": {
+            "input_tokens": 6907,
+            "output_tokens": 764,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.052993399999999996
+          },
+          "revision": {
+            "note": "I can't fix the language problem with a shot list. The English text ('Pick a cake', 'Add Candle', 'Blow to listen') is built into the app, and nothing on the screens switches the language, so the app needs Korean text or the video needs Korean captions. I removed the hover steps and made this take go further, so it shows what the owner asked for. It opens the cake, taps Add Candle and picks a song, then taps the candle to blow it out. Only the cake and Add Candle taps use known positions. The song-pick tap and the blow-out tap are guesses, because no take has reached those screens yet.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11040,
+              "output_tokens": 1663,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.09291459999999999
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 128,
+              "y": 1235
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "앱 화면 문구가 모두 영어(스틸 1의 \"Pick a cake\", 스틸 2의 \"Add Candle\"·\"Wrap & Send\", 스틸 3~6의 \"Which song?\")라 한국어 게시글과 언어가 맞지 않습니다. 또 스틸 3~6이 빈 노래 입력창에서 멈춰 있어 초를 꽂고 부는 장면이 나오지 않습니다.",
+          "usage": {
+            "input_tokens": 6891,
+            "output_tokens": 706,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0368386
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T21:39:19+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 2500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 케이크를 고르고 스틸 5~6에서 노래를 검색해 결과 목록까지 나오므로, 앱이 실제로 쓰이는 장면이 보이고 깨진 화면이나 개인정보는 없습니다. 화면은 영어지만 이 앱에는 한국어 버전이 없어서 재촬영 사유가 아니며, 다만 초를 불어 노래가 나오는 장면은 영상에 담기지 않았습니다.",
+          "usage": {
+            "input_tokens": 7011,
+            "output_tokens": 732,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0429206
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-10T21:41:43+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap",
+              "x": 336,
+              "y": 957
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Stick it in"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 2~5에서 노래를 검색해(Yellow — Coldplay) 초를 고르고 꽂는 과정이 보이고, 스틸 6에서는 케이크에 초가 꽂혀 있어 앱을 실제로 쓰는 장면이 잘 담겼습니다. 오류나 개인정보는 보이지 않고, 화면이 영어인 것은 앱에 한국어판이 없어서이므로 다시 찍을 이유가 되지 않습니다.",
+          "usage": {
+            "input_tokens": 6995,
+            "output_tokens": 719,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0370648
+          }
+        }
+      ],
+      "video_only": true
+    },
+    {
+      "at": "2026-12-10T21:44:14+09:00",
+      "stage": "x_video",
+      "post_id": "1210-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "tap",
+              "x": 532,
+              "y": 840
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Add Candle"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 620
+            },
+            {
+              "do": "wait",
+              "ms": 700
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 1228
+            },
+            {
+              "do": "type",
+              "text": "Yellow Coldplay"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "tap",
+              "x": 336,
+              "y": 957
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap_text",
+              "text": [
+                "Stick it in"
+              ],
+              "ms": 700
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에서 케이크를 고르고, 스틸 4에서 노래를 검색한 뒤 스틸 5~6에서 노래 초를 꽂는 과정이 오류나 개인정보 없이 이어져 게시글 내용과 맞아요. 화면은 영어지만 이 앱에는 한국어 버전이 없어서 다시 찍을 이유가 되지 않아요.",
+          "usage": {
+            "input_tokens": 7011,
+            "output_tokens": 689,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0365772
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T21:07:29+09:00",
+      "stage": "x_video",
+      "post_id": "1211-x",
+      "checks": [
+        {
+          "take": 1,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 680,
+              "y": 34
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 674
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 500
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 480,
+              "y": 760
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 950,
+              "x2": 570,
+              "y2": 950,
+              "ms": 1400
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 380
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 300,
+              "x2": 200,
+              "y2": 1050,
+              "ms": 1600
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 300,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "retry",
+          "reasons": "스틸 1~6이 모두 똑같은 시작 화면(제목, 'Step in' 버튼, 'Press and drag to walk')이라 낙엽을 밟는 실제 사용 장면이 한 번도 보이지 않습니다. 화면은 영어라 게시 언어와 맞고 깨지거나 개인적인 내용도 없으니, 'Step in'을 누른 뒤 낙엽 위를 걷는 장면이 담기도록 다시 녹화해야 합니다.",
+          "usage": {
+            "input_tokens": 6881,
+            "output_tokens": 716,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0519034
+          },
+          "revision": {
+            "note": "The old take tapped (360, 674), which is above the 'Step in' button. That button is really at (360, 712), so the take never left the start screen. I now tap (360, 712) and then tap and press-and-drag across the leaf floor several times, away from the bottom toolbar, so the stepping actually shows.",
+            "dropped": [],
+            "usage": {
+              "input_tokens": 11398,
+              "output_tokens": 1293,
+              "via": "claude_code_subscription",
+              "est_cost_usd": 0.0869278
+            }
+          }
+        },
+        {
+          "take": 2,
+          "steps": [
+            {
+              "do": "tap",
+              "x": 680,
+              "y": 34
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 712
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "tap",
+              "x": 220,
+              "y": 480
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "tap",
+              "x": 500,
+              "y": 820
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 150,
+              "y": 950,
+              "x2": 570,
+              "y2": 950,
+              "ms": 1400
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 360,
+              "y": 380
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "drag",
+              "x": 560,
+              "y": 300,
+              "x2": 200,
+              "y2": 1050,
+              "ms": 1600
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "tap",
+              "x": 300,
+              "y": 640
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "verdict": "pass",
+          "reasons": "스틸 1에 영어 UI(100-Point Leaves, Step in, Press and drag to walk)가 보여 게시 언어와 맞고, 오류나 개인정보도 없습니다. 스틸 2~6에서는 낙엽 사진 바닥을 밟을 때 생기는 발자국 흔적이 미세하게 바뀌는 게 보여, 앱을 실제로 쓰는 장면으로 판단했습니다.",
+          "usage": {
+            "input_tokens": 6881,
+            "output_tokens": 707,
+            "via": "claude_code_subscription",
+            "est_cost_usd": 0.0369112
+          }
+        }
+      ]
+    }
+  ],
+  "publish": [
+    {
+      "at": "2026-12-06T01:37:55+09:00",
+      "channel": "x",
+      "post_id": "1206-x",
+      "condition": "1인칭 제작기",
+      "via": "api",
+      "text": "100점짜리 낙엽만 골라 주워 오는 남자친구.\n\n그 마음 그대로, 제가 찍은 낙엽 사진으로 바닥을 만들었어요.\n\n밟으면 바삭해요.\n\nhttps://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1206",
+      "link": "https://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1206",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "1인칭 제작기",
+      "video": "video/1206-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129253948234350906",
+      "url": "https://x.com/booreokjam1/status/2129253948234350906"
+    },
+    {
+      "at": "2026-12-06T21:50:36+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "what is someone in another city eating right now?\n\ni made a book of meal photos from around the world, each page with that city's local time.\n\nyou just turn the pages.\n\nhttps://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "link": "https://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1207-x_2.mp4",
+      "status": "published",
+      "tweet_id": "2129559130029592815",
+      "url": "https://x.com/booreokjam1/status/2129559130029592815"
+    },
+    {
+      "at": "2026-12-06T22:34:53+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "status": "deleted",
+      "tweet_id": "2129559130029592815"
+    },
+    {
+      "at": "2026-12-06T22:36:54+09:00",
+      "channel": "x",
+      "post_id": "1207-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "what is someone in another city eating right now?\n\ni made a book of meal photos from around the world, each page with that city's local time.\n\nyou just turn the pages.\n\nhttps://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "link": "https://dochi-and-co.vercel.app/world-table?utm_source=x&utm_content=d1207",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1207-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129570779134353882",
+      "url": "https://x.com/booreokjam1/status/2129570779134353882"
+    },
+    {
+      "at": "2026-12-07T21:06:39+09:00",
+      "channel": "x",
+      "post_id": "1209-x",
+      "condition": "질문형 해설 예고",
+      "via": "api",
+      "text": "“언니! 포폴 정리는 어떻게 했어?”\n제 취준 포폴은 몇 번을 열어도 막막한데, 친한 동생한테는 조언이 술술 나오더라고요\n남의 고민이라 한 발짝 떨어져서 볼 수 있어서겠죠\n\n---\n\n그럼 제 고민도 남의 고민처럼 볼 수 있으면 어떨까 싶었어요\n그게 내 안의 정답을 조금 쉽게 찾는 방법일지도 모르니까요\n그래서 Solomon을 만들었어요\n고민을 잠깐 멀리 띄워 보내 보는 거예요\n\nhttps://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
+      "link": "https://dochi-and-co.vercel.app/solomon?utm_source=x&utm_content=d1209",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "질문형 해설 예고",
+      "video": "video/1209-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2129910456911360376",
+      "url": "https://x.com/booreokjam1/status/2129910456911360376",
+      "thread_ids": [
+        "2129910456911360376",
+        "2129910458094162066"
+      ]
+    },
+    {
+      "at": "2026-12-08T21:30:18+09:00",
+      "channel": "x",
+      "post_id": "1208-x",
+      "condition": "대비 숫자형",
+      "via": "api",
+      "text": "매장에서: 뒷사람 눈치 보며 소스 담기\n여기서: 레시피 보면서 천천히 담기\n\n그려 둔 소스 통에서 내 그릇으로. 하이디라오 소스바를 흉내 내서 만들었어요. 먹을 수는 없어요.\n\nhttps://dochi-and-co.vercel.app/haidilao?utm_source=x&utm_content=d1208",
+      "link": "https://dochi-and-co.vercel.app/haidilao?utm_source=x&utm_content=d1208",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "대비 숫자형",
+      "video": "video/1208-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2130278794325831730",
+      "url": "https://x.com/booreokjam1/status/2130278794325831730"
+    },
+    {
+      "at": "2026-12-10T21:44:18+09:00",
+      "channel": "x",
+      "post_id": "1210-x",
+      "condition": "1인칭 제작기",
+      "via": "api",
+      "text": "같이 듣고 싶은 노래를 링크로만 보내기엔 좀 아쉬웠어요.\n\n그래서 노래를 초로 꽂은 케이크를 만들었어요. 받은 사람이 초를 불면 그 노래가 나와요.\n\n생일 케이크는 아니에요.\n\nhttps://dochi-and-co.vercel.app/someone-baked?utm_source=x&utm_content=d1210",
+      "link": "https://dochi-and-co.vercel.app/someone-baked?utm_source=x&utm_content=d1210",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "1인칭 제작기",
+      "video": "video/1210-x_1.mp4",
+      "status": "published",
+      "tweet_id": "2131007093050106367",
+      "url": "https://x.com/booreokjam1/status/2131007093050106367"
+    },
+    {
+      "at": "2026-12-11T21:07:32+09:00",
+      "channel": "x",
+      "post_id": "1211-x",
+      "condition": "대비 숫자형",
+      "via": "api",
+      "text": "most leaves: 60 points, a bit soggy.\nthese: 100 points, every one.\n\ni made a floor out of my own photos of fallen leaves. step on a few and they crunch.\n\nhttps://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1211",
+      "link": "https://dochi-and-co.vercel.app/100-leaves?utm_source=x&utm_content=d1211",
+      "human_review_s": 0.0,
+      "approved_via": "auto (owner decision 2026-12-05 16:00: post when checks pass, notify, she deletes what is odd)",
+      "pattern": "대비 숫자형",
+      "video": "video/1211-x_2.mp4",
+      "status": "published",
+      "tweet_id": "2131360231162785850",
+      "url": "https://x.com/booreokjam1/status/2131360231162785850"
+    }
+  ]
+}

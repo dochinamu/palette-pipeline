@@ -1,3 +1,0 @@
-Vertical handheld phone video, top-down view of a home kitchen counter in warm evening indoor light. Speckled grey-beige stone countertop, a round light grey plastic cutting board in the middle, a wooden bowl at the back, a small plain cream-colored plush rabbit doll with long floppy ears and no clothing sitting at the back left. Only a woman's bare hands and forearms are visible, no face. Natural kitchen sounds only, no music, no speech, no text on screen. The knife chops a flat cabbage slab into bite-size squares with quick downward cuts, the other hand holding the slab, a pile of cabbage squares growing on the board.
-
-model=seedance_2_0_mini 720p 9:16 5s generate_audio=true job=85120c92-6b6a-464f-9589-1a9923d5e2f1

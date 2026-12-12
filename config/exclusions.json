@@ -1,0 +1,17 @@
+{
+  "_note": "Visits left out when counting app traffic (owner confirmed 2026-12-01). Rows are never deleted, only skipped when counting. Since 2026-12-02 the app also skips the owner's home Wi-Fi via OWNER_IPS (palette-kitchen-app /api/tracking).",
+  "owner_user_ids": [
+    "8beb0cbc-873b-4fbf-8828-92e9a80c4c71",
+    "4f8d21f2-21ed-4a4f-a0f3-b81a9fef45a8"
+  ],
+  "bot_referrer_patterns": [
+    "facebook.com"
+  ],
+  "_bot_note": "Owner's call: visits with referrer m.facebook.com are bots. Example: 2026-11-30 21:51, three new anonymous ids within 13 s on the Threads 1130 link, no actions.",
+  "since": "2026-11-30T09:00:00Z",
+  "_owner_note": "2026-12-05: 4f8d21f2 is the owner's phone (Threads app, mobile data) tracking test on the 1204-problem link.",
+  "skip_utm_sources": [
+    "recording"
+  ],
+  "_recording_note": "2026-12-06: the X pipeline records the app for screen-recording posts and opens it with ?utm_source=recording; those visits are the pipeline's, not people's."
+}

@@ -1,0 +1,85 @@
+{
+ "url": "https://palette-kitchen-app.vercel.app/?utm_source=recording",
+ "elements": [
+  {
+   "i": 0,
+   "tag": "button",
+   "type": "button",
+   "text": "담기 5번",
+   "x": 250,
+   "y": 36,
+   "w": 107,
+   "h": 40
+  },
+  {
+   "i": 1,
+   "tag": "button",
+   "type": "button",
+   "text": "로그인",
+   "x": 342,
+   "y": 36,
+   "w": 64,
+   "h": 36
+  },
+  {
+   "i": 2,
+   "tag": "button",
+   "type": "button",
+   "text": "다시 고르기",
+   "x": 65,
+   "y": 115,
+   "w": 89,
+   "h": 31
+  },
+  {
+   "i": 3,
+   "tag": "input",
+   "type": "text",
+   "text": "재료 이름",
+   "x": 195,
+   "y": 224,
+   "w": 342,
+   "h": 33
+  },
+  {
+   "i": 4,
+   "tag": "button",
+   "type": "button",
+   "text": "양배추",
+   "x": 78,
+   "y": 396,
+   "w": 107,
+   "h": 168
+  },
+  {
+   "i": 5,
+   "tag": "button",
+   "type": "button",
+   "text": "계란",
+   "x": 195,
+   "y": 396,
+   "w": 107,
+   "h": 168
+  },
+  {
+   "i": 6,
+   "tag": "button",
+   "type": "button",
+   "text": "두부",
+   "x": 312,
+   "y": 396,
+   "w": 107,
+   "h": 168
+  },
+  {
+   "i": 7,
+   "tag": "button",
+   "type": "submit",
+   "text": "레시피 찾기",
+   "x": 195,
+   "y": 796,
+   "w": 350,
+   "h": 56
+  }
+ ]
+}

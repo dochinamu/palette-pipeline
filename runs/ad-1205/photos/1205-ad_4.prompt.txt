@@ -1,0 +1,6 @@
+model: gpt_image_2_6 (Higgsfield MCP), quality medium, resolution 1k, aspect 4:5, count 1
+job_id: 3f3449cb-b278-4f57-a73e-3591a2f2dc6d
+credits: 1 (quote)
+generated: 2026-12-05
+
+A candid phone photo looking into a small open refrigerator in a one-person studio apartment in Seoul, shot straight on from about chest height. The shelves are half empty and lived-in: half a block of white tofu in an open container, a few eggs, half an onion wrapped in plastic wrap, a small bunch of green onions, a glass jar of kimchi, two small containers of leftover side dishes. Soft cool light from inside the fridge mixed with warm room light, calm tones. Keep the items in the upper two thirds of the frame; the bottom third is the plain lower shelf or the drawer front, calm and uncluttered so text can sit on it. Slightly imperfect, a real home fridge, not a staged ad. No people, no hands, no text, no readable labels, no logos, no brand names. Portrait 4:5.

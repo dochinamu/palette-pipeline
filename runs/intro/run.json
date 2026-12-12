@@ -1,0 +1,87 @@
+{
+  "run": "intro",
+  "publish": [
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/intro.png",
+        "cards/intro_2.png",
+        "cards/intro_3.png",
+        "cards/intro_4.png",
+        "cards/intro_5.png"
+      ],
+      "sha": "82949724a49437cd",
+      "caption_source": "plan.json:intro.ig_caption",
+      "caption": "SNS에서 본 레시피, 친구가 보내 준 영상, 갑자기 떠오른 메뉴까지. 먹고 싶은 건 많은데 막상 저녁이 되면 또 고민이죠. 그럴 땐 먹고 싶었던 레시피를 한곳에 담아 두세요. 🍚\n\n오늘은 제일 당기는 메뉴부터 해 먹고, 내일은 같은 재료로 다른 맛을 골라 보세요. 질리지도, 대충 때우지도 않게요. 설치 없이 바로 쓸 수 있고, 홈 화면에 추가하면 앱처럼 열려요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "is_ai_generated": false,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-03T00:52:35+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "intro",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_5.jpg"
+      ],
+      "children": [
+        "17925932871241560",
+        "17925932892241560",
+        "17925932913241560",
+        "17925932931241560",
+        "17925932961241560"
+      ],
+      "status": "published",
+      "container_id": "17925933057241560",
+      "media_id": "18138527992669176",
+      "permalink": "https://www.instagram.com/p/Dgc6-cWj1b_/",
+      "published_at": "2026-12-02T15:53:28+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-03T00:53:33+09:00"
+    },
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/intro.png",
+        "cards/intro_2.png",
+        "cards/intro_3.png",
+        "cards/intro_4.png",
+        "cards/intro_5.png"
+      ],
+      "sha": "d5f720fbcebaeb74",
+      "caption_source": "plan.json:intro.ig_caption",
+      "caption": "SNS에서 본 레시피, 친구가 보내 준 영상, 갑자기 떠오른 메뉴까지. 먹고 싶은 건 많은데 막상 저녁이 되면 또 고민이죠. 그럴 땐 먹고 싶었던 레시피를 한곳에 담아 두세요. 🍚\n\n오늘은 제일 당기는 메뉴부터 해 먹고, 내일은 같은 재료로 다른 맛을 골라 보세요. 질리지도, 대충 때우지도 않게요. 설치 없이 바로 쓸 수 있고, 홈 화면에 추가하면 앱처럼 열려요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "is_ai_generated": false,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-03T01:03:36+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "intro",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/intro/intro_5.jpg"
+      ],
+      "children": [
+        "17925935052241560",
+        "17925935073241560",
+        "17925935091241560",
+        "17925935118241560",
+        "17925935145241560"
+      ],
+      "status": "published",
+      "container_id": "17925935181241560",
+      "media_id": "18498876310111497",
+      "permalink": "https://www.instagram.com/p/Dgc8O57j268/",
+      "published_at": "2026-12-02T16:04:27+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-03T01:04:32+09:00"
+    }
+  ]
+}
