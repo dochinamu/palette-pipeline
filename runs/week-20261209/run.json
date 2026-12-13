@@ -1,0 +1,112 @@
+{
+  "run": "week-20261209",
+  "stages": [
+    {
+      "at": "2026-12-09T23:17:35+09:00",
+      "stage": "week_plan",
+      "prompt": "prompts/week_plan_v9.md",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 8653,
+        "output_tokens": 17325
+      }
+    },
+    {
+      "at": "2026-12-09T23:55:00+09:00",
+      "stage": "card_photo",
+      "post": "1209-problem",
+      "image": "photos/1209-problem_cover.png",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "credits": 1,
+      "check": "fail (photo-checker: remake)"
+    },
+    {
+      "at": "2026-12-09T23:55:00+09:00",
+      "stage": "card_photo",
+      "post": "1209-problem",
+      "image": "photos/1209-problem_2.png",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "credits": 1,
+      "check": "pass"
+    },
+    {
+      "at": "2026-12-09T23:55:00+09:00",
+      "stage": "card_photo",
+      "post": "1209-problem",
+      "image": "photos/1209-problem_3.png",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "credits": 1,
+      "check": "borderline (photo-checker: owner to judge)"
+    },
+    {
+      "at": "2026-12-09T23:55:00+09:00",
+      "stage": "card_photo",
+      "post": "1209-problem",
+      "image": "photos/1209-problem_4.png",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "credits": 1,
+      "check": "pass"
+    },
+    {
+      "at": "2026-12-09T23:55:00+09:00",
+      "stage": "card_photo",
+      "post": "1209-problem",
+      "image": "photos/1209-problem_5.png",
+      "model": "gpt_image_2_6 (medium, 1k, 4:5)",
+      "credits": 1,
+      "check": "pass"
+    },
+    {
+      "at": "2026-12-10T00:05:00+09:00",
+      "stage": "card_photo_decision",
+      "post": "1209-problem",
+      "decision": "owner kept all 5 photos as generated (no regeneration), despite photo-checker remake on cover and borderline on _3"
+    }
+  ],
+  "publish": [
+    {
+      "kind": "carousel",
+      "files": [
+        "cards/1209-problem.png",
+        "cards/1209-problem_2.png",
+        "cards/1209-problem_3.png",
+        "cards/1209-problem_4.png",
+        "cards/1209-problem_5.png",
+        "cards/1209-problem_6.png"
+      ],
+      "sha": "705c9313aec72687",
+      "caption_source": "plan.json:1209-problem.ig_caption",
+      "caption": "계란 한 판을 사 오면 며칠은 계란 반찬이 이어지는데요. 같은 계란이어도 끓이고, 말고, 찌고, 볶으면 저녁마다 다른 기분의 한 끼가 되죠. 🍳\n\n부드러운 계란국부터 도톰한 계란말이, 폭신한 계란찜, 고슬고슬한 계란볶음밥까지 슬라이드에서 하나씩 만나 보세요.\n\n팔레트키친은 프로필 링크에서 써 볼 수 있어요.",
+      "is_ai_generated": true,
+      "login": "facebook_login",
+      "confirmed_at": "2026-12-10T00:05:51+09:00",
+      "human_review_s": 0.0,
+      "approved_via": "chat",
+      "post_id": "1209-problem",
+      "image_urls": [
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem_2.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem_3.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem_4.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem_5.jpg",
+        "https://fztcakiphhlledxaxtin.supabase.co/storage/v1/object/public/pipeline-cards/week-20261209/1209-problem_6.jpg"
+      ],
+      "children": [
+        "17927329608241560",
+        "17927329647241560",
+        "17927329671241560",
+        "17927329719241560",
+        "17927329752241560",
+        "17927329773241560"
+      ],
+      "status": "published",
+      "container_id": "17927329836241560",
+      "media_id": "18149562595596463",
+      "permalink": "https://www.instagram.com/p/Dgu3OJtD1nW/",
+      "published_at": "2026-12-09T15:07:01+0000",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "at": "2026-12-10T00:07:06+09:00"
+    }
+  ]
+}

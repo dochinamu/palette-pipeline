@@ -68,7 +68,7 @@ def test_supported_when_problem_posts_bring_more_people(tmp_path):
     assert cp["people"] == 6     # late visit (60 h) and bot excluded
     assert all(p["status"] == "posted" for p in res["posts"])
     md = reviewer.report_md(tmp_path, plan, res)
-    assert "지지" in md and "1202-problem" in md
+    assert "Supported" in md and "1202-problem" in md
 
 
 def test_checkpoints_frozen_and_young_posts_left_out(tmp_path):

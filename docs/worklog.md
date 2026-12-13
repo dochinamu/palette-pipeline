@@ -563,6 +563,11 @@
 - 한 일: 설치 전에 `sudo apt-get update -qq`를 넣음(사람 확인 후). 고친 뒤 dochi-daily 다시 실행.
 - 걸린 시간: 약 15분.
 
+## 2026-12-12 (Claude, 채팅 세션) 레포 공개 준비
+- 한 일: 맥에 커밋 안 된 v2 변경 중 원격에서 안 바뀐 파일(week_plan.py, reviewer.py, reels_common.py, threads_post.py)을 반영, experiment.yaml은 max_tokens 두 줄만 반영(원격의 X 관련 수정은 유지). runs/week-20261209 계획과 카드 이미지 추가. 영어 README를 맨 앞에 두고 기존 한국어 README는 docs/README_ko.md로 옮김. 리뷰 판정 문구가 영어로 바뀐 것에 맞춰 test_reviewer.py 한 줄 수정(61개 통과).
+- 결정과 이유: 보고서에 레포 링크를 넣고 교수님이 볼 수 있게 public으로 바꾸기로 함(사람 결정). X 코드는 그대로 둠(사람 결정). 공개 전에 전체 기록에서 키 패턴을 검사했고 걸린 것 없음.
+- 걸린 시간: 약 30분
+
 ## 2026-12-12 (Claude, 채팅 세션) v2를 main에 합침
 - 한 일: v2-threads-hypothesis를 main에 병합. 워크플로 파일은 main 쪽을 그대로 씀(예약 실행은 main의 워크플로로 돌고, 결과는 지금처럼 v2 브랜치에 올라감). worklog는 두 쪽 기록을 합침.
 - 결정과 이유: 보고서 링크를 레포 기본 주소로 두고, 첫 화면에 v2 README가 보이게 하려고(사람 결정).
@@ -578,3 +583,8 @@
 ## 2026-12-13 (Claude, 채팅 세션) 양배추 경고 해제
 - 한 일: config/experiment.yaml avoid_words에서 양배추를 뺌(빈 목록). 이 말에 기대던 테스트 두 줄을 정리(61개 통과). 맥 로컬 파일도 같게 고침.
 - 결정과 이유: 사람 결정.
+
+## 2026-12-14 (Claude, 채팅 세션) 빠진 v2 커밋을 main에 합침
+- 막힌 곳: 12-12에 v2를 main에 합칠 때 로컬 커밋(영어 README, docs/README_ko.md, runs/week-20261209, reviewer와 week_plan 수정)이 빠진 채로 병합됨. 보고서 점검하다 공개 레포 README가 아직 한국어인 걸 보고 알게 됨.
+- 한 일: 그 커밋을 main에 병합. 충돌은 worklog 하나라 두 쪽 기록을 날짜순으로 합침. 테스트 다시 돌림.
+- 걸린 시간: 약 15분.

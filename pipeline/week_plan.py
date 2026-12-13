@@ -184,25 +184,25 @@ def carousel_cards(plan: dict) -> list[dict]:
 
 
 def render_md(plan: dict) -> str:
-    L = [f"# {plan['week']} 주간 글 ({plan['hypothesis']})", "",
-         f"만든 방법: {plan.get('source', '-')}", "",
-         "고칠 때는 plan.json을 고치고 `python -m pipeline.week_plan --render <폴더>`로 다시 만든다.", ""]
+    L = [f"# {plan['week']} weekly posts ({plan['hypothesis']})", "",
+         f"Made by: {plan.get('source', '-')}", "",
+         "To edit: change plan.json, then rebuild with `python -m pipeline.week_plan --render <folder>`.", ""]
     for p in plan["posts"]:
         flags = [f"{k} [{i['level']}] {i['what']}" for k, v in p["checks"].items() for i in v]
-        L += [f"## {p['date']} {p['id']} ({p['condition']}, 주제 {p.get('pillar', '-')}, "
+        L += [f"## {p['date']} {p['id']} ({p['condition']}, topic {p.get('pillar', '-')}, "
               f"{p.get('first_line_pattern', '-')})", "",
-              "스레드:", "", p["threads_text"], "",
-              f"링크(본문 마지막 줄에 붙여 올림): {p['link']}", "",
-              f"카드: [{p['card'].get('kicker', '')}] {p['card'].get('main', '').replace(chr(10), ' / ')}  |  "
+              "Threads:", "", p["threads_text"], "",
+              f"Link (added as the last line): {p['link']}", "",
+              f"Card: [{p['card'].get('kicker', '')}] {p['card'].get('main', '').replace(chr(10), ' / ')}  |  "
               f"{p['card'].get('sub', '')}",
-              f"카드 사진: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}"]
+              f"Card photo: {p.get('photo_dish', '-')}, {p.get('photo_scene', '-')} -> {p['card']['photo']}"]
         for i, sl in enumerate(p.get("card_slides") or [], start=2):
-            L.append(f"카드 {i}장: [{sl.get('label', '')}] {sl['main'].replace(chr(10), ' / ')}  |  {sl.get('sub', '')}")
+            L.append(f"Card {i}: [{sl.get('label', '')}] {sl['main'].replace(chr(10), ' / ')}  |  {sl.get('sub', '')}")
         L += ["",
-              "인스타 캡션:", "", p.get("ig_caption", ""), ""]
+              "Instagram caption:", "", p.get("ig_caption", ""), ""]
         if p.get("note"):
-            L += [f"확인할 것: {p['note']}", ""]
-        L += [f"규칙 점검: {', '.join(flags) if flags else '걸린 것 없음'}", ""]
+            L += [f"Check: {p['note']}", ""]
+        L += [f"Rule check: {', '.join(flags) if flags else 'no issues'}", ""]
     return "\n".join(L)
 
 
